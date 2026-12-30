@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Principes de Gelman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#1F2A44; --muted:#5A6680; --line:#C9D2E0;
+  --p1:#3B7DD8; --p2:#E8850F; --p3:#4E9A4B; --p4:#D9564F; --p5:#B85C94; --p6:#2A8C8C;
+  --ok:#2E8B57; --ok-bg:#E3F4EA; --ko:#C8423B; --ko-bg:#FBE6E4; --sel:#2B59C3;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A26; --surface:#1E2636; --ink:#E6ECF5; --muted:#A3AEC2; --line:#34405A;
+    --ok-bg:#183626; --ko-bg:#3B1C1B; --sel:#7FA6FF;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A26; --surface:#1E2636; --ink:#E6ECF5; --muted:#A3AEC2; --line:#34405A;
+  --ok-bg:#183626; --ko-bg:#3B1C1B; --sel:#7FA6FF;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{margin:0;background:#0F1420;color:var(--ink);overflow:hidden;
+  font-family:"Andika","Trebuchet MS",Verdana,sans-serif;font-size:15px;line-height:1.35}
+/* Scène fixe 4/3 (1024 × 768), mise à l'échelle pour remplir l'écran */
+#stage{position:absolute;left:50%;top:50%;width:1024px;height:768px;
+  transform-origin:center center;background:var(--bg);overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;padding:12px 20px 8px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+header h1{font-size:1.65rem;margin:0;font-weight:700;line-height:1.1}
+header p{margin:0 0 6px;color:var(--muted);font-size:.9rem}
+
+.toolbar{display:flex;gap:8px;align-items:center;margin-left:auto}
+.toolbar button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--surface);
+  color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
+.toolbar button.primary{background:var(--ink);color:var(--bg)}
+.toolbar button:hover{filter:brightness(1.08)}
+#score{font-weight:700;font-size:1.15rem;min-width:3.5em;text-align:right}
+#msg{min-height:1.35em;color:var(--sel);margin:0 0 4px;font-style:italic;font-size:.9rem}
+
+.board{flex:1;min-height:0;display:grid;grid-template-columns:190px 1fr 1fr;grid-template-rows:auto repeat(6,1fr);gap:6px 12px}
+.colhead{font-weight:700;color:var(--muted);padding:0 4px 2px;font-size:.95rem}
+.title{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;
+  border-radius:12px;padding:8px 12px;font-weight:700;font-size:1rem;line-height:1.2}
+.title small{display:block;font-weight:400;font-size:.72rem;opacity:.95;margin-top:2px}
+.title.extra{outline:2px dashed var(--c);outline-offset:3px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--c);
+  display:grid;place-items:center;font-size:1.2rem;border:3px solid rgba(0,0,0,.15)}
+.slot{font:inherit;color:inherit;text-align:left;min-height:0;width:100%;
+  border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:2px;cursor:pointer;
+  display:flex;align-items:stretch;transition:border-color .15s,background .15s}
+.slot.target{border-color:var(--sel);background:color-mix(in srgb,var(--sel) 8%,transparent)}
+.slot.ok{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}
+.slot.ko{border-style:solid;border-color:var(--ko);background:var(--ko-bg)}
+.slot .card{width:100%;display:flex;align-items:center;box-shadow:none;border-color:transparent;background:transparent;cursor:grab}
+.slot.selected{border-style:solid;border-color:var(--sel);outline:3px solid color-mix(in srgb,var(--sel) 35%,transparent)}
+
+.card{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--line);
+  border-radius:8px;padding:6px 10px;cursor:grab;line-height:1.25;font-size:.94rem;
+  box-shadow:0 2px 0 var(--line)}
+.card.ex{font-style:italic}
+.card.selected{border-color:var(--sel);outline:3px solid color-mix(in srgb,var(--sel) 35%,transparent)}
+.card:focus-visible,.slot:focus-visible,.toolbar button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+
+
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.nudge{animation:nudge .25s 2}
+@media (prefers-reduced-motion:reduce){.nudge{animation:none}.slot{transition:none}}
+
+footer{margin-top:6px;color:var(--muted);font-size:.72rem}
+footer a{color:inherit}
+
+</style>
+</head>
+<body>
+<div id="stage">
+<main>
+  <header>
+  <div class="top">
+    <h1>Les principes de Gelman <span style="font-size:.6em;font-weight:400;color:var(--muted)">+ l’énumération (J. Briand)</span></h1>
+    <div class="toolbar">
+      <button class="primary" id="btnCheck">Vérifier</button>
+      <button id="btnReset">Recommencer</button>
+      <span id="score" aria-live="polite"></span>
+    </div>
+  </div>
+    <p>Touche une étiquette, puis une autre de la même colonne pour les échanger (ou fais-la glisser sur l’autre).</p>
+  </header>
+
+  <div id="msg" aria-live="polite"></div>
+
+  <div class="board" id="board">
+    <div class="colhead">Principe</div>
+    <div class="colhead">Description</div>
+    <div class="colhead">Difficulté observable chez l’élève</div>
+  </div>
+
+  <footer>
+    D’après les posters « Les principes de Gelman dans la construction du nombre », <a href="http://ressources-ecole-inclusive.org/" target="_blank" rel="noopener">Ressources École inclusive</a> (CC BY-NC-SA). Selon Gelman et Gallistel (1983), ces 5 principes sont mis en œuvre simultanément ; J. Briand y ajoute l’énumération.
+  </footer>
+</main>
+</div>
+
+<script>
+const DATA = [
+  { color:"var(--p1)", title:"Le principe d’ordre stable",
+    def:"Les mots-nombres doivent toujours être récités dans le même ordre. La suite des mots-nombres est une suite fixe (la comptine) qui sert d’appui au dénombrement.",
+    ex:"L’élève pointe les pommes une à une mais se trompe en récitant la comptine numérique : il inverse des nombres ou en oublie. Il annonce un nombre de pommes inexact." },
+  { color:"var(--p2)", title:"Le principe de correspondance terme à terme",
+    def:"À chaque objet pointé, on fait correspondre un mot, et un seul, de la suite numérique.",
+    ex:"L’élève oublie de compter certaines pommes ou compte deux fois la même. Il annonce un nombre de pommes inexact." },
+  { color:"var(--p3)", title:"Le principe cardinal",
+    def:"Le dernier mot-nombre prononcé à la fin d’un dénombrement représente la quantité (le cardinal) de toute la collection.",
+    ex:"L’élève pointe les pommes en récitant correctement la comptine, mais ne sait pas dire combien il y en a. Interrogé, il répond seulement « 1, 2, 3, 4… »." },
+  { color:"var(--p4)", title:"Le principe d’indifférence de l’ordre",
+    def:"Les éléments d’une collection peuvent être comptés dans n’importe quel ordre : le cardinal reste le même.",
+    ex:"L’élève ne tire pas parti de la disposition des pommes. Il aurait été plus efficace de commencer par un groupement qui a du sens." },
+  { color:"var(--p5)", title:"Le principe d’abstraction",
+    def:"Une collection peut être formée d’éléments différents : toutes sortes d’objets peuvent être rassemblés et comptés ensemble.",
+    ex:"L’élève compte les 4 pommes, puis les 2 bananes, séparément. Il ne conçoit pas qu’on puisse compter ensemble les 6 fruits." },
+  { color:"var(--p6)", title:"Le principe d’énumération", sub:"Principe attenant aux 5 précédents (J. Briand)",
+    def:"L’élève est capable d’énumérer, c’est-à-dire de prendre en compte chaque « objet » une fois et une seule fois.",
+    ex:"Il recompte un objet ou en saute un." }
+];
+
+const state = { def:[], ex:[], selected:null, checked:false };
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function derange(){ let p; do { p=shuffle([0,1,2,3,4,5]); } while(p.some((v,i)=>v===i)); return p; }
+function reset(){
+  state.def=derange(); state.ex=derange(); state.selected=null; state.checked=false;
+  setMsg(""); document.getElementById("score").textContent=""; render();
+}
+function setMsg(t){ document.getElementById("msg").textContent=t; }
+
+function render(){
+  const board=document.getElementById("board");
+  board.querySelectorAll(".title,.slot").forEach(n=>n.remove());
+  DATA.forEach((p,i)=>{
+    const t=document.createElement("div");
+    t.className="title"; t.style.setProperty("--c",p.color);
+    t.innerHTML=`<span class="num">${i+1}</span><span>${p.title}${p.sub?`<small>${p.sub}</small>`:""}</span>`;
+    if(p.sub) t.classList.add("extra");
+    board.appendChild(t);
+    ["def","ex"].forEach(type=>{
+      const v=state[type][i];
+      const s=document.createElement("button");
+      s.type="button"; s.className="slot"; s.draggable=true;
+      s.dataset.type=type; s.dataset.row=i;
+      s.setAttribute("aria-label",(type==="def"?"Description":"Exemple")+", ligne "+(i+1)+" : "+DATA[v][type]);
+      const c=document.createElement("span"); c.className="card "+type; c.textContent=DATA[v][type];
+      s.appendChild(c);
+      if(state.checked) s.classList.add(v===i?"ok":"ko");
+      if(state.selected && state.selected.type===type && state.selected.row===i) s.classList.add("selected");
+      s.addEventListener("click",()=>slotClick(type,i));
+      s.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text/plain",type+":"+i); state.selected={type,row:i}; });
+      s.addEventListener("dragover",e=>{ if(state.selected&&state.selected.type===type){e.preventDefault();s.classList.add("target");} });
+      s.addEventListener("dragleave",()=>s.classList.remove("target"));
+      s.addEventListener("drop",e=>{ e.preventDefault(); if(state.selected&&state.selected.type===type) swap(type,state.selected.row,i); });
+      s.addEventListener("dragend",()=>{ document.querySelectorAll(".target").forEach(x=>x.classList.remove("target")); });
+      board.appendChild(s);
+    });
+  });
+}
+
+function slotClick(type,row){
+  const sel=state.selected;
+  if(sel && sel.type===type){
+    if(sel.row===row){ state.selected=null; setMsg(""); render(); return; }
+    swap(type,sel.row,row); return;
+  }
+  state.selected={type,row};
+  setMsg("Touche une autre étiquette de la même colonne pour les échanger.");
+  render();
+}
+
+function swap(type,a,b){
+  const arr=state[type]; [arr[a],arr[b]]=[arr[b],arr[a]];
+  state.selected=null; state.checked=false;
+  document.getElementById("score").textContent=""; setMsg("");
+  render();
+}
+
+document.getElementById("btnCheck").onclick=()=>{
+  let ok=0;
+  ["def","ex"].forEach(t=>state[t].forEach((v,i)=>{ if(v===i) ok++; }));
+  state.checked=true; state.selected=null; render();
+  document.getElementById("score").textContent=`${ok} / 12`;
+  setMsg(ok===12?"Bravo, tout est juste !":"Les étiquettes en rouge sont à échanger.");
+};
+document.getElementById("btnReset").onclick=reset;
+
+function fit(){
+  const k=Math.min(window.innerWidth/1024, window.innerHeight/768);
+  document.getElementById("stage").style.transform=`translate(-50%,-50%) scale(${k})`;
+}
+window.addEventListener("resize",fit);
+fit();
+reset();
+</script>
+</body>
+</html>

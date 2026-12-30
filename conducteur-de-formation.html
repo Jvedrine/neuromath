@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem("conducteur-formation-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<title>Conducteur de Formation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --bg:#F5F6F3;
+    --surface:#FFFFFF;
+    --surface-2:#EBEEE9;
+    --ink:#1C2422;
+    --ink-soft:#55605B;
+    --ink-faint:#8B958F;
+    --line:#DBDED6;
+    --line-strong:#C4C9BE;
+    --accent:#2B4C56;
+    --accent-strong:#1E3840;
+    --accent-contrast:#F3F7F6;
+    --accent-soft:#DCE7E6;
+    --danger:#B14332;
+    --danger-soft:#F4DFDA;
+    --meter-ok:#3F8558;
+    --meter-warn:#B8722E;
+    --meter-over:#B14332;
+
+    --cat-amber-solid:#B8722E;  --cat-amber-tint:#F3E6D2;
+    --cat-indigo-solid:#46608C; --cat-indigo-tint:#E1E7F0;
+    --cat-green-solid:#3F8558;  --cat-green-tint:#DCEEE1;
+    --cat-taupe-solid:#8C7A5E;  --cat-taupe-tint:#EFE9DD;
+    --cat-plum-solid:#7C5A82;   --cat-plum-tint:#EDE1EF;
+    --cat-rust-solid:#A8503F;   --cat-rust-tint:#F3DFDA;
+    --cat-slate-solid:#546A73;  --cat-slate-tint:#E2E9EA;
+    --cat-rose-solid:#A85874;   --cat-rose-tint:#F2DFE6;
+    --cat-gray-solid:#9CA1A0;   --cat-gray-tint:#E8E9E7;
+
+    --font-display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --font-body:'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono:'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#121615;
+      --surface:#181D1B;
+      --surface-2:#1F2523;
+      --ink:#E7ECE8;
+      --ink-soft:#9AA6A0;
+      --ink-faint:#68746E;
+      --line:#2B322F;
+      --line-strong:#3A423E;
+      --accent:#7FB0B4;
+      --accent-strong:#9CC7CA;
+      --accent-contrast:#0E1B1D;
+      --accent-soft:#223A3B;
+      --danger:#E08A78;
+      --danger-soft:#3B2320;
+      --meter-ok:#6FB988;
+      --meter-warn:#D7A15C;
+      --meter-over:#E08A78;
+
+      --cat-amber-tint:#3A2E1C;   --cat-amber-solid:#D6A163;
+      --cat-indigo-tint:#242C3B;  --cat-indigo-solid:#8FA3CC;
+      --cat-green-tint:#1E2E24;   --cat-green-solid:#7FBF97;
+      --cat-taupe-tint:#2E2A21;   --cat-taupe-solid:#C2AE8B;
+      --cat-plum-tint:#2C2431;    --cat-plum-solid:#C29FC8;
+      --cat-rust-tint:#331F1A;    --cat-rust-solid:#D68B7A;
+      --cat-slate-tint:#212B2C;   --cat-slate-solid:#9AB4BA;
+      --cat-rose-tint:#301F27;    --cat-rose-solid:#CE93AC;
+      --cat-gray-tint:#262928;    --cat-gray-solid:#9BA1A0;
+    }
+  }
+  :root[data-theme="dark"]{
+      --bg:#121615;
+      --surface:#181D1B;
+      --surface-2:#1F2523;
+      --ink:#E7ECE8;
+      --ink-soft:#9AA6A0;
+      --ink-faint:#68746E;
+      --line:#2B322F;
+      --line-strong:#3A423E;
+      --accent:#7FB0B4;
+      --accent-strong:#9CC7CA;
+      --accent-contrast:#0E1B1D;
+      --accent-soft:#223A3B;
+      --danger:#E08A78;
+      --danger-soft:#3B2320;
+      --meter-ok:#6FB988;
+      --meter-warn:#D7A15C;
+      --meter-over:#E08A78;
+
+      --cat-amber-tint:#3A2E1C;   --cat-amber-solid:#D6A163;
+      --cat-indigo-tint:#242C3B;  --cat-indigo-solid:#8FA3CC;
+      --cat-green-tint:#1E2E24;   --cat-green-solid:#7FBF97;
+      --cat-taupe-tint:#2E2A21;   --cat-taupe-solid:#C2AE8B;
+      --cat-plum-tint:#2C2431;    --cat-plum-solid:#C29FC8;
+      --cat-rust-tint:#331F1A;    --cat-rust-solid:#D68B7A;
+      --cat-slate-tint:#212B2C;   --cat-slate-solid:#9AB4BA;
+      --cat-rose-tint:#301F27;    --cat-rose-solid:#CE93AC;
+      --cat-gray-tint:#262928;    --cat-gray-solid:#9BA1A0;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; overflow-x:hidden; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.45;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
+
+  input, textarea, select{
+    font-family:inherit;
+    font-size:0.92rem;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:0.4rem 0.55rem;
+  }
+  input:focus, textarea:focus, select:focus{ border-color:var(--accent); }
+  textarea{ resize:vertical; min-height:2.2rem; }
+
+  button.btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.85rem;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    padding:0.45rem 0.75rem;
+    border-radius:7px;
+    cursor:pointer;
+  }
+  button.btn:hover{ border-color:var(--line-strong); }
+  button.btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-contrast); }
+  button.btn.primary:hover{ background:var(--accent-strong); }
+  button.btn.ghost{ background:transparent; border-color:transparent; }
+  button.btn.ghost:hover{ background:var(--surface-2); }
+  button.icon-btn{
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink-soft);
+    width:1.85rem; height:1.85rem;
+    border-radius:6px;
+    display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:0.85rem; line-height:1;
+    padding:0;
+  }
+  button.icon-btn:hover{ color:var(--ink); border-color:var(--line-strong); }
+  button.icon-btn.danger:hover{ color:var(--danger); border-color:var(--danger); }
+
+  .hue-amber  { --hue-solid:var(--cat-amber-solid);  --hue-tint:var(--cat-amber-tint); }
+  .hue-indigo { --hue-solid:var(--cat-indigo-solid); --hue-tint:var(--cat-indigo-tint); }
+  .hue-green  { --hue-solid:var(--cat-green-solid);  --hue-tint:var(--cat-green-tint); }
+  .hue-taupe  { --hue-solid:var(--cat-taupe-solid);  --hue-tint:var(--cat-taupe-tint); }
+  .hue-plum   { --hue-solid:var(--cat-plum-solid);   --hue-tint:var(--cat-plum-tint); }
+  .hue-rust   { --hue-solid:var(--cat-rust-solid);   --hue-tint:var(--cat-rust-tint); }
+  .hue-slate  { --hue-solid:var(--cat-slate-solid);  --hue-tint:var(--cat-slate-tint); }
+  .hue-rose   { --hue-solid:var(--cat-rose-solid);   --hue-tint:var(--cat-rose-tint); }
+  .hue-gray   { --hue-solid:var(--cat-gray-solid);   --hue-tint:var(--cat-gray-tint); }
+
+  /* ---------- layout ---------- */
+  .app{ display:grid; grid-template-columns:280px 1fr; min-height:100vh; }
+  .sidebar{
+    background:var(--surface-2);
+    border-right:1px solid var(--line);
+    padding:1.1rem 0.9rem;
+    display:flex; flex-direction:column; gap:0.9rem;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.02rem;
+    letter-spacing:0.01em;
+    display:flex; align-items:center; gap:0.45rem;
+  }
+  .brand .mark{ font-size:1.15rem; }
+  .sidebar-label{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-faint);
+    margin-top:0.2rem;
+  }
+  .scenario-list{ display:flex; flex-direction:column; gap:0.45rem; overflow-y:auto; }
+  .scenario-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:0.55rem 0.65rem;
+    cursor:pointer;
+    display:flex; flex-direction:column; gap:0.25rem;
+  }
+  .scenario-item:hover{ border-color:var(--line-strong); }
+  .scenario-item.active{ border-color:var(--accent); background:var(--accent-soft); }
+  .scenario-item .s-title{ font-weight:600; font-size:0.9rem; }
+  .status-badge{
+    display:inline-flex; align-items:center; gap:0.3rem; align-self:flex-start;
+    font-size:0.68rem; font-weight:700; letter-spacing:0.01em;
+    border-radius:20px; padding:0.15rem 0.55rem; white-space:nowrap;
+  }
+  .status-badge.incomplete{ background:var(--danger-soft); color:var(--danger); }
+  .status-badge.material{ background:var(--cat-amber-tint); color:var(--cat-amber-solid); }
+  .status-badge.ready{ background:var(--cat-green-tint); color:var(--cat-green-solid); }
+  .status-badge.done{ background:var(--surface-2); color:var(--ink-faint); border:1px solid var(--line); }
+  .scenario-item .s-meta{ font-size:0.74rem; color:var(--ink-soft); font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+  .scenario-item .s-actions{ display:flex; align-items:center; gap:0.3rem; margin-top:0.15rem; }
+  .scenario-item .s-actions button{ flex:0 0 auto; width:1.55rem; height:1.55rem; font-size:0.72rem; }
+  .scenario-folder-select{
+    flex:1 1 auto; min-width:0; font-size:0.7rem; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:6px; background:var(--surface); padding:0.15rem 0.25rem;
+  }
+  .sidebar-buttons{ display:flex; gap:0.4rem; }
+  .sidebar-buttons .btn{ flex:1 1 auto; }
+  .sidebar-footer{
+    margin-top:auto; padding-top:0.7rem; border-top:1px solid var(--line);
+    font-size:0.68rem; line-height:1.45; color:var(--ink-faint);
+  }
+  .folder-group{ display:flex; flex-direction:column; gap:0.4rem; }
+  .folder-group + .folder-group{ margin-top:0.3rem; }
+  .folder-header{
+    display:flex; align-items:center; gap:0.35rem; padding:0.2rem 0.15rem;
+    cursor:pointer; user-select:none; font-family:var(--font-display);
+    font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+    color:var(--ink-soft);
+  }
+  .folder-header.no-toggle{ cursor:default; color:var(--ink-faint); }
+  .folder-toggle-icon{ flex:0 0 auto; width:0.9em; text-align:center; }
+  .folder-name{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .folder-count{ flex:0 0 auto; font-family:var(--font-mono); font-weight:400; color:var(--ink-faint); }
+  .folder-actions{ flex:0 0 auto; display:flex; gap:0.15rem; opacity:0; transition:opacity 0.1s ease; }
+  .folder-header:hover .folder-actions{ opacity:1; }
+  .folder-actions button{ width:1.4rem; height:1.4rem; font-size:0.68rem; }
+  .folder-empty{ font-size:0.74rem; color:var(--ink-faint); font-style:italic; padding:0.2rem 0.4rem 0.3rem; }
+
+  .main{ padding:1.1rem 1.4rem 3rem; min-width:0; }
+  .topbar{
+    display:flex; align-items:center; justify-content:flex-end; gap:0.7rem; flex-wrap:wrap;
+    margin-bottom:0.9rem;
+  }
+  #theme-toggle{ font-size:0.85rem; }
+  .sync-status{ display:flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--ink-soft); }
+  .sync-dot{ width:0.5rem; height:0.5rem; border-radius:50%; background:var(--ink-faint); }
+  .sync-dot.saved{ background:var(--meter-ok); }
+  .sync-dot.saving{ background:var(--meter-warn); animation:pulse 1.1s ease-in-out infinite; }
+  .sync-dot.error{ background:var(--danger); }
+  .sync-dot.local{ background:var(--ink-faint); }
+  .sync-dot.readonly{ background:var(--ink-faint); }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
+
+  .readonly-banner{
+    background:var(--danger-soft); color:var(--danger); border-radius:8px;
+    padding:0.55rem 0.8rem; font-size:0.85rem; margin-bottom:0.9rem;
+  }
+
+  .scenario-header{ margin-bottom:1.1rem; }
+  .title-input{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(1.35rem, 1.05rem + 1vw, 1.9rem);
+    text-wrap:balance;
+    border:1px solid transparent; background:transparent;
+    padding:0.15rem 0.3rem; margin-left:-0.3rem;
+    width:100%; border-radius:7px;
+  }
+  .title-input:hover, .title-input:focus{ border-color:var(--line); background:var(--surface); }
+  .subtitle-input{
+    border:1px solid transparent; background:transparent; color:var(--ink-soft);
+    padding:0.1rem 0.3rem; margin-left:-0.3rem; font-size:0.9rem; width:100%;
+  }
+  .subtitle-input:hover, .subtitle-input:focus{ border-color:var(--line); background:var(--surface); }
+  .scenario-config{ display:flex; flex-wrap:wrap; gap:1.1rem; margin-top:0.5rem; align-items:center; }
+  .field-inline{ display:flex; align-items:center; gap:0.4rem; font-size:0.82rem; color:var(--ink-soft); }
+  .field-inline input{ width:5.5rem; }
+  .field-inline input.time{ width:4.6rem; font-family:var(--font-mono); }
+  .field-inline input.trainer-input{ width:9rem; }
+  .field-inline input.location-input{ width:11rem; }
+
+  /* Sessions supplémentaires (rejouer le même scénario à d'autres dates) : puces bleutées (--accent) pour
+     bien se distinguer visuellement des puces "vacances" (teinte rose) du calendrier. */
+  .sessions-section{ margin-top:0.7rem; }
+  .sessions-label{ font-size:0.82rem; color:var(--ink-soft); margin-bottom:0.4rem; }
+  .sessions-chips{ display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem; }
+  .session-chip{ display:flex; align-items:center; gap:0.35rem; background:var(--accent-soft); border:1px solid var(--accent); color:var(--ink); border-radius:20px; padding:0.25rem 0.3rem 0.25rem 0.65rem; font-size:0.78rem; }
+  .session-chip button{ width:1.2rem; height:1.2rem; font-size:0.65rem; border:none; background:transparent; color:var(--ink-soft); cursor:pointer; padding:0; }
+  .session-chip button:hover{ color:var(--ink); }
+  .session-form{ display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:0.5rem; padding:0.65rem; background:var(--surface); border:1px dashed var(--line-strong); border-radius:9px; }
+  .session-form input[type="text"]{ width:10.5rem; }
+  .session-date-field{ display:flex; align-items:center; gap:0.3rem; font-size:0.78rem; color:var(--ink-soft); }
+  .session-add-btn{ background:none; border:1px dashed var(--line-strong); color:var(--ink-soft); border-radius:8px; padding:0.3rem 0.7rem; font-size:0.78rem; cursor:pointer; }
+  .session-add-btn:hover{ border-color:var(--accent); color:var(--ink); }
+
+  .days{ display:flex; gap:1.3rem; flex-wrap:wrap; align-items:flex-start; }
+  .day-col{ flex:1 1 380px; min-width:280px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0.9rem; }
+  .day-head{ display:flex; align-items:baseline; justify-content:space-between; gap:0.6rem; margin-bottom:0.7rem; flex-wrap:wrap; }
+  .day-label{
+    font-family:var(--font-display); font-weight:700; font-size:0.95rem;
+    text-transform:uppercase; letter-spacing:0.05em;
+    border:1px solid transparent; background:transparent; padding:0.1rem 0.25rem; margin-left:-0.25rem;
+  }
+  .day-label:hover, .day-label:focus{ border-color:var(--line); background:var(--surface-2); }
+
+  .meter{ margin-bottom:0.85rem; }
+  .meter.meter-bottom{ margin-bottom:0; margin-top:0.9rem; padding-top:0.75rem; border-top:1px solid var(--line); }
+  .meter-bar{ height:12px; border-radius:6px; background:var(--surface-2); display:flex; }
+  .meter-seg{ height:100%; flex:0 0 auto; position:relative; cursor:default; }
+  .meter-seg:first-child{ border-top-left-radius:6px; border-bottom-left-radius:6px; }
+  .meter-seg:last-child{ border-top-right-radius:6px; border-bottom-right-radius:6px; }
+  .meter-seg + .meter-seg{ box-shadow: inset 1px 0 0 var(--surface); }
+  .meter-seg-tip{
+    position:absolute; bottom:calc(100% + 7px); left:50%; transform:translateX(-50%);
+    background:var(--ink); color:var(--bg); font-size:0.7rem; line-height:1.3;
+    padding:0.3rem 0.55rem; border-radius:6px; max-width:12rem; width:max-content;
+    text-align:center; white-space:normal; pointer-events:none; opacity:0;
+    transition:opacity 0.12s ease; z-index:20; box-shadow:0 2px 8px rgba(0,0,0,0.2);
+  }
+  .meter-seg-tip::after{
+    content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+    border:5px solid transparent; border-top-color:var(--ink);
+  }
+  .meter-seg:hover .meter-seg-tip{ opacity:1; }
+  .meter-text{ font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-soft); margin-top:0.3rem; font-variant-numeric:tabular-nums; }
+  .meter-text.warn{ color:var(--meter-warn); }
+  .meter-text.over{ color:var(--meter-over); font-weight:600; }
+
+  .timeline{ display:flex; flex-direction:column; }
+  .block-row{ display:flex; gap:0.6rem; }
+  .time-gutter{
+    flex:0 0 3.6rem; font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-faint);
+    padding-top:0.7rem; text-align:right; font-variant-numeric:tabular-nums; line-height:1.3;
+  }
+  .t-time{ display:inline-block; }
+  .t-time.t-highlight{ color:var(--ink); font-weight:700; font-size:0.78rem; }
+  .block-card{
+    flex:1 1 auto; min-width:0; margin:0.35rem 0;
+    border:1px solid var(--line); border-left:6px solid var(--hue-solid, var(--line-strong));
+    background:var(--hue-tint, var(--surface)); border-radius:8px; padding:0.55rem 0.65rem 0.6rem;
+  }
+  .block-card.dragging{ opacity:0.45; }
+  .block-card.drop-before{ box-shadow:0 -2px 0 0 var(--accent); }
+  .block-card.drop-after{ box-shadow:0 2px 0 0 var(--accent); }
+  .block-meta-row{ display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; }
+  .drag-handle{ cursor:grab; color:var(--ink-faint); font-size:0.9rem; padding:0 0.1rem; user-select:none; }
+  .type-badge{
+    display:inline-flex; align-items:center; gap:0.35rem;
+    background:var(--surface); border:1px solid var(--hue-solid); border-radius:20px;
+    padding:0.15rem 0.55rem 0.15rem 0.45rem;
+  }
+  .type-dot{ width:0.55rem; height:0.55rem; border-radius:50%; background:var(--hue-solid); flex:0 0 auto; }
+  .type-select{ font-size:0.74rem; font-weight:600; color:var(--hue-solid); border:none; background:transparent; padding:0.1rem 0; max-width:8rem; }
+  .block-title-row{ margin-top:0.35rem; }
+  .block-title{ width:100%; font-weight:600; font-size:0.98rem; border:1px solid transparent; background:transparent; padding:0.2rem 0.3rem; margin-left:-0.3rem; border-radius:5px; }
+  .block-title:hover, .block-title:focus{ border-color:var(--line); background:var(--surface-2); }
+  .duration-field{ display:flex; align-items:center; gap:0.25rem; font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-soft); }
+  .duration-field input{ width:3.4rem; font-family:var(--font-mono); text-align:right; padding:0.3rem 0.4rem; }
+  .modality-select{ font-size:0.76rem; font-weight:500; border:1px solid var(--line); background:var(--surface); border-radius:20px; padding:0.2rem 0.5rem; color:var(--ink-soft); }
+  /* Les modalités reprennent la couleur du bloc (--hue-solid/--hue-tint, hérités de .block-card) ;
+     seule la teinte (part de solid mélangée au tint) varie, du plus clair (Individuel) au plus sombre (Plénière). */
+  .modality-select.mod-individuel{ border-color:var(--hue-solid, var(--line-strong)); background:var(--hue-tint, var(--surface-2)); color:var(--ink); font-weight:700; }
+  .modality-select.mod-binomes{ border-color:var(--hue-solid, var(--line-strong)); background:var(--hue-tint, var(--surface-2)); color:var(--ink); font-weight:700; }
+  .modality-select.mod-groupes{ border-color:var(--hue-solid, var(--line-strong)); background:var(--hue-tint, var(--surface-2)); color:var(--ink); font-weight:700; }
+  .modality-select.mod-echanges{ border-color:var(--hue-solid, var(--line-strong)); background:var(--hue-tint, var(--surface-2)); color:var(--ink); font-weight:700; }
+  .modality-select.mod-plenaire{ border-color:var(--hue-solid, var(--line-strong)); background:var(--hue-solid, var(--line-strong)); color:var(--ink); font-weight:700; }
+  @supports (background: color-mix(in srgb, red 10%, blue)){
+    .modality-select.mod-individuel{ background: color-mix(in srgb, var(--hue-solid, var(--line-strong)) 6%,  var(--hue-tint, var(--surface-2)) 94%); }
+    .modality-select.mod-binomes{    background: color-mix(in srgb, var(--hue-solid, var(--line-strong)) 16%, var(--hue-tint, var(--surface-2)) 84%); }
+    .modality-select.mod-groupes{    background: color-mix(in srgb, var(--hue-solid, var(--line-strong)) 26%, var(--hue-tint, var(--surface-2)) 74%); }
+    .modality-select.mod-echanges{   background: color-mix(in srgb, var(--hue-solid, var(--line-strong)) 36%, var(--hue-tint, var(--surface-2)) 64%); }
+    .modality-select.mod-plenaire{   background: color-mix(in srgb, var(--hue-solid, var(--line-strong)) 48%, var(--hue-tint, var(--surface-2)) 52%); }
+  }
+  .presenter-select{ font-size:0.76rem; font-weight:500; border:1px solid var(--line); background:var(--surface); border-radius:20px; padding:0.2rem 0.5rem; color:var(--ink-soft); max-width:20rem; }
+  .block-controls{ display:flex; gap:0.25rem; margin-left:auto; }
+  .block-notes{ width:100%; margin-top:0.4rem; font-size:0.84rem; border-color:var(--line); background:var(--bg); resize:none; overflow:hidden; }
+  .restitution-row{ display:flex; align-items:flex-start; gap:0.4rem; margin-top:0.4rem; }
+  .restitution-icon{ flex:0 0 auto; font-size:0.95rem; line-height:1; opacity:0.85; padding-top:0.45rem; }
+  .block-restitution{ flex:1 1 auto; min-width:0; font-size:0.84rem; border-color:var(--line); background:var(--bg); border-left:3px solid var(--hue-solid, var(--line-strong)); resize:none; overflow:hidden; }
+  .materials-row{ display:flex; align-items:center; gap:0.4rem; margin-top:0.35rem; }
+  .materials-icon{ flex:0 0 auto; font-size:0.95rem; line-height:1; opacity:0.8; }
+  .block-materials{ flex:1 1 auto; min-width:0; font-size:0.8rem; color:var(--ink-soft); border-color:transparent; background:transparent; padding:0.15rem 0.3rem; }
+  .block-materials:hover, .block-materials:focus{ border-color:var(--line); background:var(--surface-2); }
+  .block-materials::placeholder{ color:var(--ink-faint); }
+  .materials-ready{ display:flex; align-items:center; gap:0.25rem; font-size:0.74rem; color:var(--ink-faint); white-space:nowrap; flex:0 0 auto; cursor:pointer; user-select:none; }
+  .materials-ready input[type=checkbox]{ cursor:pointer; margin:0; }
+  .materials-row.is-ready .materials-ready{ color:var(--meter-ok); font-weight:600; }
+  .materials-none{ display:flex; align-items:center; gap:0.25rem; font-size:0.74rem; color:var(--ink-faint); white-space:nowrap; flex:0 0 auto; cursor:pointer; user-select:none; }
+  .materials-none input[type=checkbox]{ cursor:pointer; margin:0; }
+  .materials-row.is-none .materials-none{ color:var(--ink-soft); font-weight:600; }
+  .materials-row.is-none .materials-icon{ opacity:0.4; }
+  .materials-row.is-none .block-materials{ opacity:0.5; }
+
+  .add-block-wrap{ margin-top:0.5rem; }
+  .type-picker{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.5rem; padding:0.6rem; background:var(--surface-2); border-radius:9px; }
+  .type-chip{
+    display:flex; align-items:center; gap:0.35rem;
+    border:1px solid var(--hue-solid, var(--line)); background:var(--hue-tint, var(--surface)); border-radius:20px;
+    padding:0.3rem 0.6rem; font-size:0.78rem; font-weight:600; cursor:pointer; color:var(--hue-solid, var(--ink));
+  }
+  .type-chip .type-dot{ width:0.5rem; height:0.5rem; }
+  .type-chip:hover{ filter:brightness(0.96); }
+  .type-chip.new-type{ border-style:dashed; color:var(--ink-soft); }
+  .new-type-form{ display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem; margin-top:0.5rem; padding:0.55rem; background:var(--surface); border:1px dashed var(--line-strong); border-radius:9px; }
+  .new-type-form input[type=text]{ flex:1 1 10rem; }
+  .hue-swatches{ display:flex; gap:0.3rem; }
+  .hue-swatch{ width:1.15rem; height:1.15rem; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; }
+  .hue-swatch.selected{ border-color:var(--ink); }
+
+  .empty-state{ text-align:center; padding:3rem 1rem; color:var(--ink-soft); }
+  .empty-state h2{ font-family:var(--font-display); color:var(--ink); }
+
+  hr.sep{ border:none; border-top:1px solid var(--line); margin:0.9rem 0; }
+
+  /* ---------- print ---------- */
+  .print-sheet{ display:none; }
+  @media print{
+    .app{ display:none; }
+    .print-sheet{ display:block; }
+    body{ background:#fff; color:#000; }
+    @page{ margin:14mm 12mm; }
+    .p-title{ font-family:var(--font-display); font-size:20pt; margin:0 0 2pt; }
+    .p-subtitle{ color:#444; margin:0 0 10pt; font-size:10pt; }
+    .p-day{ margin-top:14pt; }
+    .p-day + .p-day{ page-break-before:always; break-before:page; margin-top:0; }
+    .p-day h2{ font-family:var(--font-display); font-size:13pt; text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid #000; padding-bottom:3pt; }
+    .p-row{ display:flex; gap:10pt; padding:5pt 0; border-bottom:0.5pt solid #ccc; break-inside:avoid; }
+    .p-time{ flex:0 0 70pt; font-family:var(--font-mono); font-size:9.5pt; }
+    .p-body b{ font-size:10.5pt; }
+    .p-type{ font-size:8pt; text-transform:uppercase; letter-spacing:0.05em; color:#555; }
+    .p-notes, .p-materials{ font-size:9pt; color:#333; margin-top:2pt; }
+  }
+
+  /* ---------- export vers Magistère ---------- */
+  .format-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:100;
+    display:flex; align-items:center; justify-content:center; padding:1rem;
+  }
+  .format-panel{
+    background:var(--surface); border-radius:12px; border:1px solid var(--line);
+    width:100%; max-width:26rem; box-shadow:0 12px 40px rgba(0,0,0,0.25);
+  }
+  .format-panel-head{
+    display:flex; align-items:center; justify-content:space-between; gap:0.8rem;
+    padding:0.9rem 1rem; border-bottom:1px solid var(--line);
+  }
+  .format-panel-title{ font-family:var(--font-display); font-weight:700; font-size:1rem; }
+  .format-panel-body{ padding:1rem; }
+  .format-panel-sub{ font-size:0.82rem; color:var(--ink-soft); margin-bottom:0.8rem; }
+  .new-scenario-folder-select{
+    display:block; width:100%; font-size:0.85rem; color:var(--ink); font-family:var(--font-body);
+    border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:0.4rem 0.6rem; margin-bottom:1.1rem;
+  }
+  .format-choice-grid{ display:flex; flex-direction:column; gap:0.5rem; }
+  .format-choice-btn{
+    display:flex; align-items:center; gap:0.6rem; width:100%; text-align:left;
+    padding:0.65rem 0.8rem; border:1px solid var(--line); border-radius:10px;
+    background:var(--surface); cursor:pointer; transition:border-color 0.1s ease, background 0.1s ease;
+    font-family:inherit; color:var(--ink);
+  }
+  .format-choice-btn:hover, .format-choice-btn:focus-visible{ border-color:var(--accent); background:var(--accent-soft); }
+  .format-choice-icon{ font-size:1.3rem; flex:0 0 auto; }
+  .format-choice-label{ font-weight:700; font-size:0.9rem; }
+  .format-choice-meta{ font-size:0.76rem; color:var(--ink-faint); margin-left:auto; flex:0 0 auto; }
+
+  .types-panel{ max-width:34rem; max-height:80vh; display:flex; flex-direction:column; }
+  .types-panel .format-panel-head{ align-items:flex-start; }
+  .types-panel-sub{ margin-bottom:0; max-width:26rem; }
+  .types-panel .format-panel-body{ overflow-y:auto; }
+  .type-row{ display:flex; align-items:center; gap:0.6rem; padding:0.5rem 0.2rem; border-bottom:1px solid var(--line); }
+  .type-row:last-child{ border-bottom:none; }
+  .type-row-dot{ width:0.9rem; height:0.9rem; border-radius:50%; flex:0 0 auto; }
+  .type-row-input{ flex:1 1 auto; min-width:0; font-weight:600; }
+  .type-row-meta{ flex:0 0 auto; font-size:0.72rem; color:var(--ink-faint); white-space:nowrap; }
+
+  .magistere-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:100;
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:3vh 1rem; overflow-y:auto;
+  }
+  .magistere-panel{
+    background:var(--surface); border-radius:12px; border:1px solid var(--line);
+    width:100%; max-width:56rem; max-height:94vh; display:flex; flex-direction:column;
+    box-shadow:0 12px 40px rgba(0,0,0,0.25);
+  }
+  .magistere-panel-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:0.8rem;
+    padding:1rem 1.1rem; border-bottom:1px solid var(--line);
+  }
+  .magistere-panel-title{ font-family:var(--font-display); font-weight:700; font-size:1.05rem; }
+  .magistere-panel-sub{ font-size:0.8rem; color:var(--ink-soft); margin-top:0.3rem; max-width:44rem; }
+  .magistere-panel-sub code{ font-family:var(--font-mono); background:var(--surface-2); padding:0.05rem 0.3rem; border-radius:4px; }
+  .magistere-panel-body{ padding:1rem 1.1rem 1.3rem; overflow-y:auto; }
+  .magistere-day-block{ margin-bottom:1.4rem; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .magistere-day-head{
+    display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;
+    padding:0.6rem 0.8rem; background:var(--surface-2);
+  }
+  .magistere-day-head strong{ font-family:var(--font-display); font-size:0.9rem; }
+  .magistere-preview{
+    padding:0.8rem; background:var(--bg); font-size:0.85rem; overflow-x:auto;
+  }
+  .magistere-preview table{ border-collapse:collapse; width:100%; }
+  .magistere-preview th, .magistere-preview td{ border:1px solid var(--line); padding:0.35rem 0.5rem; text-align:left; vertical-align:top; font-size:0.82rem; }
+  .magistere-preview th{ background:var(--surface-2); }
+  .magistere-code{
+    width:100%; font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-soft);
+    background:var(--surface-2); border-top:1px solid var(--line); border-radius:0;
+    min-height:5.5rem; padding:0.6rem 0.8rem;
+  }
+  .magistere-copy-row{ display:flex; align-items:center; gap:0.6rem; padding:0.5rem 0.8rem; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .magistere-copy-note{ font-size:0.76rem; color:var(--ink-faint); }
+  .magistere-top-actions{ display:flex; gap:0.6rem; margin-bottom:1.1rem; flex-wrap:wrap; }
+
+  /* ---------- calendrier annuel ---------- */
+  .calendar-back-btn{ margin-bottom:0.9rem; }
+  .calendar-toolbar{ display:flex; align-items:center; gap:0.9rem; flex-wrap:wrap; margin-bottom:0.9rem; }
+  .calendar-year-nav{ display:flex; align-items:center; gap:0.5rem; font-family:var(--font-display); font-weight:700; font-size:0.95rem; }
+  .calendar-year-nav button{ width:1.9rem; height:1.9rem; }
+  .calendar-legend{ display:flex; align-items:center; gap:0.9rem; font-size:0.75rem; color:var(--ink-soft); flex-wrap:wrap; margin-left:auto; }
+  .calendar-legend-item{ display:flex; align-items:center; gap:0.3rem; }
+  .legend-swatch{ width:0.8rem; height:0.8rem; border-radius:3px; flex:0 0 auto; display:inline-block; }
+  .legend-swatch.weekend{ background:var(--cat-slate-tint); border:1px solid var(--cat-slate-solid); }
+  .legend-swatch.holiday{ background:var(--cat-rose-tint); border:1px solid var(--cat-rose-solid); }
+  .legend-swatch.blocked{ background:var(--cat-plum-tint); border:1px solid var(--cat-plum-solid); }
+  .legend-swatch.status-incomplete{ background:var(--danger); border-radius:50%; }
+  .legend-swatch.status-material{ background:var(--cat-amber-solid); border-radius:50%; }
+  .legend-swatch.status-ready{ background:var(--cat-green-solid); border-radius:50%; }
+  .legend-swatch.status-done{ background:var(--ink-faint); border-radius:50%; }
+  .calendar-holidays{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.9rem; }
+  .holiday-chip{ display:flex; align-items:center; gap:0.35rem; background:var(--cat-rose-tint); border:1px solid var(--cat-rose-solid); color:var(--ink); border-radius:20px; padding:0.25rem 0.3rem 0.25rem 0.65rem; font-size:0.78rem; }
+  .holiday-chip button{ width:1.2rem; height:1.2rem; font-size:0.65rem; border:none; background:transparent; color:var(--ink-soft); cursor:pointer; padding:0; }
+  .holiday-chip button:hover{ color:var(--ink); }
+  .holiday-form{ display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:1.1rem; padding:0.65rem; background:var(--surface); border:1px dashed var(--line-strong); border-radius:9px; }
+  .holiday-form input[type=text]{ flex:1 1 12rem; }
+  .holiday-form input[type=date]{ font-family:var(--font-mono); }
+  .calendar-blocked-days{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.9rem; }
+  .blockedday-chip{ display:flex; align-items:center; gap:0.35rem; background:var(--cat-plum-tint); border:1px solid var(--cat-plum-solid); color:var(--ink); border-radius:20px; padding:0.25rem 0.3rem 0.25rem 0.65rem; font-size:0.78rem; }
+  .blockedday-chip button{ width:1.2rem; height:1.2rem; font-size:0.65rem; border:none; background:transparent; color:var(--ink-soft); cursor:pointer; padding:0; }
+  .blockedday-chip button:hover{ color:var(--ink); }
+  .blockedday-form{ display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:1.1rem; padding:0.65rem; background:var(--surface); border:1px dashed var(--line-strong); border-radius:9px; }
+  .blockedday-form input[type=text]{ flex:1 1 12rem; }
+  .blockedday-form input[type=date]{ font-family:var(--font-mono); }
+  .blockedday-form-kind{ display:flex; align-items:center; gap:0.9rem; font-size:0.8rem; color:var(--ink-soft); flex:1 1 100%; }
+  .blockedday-form-kind label{ display:flex; align-items:center; gap:0.3rem; cursor:pointer; }
+  .weekend-days-config{ display:flex; align-items:center; flex-wrap:wrap; gap:0.7rem; font-size:0.78rem; color:var(--ink-soft); margin-bottom:0.9rem; padding:0.5rem 0.65rem; background:var(--surface); border:1px solid var(--line); border-radius:9px; }
+  .weekend-days-label{ font-weight:700; color:var(--ink); }
+  .weekend-day-toggle{ display:flex; align-items:center; gap:0.3rem; cursor:pointer; }
+  .calendar-year-input{ width:4.4rem; font-family:var(--font-mono); font-weight:700; text-align:center; padding:0.3rem 0.3rem; -moz-appearance:textfield; }
+  .calendar-months-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:1rem; }
+  .cal-month{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0.75rem; min-width:0; }
+  .cal-month-title{ font-family:var(--font-display); font-weight:700; font-size:0.88rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.55rem; text-align:center; }
+  .cal-weekdays, .cal-days-grid{ display:grid; grid-template-columns:repeat(7, 1fr); }
+  .cal-weekdays{ font-size:0.63rem; font-weight:700; color:var(--ink-faint); text-align:center; margin-bottom:0.25rem; }
+  /* min-width:0 est essentiel : sans lui, une grille CSS laisse un item imposer sa largeur de contenu minimale
+     (ex. un long titre de formation) à toute la colonne, ce qui déforme tout le calendrier. Le contenu variable
+     (titre de formation) est donc toujours réduit à une pastille de taille fixe — voir .cal-event-dot — jamais
+     affiché en texte libre dans la case, pour que la grille ne puisse plus jamais être cassée par son contenu. */
+  .cal-day{ min-height:3.4rem; min-width:0; border:1px solid var(--line); margin:-0.5px 0 0 -0.5px; padding:0.2rem 0.25rem; font-size:0.66rem; position:relative; }
+  .cal-day.outside{ visibility:hidden; }
+  .cal-day-num{ font-family:var(--font-mono); color:var(--ink-faint); }
+  .cal-day.weekend{ background:var(--cat-slate-tint); }
+  .cal-day.holiday{ background:var(--cat-rose-tint); }
+  .cal-day.holiday .cal-day-num{ color:var(--cat-rose-solid); font-weight:700; }
+  .cal-day.blocked{ background:var(--cat-plum-tint); }
+  .cal-day.blocked .cal-day-num{ color:var(--cat-plum-solid); font-weight:700; }
+  .cal-day.today{ box-shadow:inset 0 0 0 2px var(--accent); z-index:1; }
+  .cal-day-events{ display:flex; flex-wrap:wrap; gap:0.2rem; margin-top:0.2rem; }
+  .cal-event-dot{
+    flex:0 0 auto; width:0.6rem; height:0.6rem; border-radius:50%; background:var(--accent);
+    border:none; padding:0; cursor:pointer; position:relative;
+  }
+  /* Même code couleur que le badge de statut sur la carte du scénario (bibliothèque). */
+  .cal-event-dot.status-incomplete{ background:var(--danger); }
+  .cal-event-dot.status-material{ background:var(--cat-amber-solid); }
+  .cal-event-dot.status-ready{ background:var(--cat-green-solid); }
+  .cal-event-dot.status-done{ background:var(--ink-faint); }
+  .cal-event-dot:hover, .cal-event-dot:focus-visible{ filter:brightness(0.82); }
+  .cal-event-tip{
+    position:absolute; bottom:calc(100% + 7px); left:50%; transform:translateX(-50%);
+    background:var(--ink); color:var(--bg); font-size:0.7rem; line-height:1.3;
+    padding:0.3rem 0.55rem; border-radius:6px; max-width:11rem; width:max-content;
+    text-align:center; white-space:normal; pointer-events:none; opacity:0;
+    transition:opacity 0.12s ease; z-index:30; box-shadow:0 2px 8px rgba(0,0,0,0.2);
+  }
+  .cal-event-tip::after{
+    content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+    border:5px solid transparent; border-top-color:var(--ink);
+  }
+  .cal-event-dot:hover .cal-event-tip, .cal-event-dot:focus-visible .cal-event-tip{ opacity:1; }
+  .field-inline input.date-field{ width:8.3rem; font-family:var(--font-mono); }
+
+  @media (max-width:880px){
+    .app{ grid-template-columns:1fr; }
+    .sidebar{ border-right:none; border-bottom:1px solid var(--line); }
+    .scenario-list{ flex-direction:row; overflow-x:auto; padding-bottom:0.3rem; }
+    .scenario-item{ min-width:210px; flex:0 0 auto; }
+    .main{ padding:1rem 0.9rem 3rem; }
+    .topbar{ justify-content:space-between; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark">🧩</span> Conducteur de Formation</div>
+    <div class="sidebar-label">Bibliothèque de scénarios</div>
+    <div class="scenario-list" id="scenario-list"></div>
+    <div class="sidebar-buttons">
+      <button class="btn primary" id="btn-new-scenario" type="button">+ Nouveau scénario</button>
+      <button class="btn ghost" id="btn-new-folder" type="button" title="Créer un dossier pour ranger tes scénarios">📁 + Dossier</button>
+    </div>
+    <div class="sidebar-footer">Créé par Mickaël Védrine avec l'aide de Claude.ai · Diffusé sous licence GNU GPL</div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="btn ghost" id="theme-toggle" type="button">🌓 Auto</button>
+      <button class="btn" id="btn-calendar" type="button" title="Vue calendrier de l'année scolaire (septembre à juin) : formations programmées, week-ends et vacances scolaires">🗓️ Calendrier</button>
+      <button class="btn" id="btn-manage-types" type="button" title="Renommer les types de blocs (Ouverture, Apport théorique, Pause…) — s'applique à tous les scénarios">🏷️ Types de blocs</button>
+      <button class="btn" id="btn-undo-move" type="button" title="Annuler le dernier déplacement de bloc (glisser-déposer ou flèches)" disabled>↩️ Annuler le déplacement</button>
+      <div class="sync-status"><span class="sync-dot" id="sync-dot"></span><span id="sync-text">—</span></div>
+      <button class="btn" id="btn-export-json" type="button" title="Télécharge un fichier .json avec toutes tes formations — dépose-le dans ton Dropbox pour le retrouver sur un autre appareil.">💾 Exporter (.json)</button>
+      <button class="btn" id="btn-import-json" type="button" title="Charge un fichier .json précédemment exporté (ex. depuis ton Dropbox) — remplace les données actuelles sur cet appareil.">📂 Importer (.json)</button>
+      <input type="file" id="import-file-input" accept="application/json,.json" style="display:none">
+      <button class="btn" id="btn-print" type="button">Imprimer / Exporter PDF</button>
+      <button class="btn" id="btn-export-magistere" type="button" title="Génère un code HTML prêt à coller dans le résumé d'une section (ou une page) sur Magistère.">🎓 Export Magistère</button>
+    </div>
+    <div id="main-content"></div>
+  </main>
+</div>
+
+<div class="print-sheet" id="print-sheet"></div>
+
+<div class="format-overlay" id="new-scenario-overlay" style="display:none;">
+  <div class="format-panel">
+    <div class="format-panel-head">
+      <div class="format-panel-title">Nouveau scénario</div>
+      <button class="icon-btn" id="btn-format-close" type="button" aria-label="Fermer" title="Fermer">✕</button>
+    </div>
+    <div class="format-panel-body">
+      <div class="format-panel-sub">Dossier (optionnel) :</div>
+      <select class="new-scenario-folder-select" id="new-scenario-folder-select" aria-label="Dossier pour le nouveau scénario">
+        <option value="">Sans dossier</option>
+      </select>
+      <div class="format-panel-sub">Choisis la durée de la formation :</div>
+      <div class="format-choice-grid">
+        <button class="format-choice-btn" type="button" data-format="half">
+          <span class="format-choice-icon" aria-hidden="true">🌓</span>
+          <span class="format-choice-label">Demi-journée</span>
+          <span class="format-choice-meta">1 demi-journée</span>
+        </button>
+        <button class="format-choice-btn" type="button" data-format="one">
+          <span class="format-choice-icon" aria-hidden="true">☀️</span>
+          <span class="format-choice-label">1 jour</span>
+          <span class="format-choice-meta">1 journée complète</span>
+        </button>
+        <button class="format-choice-btn" type="button" data-format="two">
+          <span class="format-choice-icon" aria-hidden="true">📅</span>
+          <span class="format-choice-label">2 jours</span>
+          <span class="format-choice-meta">2 journées complètes</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="format-overlay" id="types-overlay" style="display:none;">
+  <div class="format-panel types-panel">
+    <div class="format-panel-head">
+      <div>
+        <div class="format-panel-title">🏷️ Types de blocs</div>
+        <div class="format-panel-sub types-panel-sub">Renomme un type ci-dessous : le nouveau nom s'applique aussitôt à tous les scénarios (existants et à venir) qui utilisent ce type.</div>
+      </div>
+      <button class="icon-btn" id="btn-types-close" type="button" aria-label="Fermer" title="Fermer">✕</button>
+    </div>
+    <div class="format-panel-body" id="types-panel-body"></div>
+  </div>
+</div>
+
+<div class="magistere-overlay" id="magistere-overlay" style="display:none;">
+  <div class="magistere-panel">
+    <div class="magistere-panel-head">
+      <div>
+        <div class="magistere-panel-title">🎓 Export vers Magistère</div>
+        <div class="magistere-panel-sub">Magistère est basé sur Moodle. Colle le code ci-dessous via le bouton <code>&lt;/&gt;</code> « Modifier le code source » de l'éditeur (résumé de section, page ou étiquette), puis valide.</div>
+      </div>
+      <button class="icon-btn" id="btn-magistere-close" type="button" aria-label="Fermer" title="Fermer">✕</button>
+    </div>
+    <div class="magistere-panel-body" id="magistere-panel-body"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LS_STATE_KEY = "conducteur-formation-state-v1";
+  var LS_ACTIVE_KEY = "conducteur-formation-active-v1";
+  var DATA_PATH = "data/state.json";
+
+  var HUES = ["amber","indigo","green","taupe","plum","rust","slate","rose","gray"];
+  var MODALITIES = ["Plénière","Échanges","Groupes","Binômes","Individuel"];
+  var MODALITY_META = {
+    "Plénière":   { icon:"🎤", cls:"mod-plenaire",   entity:"&#127908;" },
+    "Échanges":   { icon:"💬", cls:"mod-echanges",   entity:"&#128172;" },
+    "Groupes":    { icon:"👥", cls:"mod-groupes",    entity:"&#128101;" },
+    "Binômes":    { icon:"🤝", cls:"mod-binomes",    entity:"&#129309;" },
+    "Individuel": { icon:"🧍", cls:"mod-individuel", entity:"&#129485;" }
+  };
+  var ATELIER_TYPE_ID = "atelier";
+  var PAUSE_TYPE_ID = "pause";
+  var THEORIE_TYPE_ID = "theorie";
+
+  var DEFAULT_TYPES = [
+    { id:"ouverture",  label:"Ouverture / Icebreaker", hue:"amber",  defaultMinutes:20, custom:false },
+    { id:"theorie",    label:"Apport théorique",       hue:"indigo", defaultMinutes:40, custom:false },
+    { id:"atelier",    label:"Atelier pratique",       hue:"green",  defaultMinutes:60, custom:false },
+    { id:"pause",      label:"Pause",                  hue:"gray",   defaultMinutes:15, custom:false },
+    { id:"debrief",    label:"Debrief / Bilan",        hue:"plum",   defaultMinutes:20, custom:false },
+    { id:"evaluation", label:"Évaluation / Quiz",      hue:"rust",   defaultMinutes:25, custom:false }
+  ];
+
+  function uid(prefix){
+    return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
+  }
+
+  function seedState(){
+    var d1 = uid("day"), d2 = uid("day");
+    return {
+      blockTypes: DEFAULT_TYPES.slice(),
+      folders: [],
+      holidays: [],
+      blockedDays: [],
+      weekendDays: [5, 6], // vendredi, samedi (Date.getDay() : 0=dimanche…6=samedi) — modifiable dans le calendrier
+      scenarios: [
+        {
+          id: uid("sc"),
+          title: "Exemple : Prise de parole en public",
+          subtitle: "À modifier ou à supprimer — sert de modèle de départ",
+          location: "",
+          trainer1: "",
+          trainer2: "",
+          folderId: null,
+          dayTargetMinutes: 420,
+          extraSessions: [],
+          days: [
+            { id:d1, label:"Jour 1", start:"09:00", date:"", blocks:[
+              mkBlock("ouverture", "Accueil et tour de table", 20, "Se présenter, attentes de chacun.", ""),
+              mkBlock("theorie", "Les fondamentaux de la prise de parole", 45, "Voix, posture, respiration.", "Vidéoprojecteur"),
+              mkBlock("pause", "Pause", 15, "", ""),
+              mkBlock("atelier", "Exercice : discours impromptu", 60, "Chaque participant improvise 2 minutes.", "Chronomètre, sujets sur cartes"),
+              mkBlock("debrief", "Retour sur les exercices", 20, "", "")
+            ]},
+            { id:d2, label:"Jour 2", start:"09:00", date:"", blocks:[
+              mkBlock("ouverture", "Retour sur le jour 1", 15, "", ""),
+              mkBlock("theorie", "Gérer le trac et les questions difficiles", 40, "", ""),
+              mkBlock("atelier", "Mise en situation filmée", 75, "Passage devant caméra + auto-critique.", "Caméra ou smartphone, trépied"),
+              mkBlock("pause", "Pause", 15, "", ""),
+              mkBlock("evaluation", "Évaluation finale et plan de progrès", 30, "", "")
+            ]}
+          ]
+        }
+      ]
+    };
+  }
+  function mkBlock(typeId, title, minutes, notes, materials, materialsReady, modality, restitution, presenter, materialsNone){
+    return { id: uid("bl"), typeId: typeId, title: title, minutes: minutes, notes: notes||"", materials: materials||"", materialsReady: !!materialsReady, modality: modality||"", restitution: restitution||"", presenter: presenter||"", materialsNone: !!materialsNone };
+  }
+  // Garde les types de blocs intégrés (non personnalisés) synchronisés avec DEFAULT_TYPES pour la
+  // couleur et la durée par défaut, pour que les mises à jour de ces réglages s'appliquent aussi aux
+  // scénarios déjà enregistrés. Le libellé n'est PAS resynchronisé : une fois renommé par l'utilisateur
+  // (via 🏷️ Types de blocs), il reste tel quel — sinon un rechargement écraserait le renommage.
+  function migrateBlockTypes(s){
+    if(!s || !Array.isArray(s.blockTypes)) return s;
+    s.blockTypes.forEach(function(t){
+      if(t.custom) return;
+      var ref = null;
+      for(var i=0;i<DEFAULT_TYPES.length;i++){ if(DEFAULT_TYPES[i].id===t.id){ ref=DEFAULT_TYPES[i]; break; } }
+      if(!ref) return;
+      t.hue = ref.hue;
+      t.defaultMinutes = ref.defaultMinutes;
+    });
+    return s;
+  }
+  // S'assure que les états déjà enregistrés (avant l'introduction des dossiers, des dates de formation
+  // et du calendrier des vacances) ont bien tous les champs attendus.
+  function ensureFolders(s){
+    if(!s) return s;
+    if(!Array.isArray(s.folders)) s.folders = [];
+    if(!Array.isArray(s.holidays)) s.holidays = [];
+    if(!Array.isArray(s.blockedDays)) s.blockedDays = [];
+    if(!Array.isArray(s.weekendDays)) s.weekendDays = [5, 6]; // vendredi, samedi par défaut (ancien comportement figé)
+    if(Array.isArray(s.scenarios)){
+      s.scenarios.forEach(function(sc){
+        if(sc.folderId === undefined) sc.folderId = null;
+        if(sc.location === undefined) sc.location = "";
+        if(!Array.isArray(sc.extraSessions)) sc.extraSessions = [];
+        sc.extraSessions.forEach(function(session){ if(session.location === undefined) session.location = ""; });
+        if(Array.isArray(sc.days)){
+          sc.days.forEach(function(d){ if(d.date === undefined) d.date = ""; });
+        }
+      });
+    }
+    return s;
+  }
+  function trainerLabel(scenario, slot){
+    if(slot === "both") return trainerLabel(scenario,"1") + " & " + trainerLabel(scenario,"2");
+    var name = slot === "2" ? scenario.trainer2 : scenario.trainer1;
+    return name ? name : ("Formateur " + slot);
+  }
+
+  /* ---------------- state / persistence ---------------- */
+  var state = null;
+  var activeScenarioId = null;
+  var mode = "local"; // "cloud" | "local" | "readonly"
+  var artifactApi = null;
+  var saveTimer = null;
+  var openPickers = {}; // dayId -> bool
+  var pendingFocus = null; // blockId to focus after next render
+  var dragInfo = null; // {dayId, blockId}
+  var lastMove = null; // [{day, blocks}] snapshot to restore on undo, or null
+  var view = "scenario"; // "scenario" | "calendar"
+  var calendarStartYear = computeDefaultSchoolYear(); // année scolaire affichée : septembre de cette année à juin de l'année suivante
+  var calendarAddingHoliday = false;
+  var calendarEditingHolidayId = null;
+  var calendarAddingBlockedDay = false;
+  var calendarEditingBlockedDayId = null;
+  var calendarBlockedDayFormKind = "once"; // "once" (ponctuelle) | "weekly" (répétition) — type choisi dans le formulaire en cours
+  var calendarBlockedDayDraftLabel = ""; // motif en cours de saisie, conservé quand on bascule ponctuelle <-> répétition
+                                          // (ce basculement redessine le formulaire, ce qui recréerait sinon un champ vide)
+  var sessionFormOpen = false; // formulaire "autre session" ouvert dans l'éditeur de scénario ?
+  var sessionEditingId = null; // id de la session en cours de modification, ou null si ajout
+
+  function loadLocal(){
+    try{
+      var raw = localStorage.getItem(LS_STATE_KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){}
+    return null;
+  }
+  function saveLocal(s){
+    try{ localStorage.setItem(LS_STATE_KEY, JSON.stringify(s)); }catch(e){}
+  }
+
+  function setSyncStatus(kind, label){
+    var dot = document.getElementById("sync-dot");
+    var text = document.getElementById("sync-text");
+    dot.className = "sync-dot " + kind;
+    var labels = {
+      saved: "Enregistré",
+      saving: "Enregistrement…",
+      error: "Échec — nouvelle tentative…",
+      local: "Sauvegarde locale (cet appareil)",
+      readonly: "Lecture seule"
+    };
+    text.textContent = label || labels[kind] || "";
+  }
+
+  function scheduleSave(){
+    setSyncStatus("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ saveNow(); }, 900);
+  }
+
+  function saveNow(){
+    saveLocal(state);
+    if(mode === "readonly"){ setSyncStatus("readonly"); return; }
+    if(mode !== "cloud" || !artifactApi){ setSyncStatus("local"); return; }
+    var files = {}; files[DATA_PATH] = JSON.stringify(state);
+    artifactApi.publish(files).then(function(){
+      setSyncStatus("saved");
+    }).catch(function(err){
+      var code = err && err.code;
+      if(code === "conflict"){
+        reloadFromServer().then(function(){ setSyncStatus("saved"); });
+      } else if(code === "not_writer" || code === "not_granted"){
+        mode = "readonly";
+        setSyncStatus("readonly");
+        render();
+      } else if(code === "rate_limited"){
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function(){ saveNow(); }, 4000);
+      } else {
+        setSyncStatus("error");
+      }
+    });
+  }
+
+  function reloadFromServer(){
+    return fetch(DATA_PATH, { cache:"no-store" }).then(function(r){
+      if(!r.ok) throw new Error("no file");
+      return r.json();
+    }).then(function(json){
+      state = ensureFolders(migrateBlockTypes(json));
+      if(!activeScenarioId || !findScenario(activeScenarioId)){
+        activeScenarioId = state.scenarios[0] ? state.scenarios[0].id : null;
+      }
+      render();
+    }).catch(function(){ /* keep current state */ });
+  }
+
+  function boot(){
+    var cached = loadLocal();
+    state = ensureFolders(migrateBlockTypes(cached || seedState()));
+    try{ activeScenarioId = localStorage.getItem(LS_ACTIVE_KEY); }catch(e){}
+    if(!activeScenarioId || !findScenario(activeScenarioId)){
+      activeScenarioId = state.scenarios[0] ? state.scenarios[0].id : null;
+    }
+    render();
+
+    if(!window.claude || typeof window.claude.use !== "function"){
+      mode = "local"; setSyncStatus("local");
+      return;
+    }
+    window.claude.use("artifact").then(function(api){
+      if(!api){ mode = "local"; setSyncStatus("local"); return; }
+      artifactApi = api;
+      mode = "cloud";
+      fetch(DATA_PATH, { cache:"no-store" }).then(function(r){
+        if(!r.ok) throw new Error("missing");
+        return r.json();
+      }).then(function(json){
+        state = ensureFolders(migrateBlockTypes(json));
+        if(!activeScenarioId || !findScenario(activeScenarioId)){
+          activeScenarioId = state.scenarios[0] ? state.scenarios[0].id : null;
+        }
+        setSyncStatus("saved");
+        render();
+      }).catch(function(){
+        // no server file yet: bootstrap it with local/seed state
+        setSyncStatus("saving");
+        saveNow();
+      });
+    }).catch(function(){ mode = "local"; setSyncStatus("local"); });
+  }
+
+  /* ---------------- data helpers ---------------- */
+  function findScenario(id){
+    for(var i=0;i<state.scenarios.length;i++){ if(state.scenarios[i].id===id) return state.scenarios[i]; }
+    return null;
+  }
+  function findDay(scenario, dayId){
+    for(var i=0;i<scenario.days.length;i++){ if(scenario.days[i].id===dayId) return scenario.days[i]; }
+    return null;
+  }
+  function findBlockType(typeId){
+    for(var i=0;i<state.blockTypes.length;i++){ if(state.blockTypes[i].id===typeId) return state.blockTypes[i]; }
+    return state.blockTypes[0];
+  }
+  function findBlockLoc(scenario, blockId){
+    for(var d=0; d<scenario.days.length; d++){
+      var day = scenario.days[d];
+      for(var b=0; b<day.blocks.length; b++){
+        if(day.blocks[b].id===blockId) return { day:day, block:day.blocks[b], index:b };
+      }
+    }
+    return null;
+  }
+
+  function minutesToClock(mins){
+    mins = ((mins % 1440) + 1440) % 1440;
+    var h = Math.floor(mins/60), m = mins%60;
+    return (h<10?"0":"")+h + ":" + (m<10?"0":"")+m;
+  }
+  function clockToMinutes(clock){
+    var parts = (clock||"09:00").split(":");
+    return (parseInt(parts[0],10)||0)*60 + (parseInt(parts[1],10)||0);
+  }
+  function formatDuration(min){
+    min = Math.max(0, min|0);
+    if(min < 60) return min + " min";
+    var h = Math.floor(min/60), m = min%60;
+    return m===0 ? (h+"h") : (h+"h"+(m<10?"0":"")+m);
+  }
+
+  function dayTimeline(day){
+    var t = clockToMinutes(day.start);
+    var rows = [];
+    for(var i=0;i<day.blocks.length;i++){
+      var b = day.blocks[i];
+      var start = t;
+      var end = t + (b.minutes||0);
+      rows.push({ block:b, start:start, end:end });
+      t = end;
+    }
+    return { rows: rows, totalMinutes: t - clockToMinutes(day.start) };
+  }
+
+  /* ---------------- DOM helper ---------------- */
+  function el(tag, attrs, children){
+    var e = document.createElement(tag);
+    attrs = attrs || {};
+    for(var k in attrs){
+      var v = attrs[k];
+      if(v == null || v === false) continue;
+      if(k === "class") e.className = v;
+      else if(k === "text") e.textContent = v;
+      else if(k === "html") e.innerHTML = v;
+      else if(k.indexOf("on") === 0 && typeof v === "function") e.addEventListener(k.slice(2), v);
+      else if(v === true) e.setAttribute(k, "");
+      else e.setAttribute(k, v);
+    }
+    children = children || [];
+    for(var i=0;i<children.length;i++){
+      var c = children[i];
+      if(c == null) continue;
+      e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    }
+    return e;
+  }
+
+  /* ---------------- actions ---------------- */
+  var SCENARIO_FORMATS = {
+    half: { label:"Demi-journée", dayCount:1, dayTargetMinutes:195, dayLabels:["Demi-journée"] },
+    one:  { label:"1 jour",       dayCount:1, dayTargetMinutes:450, dayLabels:["Jour 1"] },
+    two:  { label:"2 jours",      dayCount:2, dayTargetMinutes:450, dayLabels:["Jour 1","Jour 2"] }
+  };
+  function addScenario(formatKey){
+    var fmt = SCENARIO_FORMATS[formatKey] || SCENARIO_FORMATS.two;
+    var days = [];
+    for(var i=0;i<fmt.dayCount;i++){
+      days.push({ id: uid("day"), label: fmt.dayLabels[i] || ("Jour " + (i+1)), start:"09:00", date:"", blocks:[] });
+    }
+    var folderSelect = document.getElementById("new-scenario-folder-select");
+    var folderId = (folderSelect && folderSelect.value) ? folderSelect.value : null;
+    var sc = {
+      id: uid("sc"), title:"Nouvelle formation", subtitle:"", location:"", trainer1:"", trainer2:"", folderId:folderId,
+      dayTargetMinutes: fmt.dayTargetMinutes,
+      extraSessions: [],
+      days: days
+    };
+    state.scenarios.push(sc);
+    view = "scenario";
+    activeScenarioId = sc.id;
+    sessionFormOpen = false;
+    sessionEditingId = null;
+    try{ localStorage.setItem(LS_ACTIVE_KEY, activeScenarioId); }catch(e){}
+    closeNewScenarioPicker();
+    render(); scheduleSave();
+  }
+  // Reconstruit les options du sélecteur de dossier à chaque ouverture de la fenêtre "Nouveau scénario"
+  // (les dossiers peuvent avoir changé — créés, renommés ou supprimés — depuis la dernière ouverture),
+  // et le remet sur "Sans dossier" par défaut.
+  function populateNewScenarioFolderSelect(){
+    var select = document.getElementById("new-scenario-folder-select");
+    if(!select) return;
+    select.innerHTML = "";
+    select.appendChild(el("option", { value:"", text:"Sans dossier" }));
+    state.folders.forEach(function(f){
+      select.appendChild(el("option", { value:f.id, text:f.name }));
+    });
+    select.value = "";
+  }
+  function openNewScenarioPicker(){
+    populateNewScenarioFolderSelect();
+    var overlay = document.getElementById("new-scenario-overlay");
+    if(overlay) overlay.style.display = "flex";
+  }
+  function closeNewScenarioPicker(){
+    var overlay = document.getElementById("new-scenario-overlay");
+    if(overlay) overlay.style.display = "none";
+  }
+  function duplicateScenario(id){
+    var src = findScenario(id); if(!src) return;
+    var copy = JSON.parse(JSON.stringify(src));
+    copy.id = uid("sc");
+    copy.title = src.title + " (copie)";
+    copy.extraSessions = []; // une copie n'a pas vocation à garder les sessions programmées de l'original
+    copy.days.forEach(function(day){
+      day.id = uid("day");
+      day.date = ""; // une copie n'a pas vocation à garder la date de la formation d'origine
+      day.blocks.forEach(function(b){ b.id = uid("bl"); });
+    });
+    var idx = state.scenarios.indexOf(src);
+    state.scenarios.splice(idx+1, 0, copy);
+    view = "scenario";
+    activeScenarioId = copy.id;
+    sessionFormOpen = false;
+    sessionEditingId = null;
+    try{ localStorage.setItem(LS_ACTIVE_KEY, activeScenarioId); }catch(e){}
+    render(); scheduleSave();
+  }
+  function deleteScenario(id){
+    var sc = findScenario(id); if(!sc) return;
+    if(!window.confirm('Supprimer le scénario "' + sc.title + '" ? Cette action est définitive.')) return;
+    lastMove = null;
+    state.scenarios = state.scenarios.filter(function(s){ return s.id!==id; });
+    if(activeScenarioId === id){
+      activeScenarioId = state.scenarios[0] ? state.scenarios[0].id : null;
+      try{ localStorage.setItem(LS_ACTIVE_KEY, activeScenarioId||""); }catch(e){}
+    }
+    render(); scheduleSave();
+  }
+  function selectScenario(id){
+    view = "scenario";
+    activeScenarioId = id;
+    sessionFormOpen = false;
+    sessionEditingId = null;
+    try{ localStorage.setItem(LS_ACTIVE_KEY, id); }catch(e){}
+    render();
+  }
+
+  /* ---------------- sessions supplémentaires (rejouer la même formation à d'autres dates) ----------------
+     Un scénario n'a qu'un seul contenu, mais peut être programmé plusieurs fois : la "session principale"
+     utilise le champ date de chaque jour (day.date), et scenario.extraSessions ajoute d'autres occurrences
+     (même trame, autres dates), chacune avec son propre libellé (ex : "Groupe B", "Session de rattrapage").
+     Modelé sur le formulaire de période de vacances (mêmes idées : formulaire inline + puces éditables). */
+  function findSession(scenario, id){
+    var list = scenario.extraSessions || [];
+    for(var i=0;i<list.length;i++){ if(list[i].id===id) return list[i]; }
+    return null;
+  }
+  function openSessionForm(editId){
+    sessionEditingId = editId || null;
+    sessionFormOpen = true;
+    render();
+  }
+  function closeSessionForm(){
+    sessionFormOpen = false;
+    sessionEditingId = null;
+    render();
+  }
+  function deleteSession(scenario, id){
+    var s = findSession(scenario, id); if(!s) return;
+    if(!window.confirm('Supprimer la session "' + (s.label || "(sans nom)") + '" ?')) return;
+    scenario.extraSessions = scenario.extraSessions.filter(function(x){ return x.id!==id; });
+    render(); scheduleSave();
+  }
+  // Résumé "jj/mm/aaaa → jj/mm/aaaa" (ou date unique) des dates renseignées pour une session donnée,
+  // pour l'afficher sur sa puce sans avoir à ouvrir le formulaire.
+  function sessionDateSummary(scenario, session){
+    var dates = scenario.days.map(function(d){ return session.dates ? session.dates[d.id] : null; }).filter(Boolean).sort();
+    if(!dates.length) return "aucune date";
+    var first = formatFR(dates[0]), last = formatFR(dates[dates.length-1]);
+    return first === last ? first : (first + " → " + last);
+  }
+  function renderSessionForm(scenario){
+    var editing = sessionEditingId ? findSession(scenario, sessionEditingId) : null;
+    var labelInput = el("input", { type:"text", placeholder:"Ex : Groupe B, Session de rattrapage…", value: editing ? editing.label : "", "aria-label":"Nom de la session" });
+    var locationInput = el("input", { type:"text", placeholder:"Lieu (si différent du lieu habituel)", value: editing ? (editing.location||"") : "", "aria-label":"Lieu de cette session" });
+    var dateInputs = scenario.days.map(function(day){
+      var existing = editing && editing.dates ? editing.dates[day.id] : "";
+      return el("input", { type:"date", value: existing || "", "aria-label":"Date pour " + day.label, title:day.label });
+    });
+    function submit(){
+      var label = labelInput.value.trim();
+      if(!label){ window.alert("Indique un nom pour cette session (ex : Groupe B)."); return; }
+      var location = locationInput.value.trim();
+      var dates = {};
+      var any = false;
+      scenario.days.forEach(function(day, i){
+        var v = dateInputs[i].value;
+        if(v){ dates[day.id] = v; any = true; }
+      });
+      if(!any){ window.alert("Renseigne au moins une date."); return; }
+      if(editing){
+        editing.label = label; editing.location = location; editing.dates = dates;
+      } else {
+        if(!Array.isArray(scenario.extraSessions)) scenario.extraSessions = [];
+        scenario.extraSessions.push({ id: uid("ses"), label:label, location:location, dates:dates });
+      }
+      closeSessionForm();
+      scheduleSave();
+    }
+    var fields = [labelInput, locationInput].concat(scenario.days.map(function(day, i){
+      return el("label", { class:"session-date-field" }, [ day.label, dateInputs[i] ]);
+    }));
+    fields.push(el("button", { class:"btn primary", type:"button", onclick:submit }, [editing ? "Enregistrer" : "Ajouter"]));
+    fields.push(el("button", { class:"icon-btn", type:"button", "aria-label":"Annuler", title:"Annuler", onclick:closeSessionForm }, ["✕"]));
+    return el("div", { class:"session-form" }, fields);
+  }
+  function renderSessionsSection(scenario, readonly){
+    var children = [ el("div", { class:"sessions-label" }, ["📆 Autres sessions de cette formation"]) ];
+    var sessions = scenario.extraSessions || [];
+    if(sessions.length){
+      var chipsWrap = el("div", { class:"sessions-chips" });
+      sessions.forEach(function(s){
+        var chip = [ (s.label || "(sans nom)") + " — " + sessionDateSummary(scenario, s) + (s.location ? " · 📍 " + s.location : "") ];
+        if(!readonly){
+          chip.push(el("button", { type:"button", "aria-label":"Modifier cette session", title:"Modifier", onclick:function(){ openSessionForm(s.id); } }, ["✎"]));
+          chip.push(el("button", { type:"button", "aria-label":"Supprimer cette session", title:"Supprimer", onclick:function(){ deleteSession(scenario, s.id); } }, ["🗑"]));
+        }
+        chipsWrap.appendChild(el("span", { class:"session-chip" }, chip));
+      });
+      children.push(chipsWrap);
+    }
+    if(!readonly){
+      if(sessionFormOpen){
+        children.push(renderSessionForm(scenario));
+      } else {
+        children.push(el("button", { class:"session-add-btn", type:"button", onclick:function(){ openSessionForm(null); } }, ["+ Ajouter une session"]));
+      }
+    }
+    return el("div", { class:"sessions-section" }, children);
+  }
+
+  /* ---------------- dossiers (rangement de la bibliothèque) ---------------- */
+  function findFolder(id){
+    for(var i=0;i<state.folders.length;i++){ if(state.folders[i].id===id) return state.folders[i]; }
+    return null;
+  }
+  function addFolder(){
+    var name = window.prompt("Nom du nouveau dossier :", "Nouveau dossier");
+    if(name===null) return;
+    name = name.trim();
+    if(!name) return;
+    state.folders.push({ id: uid("fol"), name:name, collapsed:false });
+    render(); scheduleSave();
+  }
+  function renameFolder(id){
+    var f = findFolder(id); if(!f) return;
+    var name = window.prompt("Renommer le dossier :", f.name);
+    if(name===null) return;
+    name = name.trim();
+    if(!name) return;
+    f.name = name;
+    render(); scheduleSave();
+  }
+  function deleteFolder(id){
+    var f = findFolder(id); if(!f) return;
+    if(!window.confirm('Supprimer le dossier "' + f.name + '" ? Les scénarios qu\'il contient ne seront pas supprimés : ils repasseront dans "Sans dossier".')) return;
+    state.scenarios.forEach(function(sc){ if(sc.folderId===id) sc.folderId = null; });
+    state.folders = state.folders.filter(function(x){ return x.id!==id; });
+    render(); scheduleSave();
+  }
+  function toggleFolder(id){
+    var f = findFolder(id); if(!f) return;
+    f.collapsed = !f.collapsed;
+    render(); scheduleSave();
+  }
+  function moveScenarioToFolder(scenarioId, folderId){
+    var sc = findScenario(scenarioId); if(!sc) return;
+    sc.folderId = folderId || null;
+    render(); scheduleSave();
+  }
+
+  function addBlock(scenario, day, typeId){
+    lastMove = null;
+    var type = findBlockType(typeId);
+    var b = mkBlock(typeId, type.label, type.defaultMinutes||30, "", "");
+    day.blocks.push(b);
+    pendingFocus = b.id;
+    openPickers[day.id] = false;
+    render(); scheduleSave();
+  }
+  function duplicateBlock(day, blockId){
+    lastMove = null;
+    var idx = -1, src=null;
+    for(var i=0;i<day.blocks.length;i++){ if(day.blocks[i].id===blockId){ idx=i; src=day.blocks[i]; break; } }
+    if(!src) return;
+    var copy = JSON.parse(JSON.stringify(src));
+    copy.id = uid("bl");
+    day.blocks.splice(idx+1, 0, copy);
+    render(); scheduleSave();
+  }
+  function deleteBlock(day, blockId){
+    lastMove = null;
+    day.blocks = day.blocks.filter(function(b){ return b.id!==blockId; });
+    render(); scheduleSave();
+  }
+  // Mémorise l'ordre actuel des blocs des jours concernés, pour permettre "Annuler le déplacement".
+  function recordMove(days){
+    lastMove = days.map(function(d){ return { day:d, blocks:d.blocks.slice() }; });
+  }
+  function undoLastMove(){
+    if(!lastMove) return;
+    lastMove.forEach(function(snap){ snap.day.blocks = snap.blocks; });
+    lastMove = null;
+    render(); scheduleSave();
+  }
+  function updateUndoButton(){
+    var btn = document.getElementById("btn-undo-move");
+    if(btn) btn.disabled = !lastMove;
+  }
+  function moveBlock(day, blockId, dir){
+    var idx = -1;
+    for(var i=0;i<day.blocks.length;i++){ if(day.blocks[i].id===blockId){ idx=i; break; } }
+    if(idx<0) return;
+    var newIdx = idx + dir;
+    if(newIdx<0 || newIdx>=day.blocks.length) return;
+    recordMove([day]);
+    var tmp = day.blocks[idx];
+    day.blocks[idx] = day.blocks[newIdx];
+    day.blocks[newIdx] = tmp;
+    render(); scheduleSave();
+  }
+  function addCustomType(label, hue){
+    label = (label||"").trim();
+    if(!label) return null;
+    var type = { id: uid("type"), label:label, hue: hue||"slate", defaultMinutes:30, custom:true };
+    state.blockTypes.push(type);
+    return type;
+  }
+
+  /* ---------------- gestion des types de blocs (renommage) ---------------- */
+  function renameBlockType(typeId, newLabel){
+    var t = findBlockType(typeId);
+    if(!t) return;
+    newLabel = (newLabel||"").trim();
+    if(!newLabel) newLabel = t.label; // pas de nom vide : on garde l'ancien
+    t.label = newLabel;
+    render(); scheduleSave();
+  }
+  function renderTypesPanel(){
+    var body = document.getElementById("types-panel-body");
+    if(!body) return;
+    body.innerHTML = "";
+    state.blockTypes.forEach(function(t){
+      var input = el("input", { class:"type-row-input", value:t.label, "aria-label":"Nom du type " + t.label,
+        onchange:function(e){ renameBlockType(t.id, e.target.value); e.target.value = findBlockType(t.id).label; } });
+      body.appendChild(el("div", { class:"type-row" }, [
+        el("span", { class:"type-row-dot", style:"background:var(--cat-" + t.hue + "-solid);", "aria-hidden":"true" }),
+        input,
+        el("span", { class:"type-row-meta", text: t.custom ? "Personnalisé" : "Type intégré" })
+      ]));
+    });
+  }
+  function openTypesPicker(){
+    renderTypesPanel();
+    var overlay = document.getElementById("types-overlay");
+    if(overlay) overlay.style.display = "flex";
+  }
+  function closeTypesPicker(){
+    var overlay = document.getElementById("types-overlay");
+    if(overlay) overlay.style.display = "none";
+  }
+
+  /* ---------------- rendering ---------------- */
+  function render(){
+    renderSidebar();
+    renderMain();
+    renderPrintSheet();
+    updateUndoButton();
+    updateTopbarForView();
+  }
+
+  // Masque les boutons propres à l'édition d'un scénario quand la vue Calendrier est active,
+  // et met en évidence le bouton Calendrier lorsqu'il est ouvert.
+  function updateTopbarForView(){
+    ["btn-manage-types","btn-undo-move","btn-export-magistere","btn-print"].forEach(function(id){
+      var b = document.getElementById(id);
+      if(b) b.style.display = (view === "calendar") ? "none" : "";
+    });
+    var calBtn = document.getElementById("btn-calendar");
+    if(calBtn) calBtn.classList.toggle("primary", view === "calendar");
+  }
+
+  function renderSidebar(){
+    var list = document.getElementById("scenario-list");
+    list.innerHTML = "";
+
+    function scenarioItem(sc){
+      var totalBlocks = sc.days.reduce(function(n,d){ return n + d.blocks.length; }, 0);
+      var dateRange = scenarioDateRange(sc);
+      var status = scenarioStatus(sc);
+      var folderSelect = el("select", { class:"scenario-folder-select", "aria-label":"Déplacer vers le dossier",
+        title:"Déplacer vers un dossier",
+        onclick:function(e){ e.stopPropagation(); },
+        onchange:function(e){ e.stopPropagation(); moveScenarioToFolder(sc.id, e.target.value || null); } });
+      folderSelect.appendChild(el("option", { value:"", selected: !sc.folderId ? "selected" : null, text:"Sans dossier" }));
+      state.folders.forEach(function(f){
+        folderSelect.appendChild(el("option", { value:f.id, selected: sc.folderId===f.id ? "selected" : null, text:f.name }));
+      });
+      return el("div", {
+        class: "scenario-item" + (sc.id===activeScenarioId ? " active" : ""),
+        onclick: function(){ selectScenario(sc.id); }
+      }, [
+        el("div", { class:"s-title", text: sc.title || "Sans titre" }),
+        el("div", { class:"status-badge " + status.key, text: status.icon + " " + status.label }),
+        el("div", { class:"s-meta", text: sc.days.length + " jours · " + formatDuration(sc.dayTargetMinutes) + "/j visé · " + totalBlocks + " blocs" + (dateRange ? " · " + dateRange : "") }),
+        el("div", { class:"s-actions" }, [
+          folderSelect,
+          el("button", { class:"icon-btn", type:"button", "aria-label":"Dupliquer", title:"Dupliquer", onclick:function(e){ e.stopPropagation(); duplicateScenario(sc.id); } }, ["⎘"]),
+          el("button", { class:"icon-btn danger", type:"button", "aria-label":"Supprimer", title:"Supprimer", onclick:function(e){ e.stopPropagation(); deleteScenario(sc.id); } }, ["🗑"])
+        ])
+      ]);
+    }
+
+    if(!state.folders.length){
+      state.scenarios.forEach(function(sc){ list.appendChild(scenarioItem(sc)); });
+      return;
+    }
+
+    state.folders.forEach(function(f){
+      var members = state.scenarios.filter(function(sc){ return sc.folderId === f.id; });
+      var group = el("div", { class:"folder-group" });
+      group.appendChild(el("div", { class:"folder-header", onclick:function(){ toggleFolder(f.id); } }, [
+        el("span", { class:"folder-toggle-icon", "aria-hidden":"true", text: f.collapsed ? "▸" : "▾" }),
+        el("span", { class:"folder-name", text:"📁 " + f.name }),
+        el("span", { class:"folder-count", text:String(members.length) }),
+        el("span", { class:"folder-actions" }, [
+          el("button", { class:"icon-btn", type:"button", "aria-label":"Renommer le dossier", title:"Renommer", onclick:function(e){ e.stopPropagation(); renameFolder(f.id); } }, ["✎"]),
+          el("button", { class:"icon-btn danger", type:"button", "aria-label":"Supprimer le dossier", title:"Supprimer le dossier", onclick:function(e){ e.stopPropagation(); deleteFolder(f.id); } }, ["🗑"])
+        ])
+      ]));
+      if(!f.collapsed){
+        if(members.length){
+          members.forEach(function(sc){ group.appendChild(scenarioItem(sc)); });
+        } else {
+          group.appendChild(el("div", { class:"folder-empty", text:"Dossier vide — utilise le menu « Sans dossier » sur un scénario pour l'y déplacer." }));
+        }
+      }
+      list.appendChild(group);
+    });
+
+    var unfiled = state.scenarios.filter(function(sc){ return !sc.folderId || !findFolder(sc.folderId); });
+    if(unfiled.length){
+      var group2 = el("div", { class:"folder-group" });
+      group2.appendChild(el("div", { class:"folder-header no-toggle" }, [
+        el("span", { class:"folder-name", text:"Sans dossier" }),
+        el("span", { class:"folder-count", text:String(unfiled.length) })
+      ]));
+      unfiled.forEach(function(sc){ group2.appendChild(scenarioItem(sc)); });
+      list.appendChild(group2);
+    }
+  }
+
+  function renderMain(){
+    var root = document.getElementById("main-content");
+    root.innerHTML = "";
+
+    if(view === "calendar"){
+      renderCalendarView(root);
+      return;
+    }
+
+    var readonly = mode === "readonly";
+
+    if(readonly){
+      root.appendChild(el("div", { class:"readonly-banner", text:"Vue en lecture seule : les modifications ne peuvent pas être enregistrées depuis cet appareil." }));
+    }
+
+    var scenario = findScenario(activeScenarioId);
+    if(!scenario){
+      root.appendChild(el("div", { class:"empty-state" }, [
+        el("h2", { text:"Aucun scénario pour l'instant" }),
+        el("p", { text:"Crée ta première formation pour commencer à assembler les blocs." }),
+        el("button", { class:"btn primary", type:"button", onclick:openNewScenarioPicker, disabled:readonly }, ["+ Nouveau scénario"])
+      ]));
+      return;
+    }
+
+    var header = el("div", { class:"scenario-header" }, [
+      el("input", { class:"title-input", value:scenario.title, "aria-label":"Titre du scénario", disabled:readonly,
+        onchange:function(e){ scenario.title = e.target.value; render(); scheduleSave(); } }),
+      el("input", { class:"subtitle-input", value:scenario.subtitle||"", placeholder:"Sous-titre, public visé…", "aria-label":"Sous-titre", disabled:readonly,
+        onchange:function(e){ scenario.subtitle = e.target.value; scheduleSave(); } }),
+      el("div", { class:"scenario-config" }, [
+        el("div", { class:"field-inline" }, [
+          el("span", { text:"Durée visée / jour" }),
+          el("input", { type:"number", min:"60", step:"15", value:String(scenario.dayTargetMinutes), disabled:readonly,
+            onchange:function(e){ scenario.dayTargetMinutes = Math.max(60, parseInt(e.target.value,10)||420); render(); scheduleSave(); } }),
+          el("span", { text:"min" })
+        ]),
+        el("div", { class:"field-inline" }, [
+          el("span", { "aria-hidden":"true", text:"📍" }),
+          el("input", { class:"location-input", type:"text", value:scenario.location||"", placeholder:"Lieu", "aria-label":"Lieu de la formation", disabled:readonly,
+            onchange:function(e){ scenario.location = e.target.value; scheduleSave(); } })
+        ]),
+        el("div", { class:"field-inline" }, [
+          el("span", { "aria-hidden":"true", text:"🧑‍🏫" }),
+          el("input", { class:"trainer-input", type:"text", value:scenario.trainer1||"", placeholder:"Formateur 1", "aria-label":"Formateur 1", disabled:readonly,
+            onchange:function(e){ scenario.trainer1 = e.target.value; render(); scheduleSave(); } }),
+          el("input", { class:"trainer-input", type:"text", value:scenario.trainer2||"", placeholder:"Formateur 2", "aria-label":"Formateur 2", disabled:readonly,
+            onchange:function(e){ scenario.trainer2 = e.target.value; render(); scheduleSave(); } })
+        ])
+      ]),
+      renderSessionsSection(scenario, readonly)
+    ]);
+    root.appendChild(header);
+
+    var daysWrap = el("div", { class:"days" });
+    scenario.days.forEach(function(day){
+      daysWrap.appendChild(renderDay(scenario, day, readonly));
+    });
+    root.appendChild(daysWrap);
+
+    root.querySelectorAll(".block-notes, .block-restitution").forEach(autosizeTextarea);
+  }
+
+  // Ajuste la hauteur d'un textarea à son contenu (champs Déroulé / Restitution).
+  function autosizeTextarea(ta){
+    if(!ta) return;
+    var cs = getComputedStyle(ta);
+    // box-sizing:border-box → scrollHeight n'inclut pas les bordures : on les rajoute
+    // pour éviter de "manger" un ou deux pixels de la dernière ligne.
+    var borders = (parseFloat(cs.borderTopWidth)||0) + (parseFloat(cs.borderBottomWidth)||0);
+    ta.style.height = "auto";
+    ta.style.height = (ta.scrollHeight + borders) + "px";
+  }
+
+  function renderMeter(tl, scenario, meterClass, ratio, bottom){
+    var bar = el("div", { class:"meter-bar" });
+    var target = scenario.dayTargetMinutes || 0;
+    var elapsed = 0;
+    tl.rows.forEach(function(row){
+      var remaining = target - elapsed;
+      var shown = Math.max(0, Math.min(row.block.minutes, remaining));
+      elapsed += row.block.minutes;
+      if(shown <= 0 || !target) return;
+      var type = findBlockType(row.block.typeId);
+      var pct = shown / target * 100;
+      bar.appendChild(el("div", {
+        class:"meter-seg",
+        style:"width:" + pct + "%;background:var(--cat-" + type.hue + "-solid);"
+      }, [
+        el("span", { class:"meter-seg-tip", text: row.block.title + " — " + formatDuration(row.block.minutes) })
+      ]));
+    });
+    return el("div", { class:"meter" + (bottom ? " meter-bottom" : "") }, [
+      bar,
+      el("div", { class:"meter-text" + (meterClass ? " " + meterClass : ""), text: formatDuration(tl.totalMinutes) + " / " + formatDuration(scenario.dayTargetMinutes) + " visé" })
+    ]);
+  }
+
+  function renderDay(scenario, day, readonly){
+    var tl = dayTimeline(day);
+    var ratio = tl.totalMinutes / (scenario.dayTargetMinutes || 1);
+    var meterClass = ratio > 1.05 ? "over" : (ratio > 0.9 ? "warn" : "");
+
+    var col = el("div", { class:"day-col" });
+    col.appendChild(el("div", { class:"day-head" }, [
+      el("input", { class:"day-label", value:day.label, "aria-label":"Nom du jour", disabled:readonly,
+        onchange:function(e){ day.label = e.target.value; render(); scheduleSave(); } }),
+      el("div", { class:"field-inline" }, [
+        el("span", { text:"📅 Date" }),
+        el("input", { class:"date-field", type:"date", value:day.date||"", disabled:readonly, "aria-label":"Date de la formation",
+          // Ne PAS appeler render() ici : un input type="date" natif garde un état interne (segment
+          // jour/mois/année actuellement ciblé par le clavier) propre à son nœud DOM. Le navigateur
+          // déclenche "change" dès qu'une date complète (même provisoire) est atteinte — donc en
+          // pleine saisie de l'année — et un render() complet reconstruit ce nœud, ce qui lui fait
+          // perdre le focus ET le segment actif : la frappe des chiffres suivants de l'année atterrit
+          // ailleurs, ce qui donne l'impression que "la saisie manuelle ne fonctionne pas". On se
+          // contente donc de rafraîchir la sidebar (badge de statut, plage de dates) sans toucher à
+          // ce champ, comme pour les champs de bloc (titre/déroulé/restitution) qui évitent déjà
+          // render() pendant la frappe pour la même raison.
+          onchange:function(e){ day.date = e.target.value || ""; renderSidebar(); scheduleSave(); } })
+      ]),
+      el("div", { class:"field-inline" }, [
+        el("span", { text:"Début" }),
+        el("input", { class:"time", type:"time", value:day.start, disabled:readonly,
+          onchange:function(e){ day.start = e.target.value || "09:00"; render(); scheduleSave(); } })
+      ])
+    ]));
+
+    col.appendChild(renderMeter(tl, scenario, meterClass, ratio, false));
+
+    var timeline = el("div", { class:"timeline" });
+    tl.rows.forEach(function(row, idx){
+      timeline.appendChild(renderBlockRow(scenario, day, row, readonly, idx===0, idx===tl.rows.length-1));
+    });
+    col.appendChild(timeline);
+
+    if(tl.rows.length){
+      col.appendChild(renderMeter(tl, scenario, meterClass, ratio, true));
+    }
+
+    if(!readonly){
+      col.appendChild(renderAddBlock(scenario, day));
+    }
+    return col;
+  }
+
+  function renderBlockRow(scenario, day, row, readonly, isFirst, isLast){
+    var block = row.block;
+    var type = findBlockType(block.typeId);
+    var isPause = block.typeId === PAUSE_TYPE_ID;
+    var wrap = el("div", { class:"block-row" });
+    var startSpan = el("span", { class:"t-time" + ((isFirst || isPause) ? " t-highlight" : "") }, [minutesToClock(row.start)]);
+    var endSpan = el("span", { class:"t-time" + ((isLast || isPause) ? " t-highlight" : "") }, [minutesToClock(row.end)]);
+    wrap.appendChild(el("div", { class:"time-gutter" }, [startSpan, "–", endSpan]));
+
+    var card = el("div", {
+      class:"block-card hue-" + type.hue,
+      "data-block-id": block.id,
+      draggable: readonly ? "false" : "true",
+      ondragstart: function(e){ dragInfo = { dayId:day.id, blockId:block.id }; e.dataTransfer.setData("text/plain", block.id); e.target.classList.add("dragging"); },
+      ondragend: function(e){
+        e.target.classList.remove("dragging");
+        dragInfo = null;
+        document.querySelectorAll(".drop-before,.drop-after").forEach(function(el){ el.classList.remove("drop-before","drop-after"); });
+      },
+      ondragover: function(e){
+        e.preventDefault();
+        if(!dragInfo) return;
+        var rect = e.currentTarget.getBoundingClientRect();
+        var before = (e.clientY - rect.top) < rect.height/2;
+        e.currentTarget.classList.toggle("drop-before", before);
+        e.currentTarget.classList.toggle("drop-after", !before);
+      },
+      ondragleave: function(e){
+        e.currentTarget.classList.remove("drop-before","drop-after");
+      },
+      ondrop: function(e){
+        e.preventDefault();
+        var before = e.currentTarget.classList.contains("drop-before");
+        e.currentTarget.classList.remove("drop-before","drop-after");
+        if(!dragInfo) return;
+        if(dragInfo.blockId === block.id){ dragInfo = null; return; } // déposé sur lui-même : rien à faire
+        var srcDay = findDay(scenario, dragInfo.dayId);
+        if(!srcDay) return;
+        var srcIdx = -1;
+        for(var i=0;i<srcDay.blocks.length;i++){ if(srcDay.blocks[i].id===dragInfo.blockId){ srcIdx=i; break; } }
+        if(srcIdx<0){ dragInfo = null; return; }
+        var targetIdx = -1;
+        for(var j=0;j<day.blocks.length;j++){ if(day.blocks[j].id===block.id){ targetIdx=j; break; } }
+        if(targetIdx<0){ dragInfo = null; return; }
+        if(!before) targetIdx += 1;
+        recordMove(srcDay===day ? [srcDay] : [srcDay, day]);
+        var moved = srcDay.blocks.splice(srcIdx,1)[0];
+        if(srcDay===day && srcIdx < targetIdx) targetIdx -= 1;
+        day.blocks.splice(targetIdx, 0, moved);
+        dragInfo = null;
+        render(); scheduleSave();
+      }
+    });
+
+    var metaRow = el("div", { class:"block-meta-row" });
+    if(!readonly) metaRow.appendChild(el("span", { class:"drag-handle", "aria-hidden":"true", text:"⠿" }));
+    var typeSelect = el("select", { class:"type-select", "aria-label":"Type de bloc", disabled:readonly,
+      onchange:function(e){ block.typeId = e.target.value; render(); scheduleSave(); } });
+    state.blockTypes.forEach(function(t){
+      typeSelect.appendChild(el("option", { value:t.id, selected: t.id===block.typeId ? "selected" : null, text:t.label }));
+    });
+    metaRow.appendChild(el("div", { class:"type-badge" }, [
+      el("span", { class:"type-dot" }), typeSelect
+    ]));
+    metaRow.appendChild(el("div", { class:"duration-field" }, [
+      el("input", { type:"number", min:"5", step:"5", value:String(block.minutes), disabled:readonly,
+        onchange:function(e){ block.minutes = Math.max(5, parseInt(e.target.value,10)||5); render(); scheduleSave(); } }),
+      el("span", { text:"min" })
+    ]));
+    if(block.typeId !== PAUSE_TYPE_ID){
+      var modMeta = MODALITY_META[block.modality];
+      var modalitySelect = el("select", { class:"modality-select" + (modMeta ? " "+modMeta.cls : ""), "aria-label":"Modalité de travail", title:"Modalité de travail", disabled:readonly,
+        onchange:function(e){ block.modality = e.target.value; render(); scheduleSave(); } });
+      modalitySelect.appendChild(el("option", { value:"", selected: !block.modality ? "selected" : null, text:"Modalité…" }));
+      MODALITIES.forEach(function(m){
+        var meta = MODALITY_META[m];
+        modalitySelect.appendChild(el("option", { value:m, selected: block.modality===m ? "selected" : null, text: meta.icon + " " + m }));
+      });
+      metaRow.appendChild(modalitySelect);
+    }
+    if(block.typeId === THEORIE_TYPE_ID){
+      var presenterSelect = el("select", { class:"presenter-select", "aria-label":"Formateur qui présente", title:"Formateur qui présente", disabled:readonly,
+        onchange:function(e){ block.presenter = e.target.value; scheduleSave(); } });
+      presenterSelect.appendChild(el("option", { value:"", selected: !block.presenter ? "selected" : null, text:"Présenté par…" }));
+      presenterSelect.appendChild(el("option", { value:"1", selected: block.presenter==="1" ? "selected" : null, text:trainerLabel(scenario,"1") }));
+      presenterSelect.appendChild(el("option", { value:"2", selected: block.presenter==="2" ? "selected" : null, text:trainerLabel(scenario,"2") }));
+      presenterSelect.appendChild(el("option", { value:"both", selected: block.presenter==="both" ? "selected" : null, text:trainerLabel(scenario,"both") }));
+      metaRow.appendChild(presenterSelect);
+    }
+    if(!readonly){
+      metaRow.appendChild(el("div", { class:"block-controls" }, [
+        el("button", { class:"icon-btn", type:"button", title:"Monter", "aria-label":"Monter", onclick:function(){ moveBlock(day, block.id, -1); } }, ["▲"]),
+        el("button", { class:"icon-btn", type:"button", title:"Descendre", "aria-label":"Descendre", onclick:function(){ moveBlock(day, block.id, 1); } }, ["▼"]),
+        el("button", { class:"icon-btn", type:"button", title:"Dupliquer", "aria-label":"Dupliquer", onclick:function(){ duplicateBlock(day, block.id); } }, ["⎘"]),
+        el("button", { class:"icon-btn danger", type:"button", title:"Supprimer", "aria-label":"Supprimer", onclick:function(){ deleteBlock(day, block.id); } }, ["🗑"])
+      ]));
+    }
+    card.appendChild(metaRow);
+    card.appendChild(el("div", { class:"block-title-row" }, [
+      el("input", { class:"block-title", value:block.title, "aria-label":"Titre du bloc", disabled:readonly,
+        onchange:function(e){ block.title = e.target.value; renderSidebar(); scheduleSave(); } })
+    ]));
+    if(block.typeId !== PAUSE_TYPE_ID){
+      card.appendChild(el("textarea", { class:"block-notes", placeholder:"Déroulé, consignes, points d'attention…", disabled:readonly,
+        oninput:function(e){ autosizeTextarea(e.target); },
+        onchange:function(e){ block.notes = e.target.value; renderSidebar(); scheduleSave(); } }, [block.notes||""]));
+    }
+    if(block.typeId === ATELIER_TYPE_ID){
+      card.appendChild(el("div", { class:"restitution-row" }, [
+        el("span", { class:"restitution-icon", "aria-hidden":"true", title:"Restitution" }, ["🗣️"]),
+        el("textarea", { class:"block-restitution", placeholder:"Restitution / mise en commun…", "aria-label":"Restitution", disabled:readonly,
+          oninput:function(e){ autosizeTextarea(e.target); },
+          onchange:function(e){ block.restitution = e.target.value; renderSidebar(); scheduleSave(); } }, [block.restitution||""])
+      ]));
+    }
+    if(block.typeId !== PAUSE_TYPE_ID){
+      var materialsRowChildren = [
+        el("span", { class:"materials-icon", "aria-hidden":"true", title:"Matériel nécessaire" }, ["🎒"]),
+        el("input", { class:"block-materials", value:block.materials||"", placeholder:"Matériel nécessaire", "aria-label":"Matériel nécessaire", disabled: readonly || block.materialsNone,
+          onchange:function(e){ block.materials = e.target.value; scheduleSave(); } }),
+        el("label", { class:"materials-none", title:"Aucun matériel nécessaire" }, [
+          el("input", { type:"checkbox", checked: block.materialsNone ? true : null, disabled:readonly, "aria-label":"Aucun matériel nécessaire",
+            onchange:function(e){ block.materialsNone = e.target.checked; if(e.target.checked){ block.materialsReady = false; } render(); scheduleSave(); } }),
+          "Aucun"
+        ])
+      ];
+      if(!block.materialsNone){
+        materialsRowChildren.push(el("label", { class:"materials-ready", title:"Matériel prêt" }, [
+          el("input", { type:"checkbox", checked: block.materialsReady ? true : null, disabled:readonly, "aria-label":"Matériel prêt",
+            onchange:function(e){ block.materialsReady = e.target.checked; render(); scheduleSave(); } }),
+          "Prêt"
+        ]));
+      }
+      card.appendChild(el("div", { class:"materials-row" + (block.materialsReady ? " is-ready" : "") + (block.materialsNone ? " is-none" : "") }, materialsRowChildren));
+    }
+
+    wrap.appendChild(card);
+
+    if(pendingFocus === block.id){
+      pendingFocus = null;
+      setTimeout(function(){
+        var input = card.querySelector(".block-title");
+        if(input){ input.focus(); input.select(); }
+      }, 0);
+    }
+    return wrap;
+  }
+
+  function renderAddBlock(scenario, day){
+    var wrap = el("div", { class:"add-block-wrap" });
+    wrap.appendChild(el("button", { class:"btn", type:"button", onclick:function(){ openPickers[day.id] = !openPickers[day.id]; render(); } }, ["+ Ajouter un bloc"]));
+    if(openPickers[day.id]){
+      var picker = el("div", { class:"type-picker" });
+      state.blockTypes.forEach(function(t){
+        picker.appendChild(el("button", { class:"type-chip hue-" + t.hue, type:"button",
+          style:"--hue-solid:var(--cat-" + t.hue + "-solid);--hue-tint:var(--cat-" + t.hue + "-tint)",
+          onclick:function(){ addBlock(scenario, day, t.id); } }, [
+          el("span", { class:"type-dot" }), t.label
+        ]));
+      });
+      var newTypeBtn = el("button", { class:"type-chip new-type", type:"button",
+        onclick:function(){ openPickers[day.id+"-newtype"] = !openPickers[day.id+"-newtype"]; render(); } }, ["+ Nouveau type"]);
+      picker.appendChild(newTypeBtn);
+      wrap.appendChild(picker);
+
+      if(openPickers[day.id+"-newtype"]){
+        var chosenHue = openPickers[day.id+"-hue"] || HUES[0];
+        var form = el("div", { class:"new-type-form" });
+        var labelInput = el("input", { type:"text", placeholder:"Nom du type (ex. Retour d'expérience)" });
+        var swatches = el("div", { class:"hue-swatches" });
+        HUES.forEach(function(h){
+          swatches.appendChild(el("button", { class:"hue-swatch" + (h===chosenHue?" selected":""), type:"button",
+            style:"background:var(--cat-" + h + "-solid)", "aria-label":h,
+            onclick:function(hh){ return function(){ openPickers[day.id+"-hue"] = hh; render(); }; }(h) }));
+        });
+        form.appendChild(labelInput);
+        form.appendChild(swatches);
+        form.appendChild(el("button", { class:"btn primary", type:"button", onclick:function(){
+          var t = addCustomType(labelInput.value, chosenHue);
+          if(t){
+            openPickers[day.id+"-newtype"] = false;
+            addBlock(scenario, day, t.id);
+          }
+        } }, ["Créer et ajouter"]));
+        wrap.appendChild(form);
+      }
+    }
+    return wrap;
+  }
+
+  /* ---------------- calendrier annuel (septembre → juin) ---------------- */
+  var WEEKDAY_LABELS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+  var WEEKDAY_FULL_LABELS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]; // même ordre (lundi en premier) que WEEKDAY_LABELS
+  var MONTH_LABELS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+
+  function pad2(n){ return (n<10?"0":"") + n; }
+  function isoDate(y,m,d){ return y + "-" + pad2(m) + "-" + pad2(d); } // m: 1-12
+  function todayISO(){ var t = new Date(); return isoDate(t.getFullYear(), t.getMonth()+1, t.getDate()); }
+  function daysInMonth(y,m){ return new Date(y, m, 0).getDate(); } // m: 1-12
+  function mondayIndex(jsDay){ return (jsDay + 6) % 7; } // JS: 0=dim..6=sam -> 0=lun..6=dim
+  function formatFR(iso){
+    if(!iso) return "";
+    var p = iso.split("-");
+    return p.length===3 ? (p[2] + "/" + p[1] + "/" + p[0]) : iso;
+  }
+  // Année scolaire par défaut : à partir de juillet, on affiche la rentrée à venir/en cours.
+  function computeDefaultSchoolYear(){
+    var now = new Date();
+    return (now.getMonth()+1) >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+  }
+  // Suite (année, mois 1-12) de septembre de startYear à juin de startYear+1.
+  function schoolYearMonths(startYear){
+    return [[9,startYear],[10,startYear],[11,startYear],[12,startYear],
+            [1,startYear+1],[2,startYear+1],[3,startYear+1],[4,startYear+1],[5,startYear+1],[6,startYear+1]]
+      .map(function(p){ return { month:p[0], year:p[1] }; });
+  }
+  // Renvoie la liste à plat de toutes les occurrences programmées d'un scénario : la session
+  // principale (une entrée par jour ayant une date, via day.date) et les sessions supplémentaires
+  // (une entrée par jour ayant une date renseignée dans extraSessions[i].dates). Centralise l'accès
+  // aux dates pour que calendrier, statut, carte et export .ics restent toujours synchronisés.
+  function scenarioOccurrences(sc){
+    var list = [];
+    sc.days.forEach(function(day){
+      if(day.date) list.push({ day:day, date:day.date, sessionLabel:"", sessionId:null, location: sc.location||"" });
+    });
+    (sc.extraSessions||[]).forEach(function(session){
+      // Une session sans lieu propre reprend par défaut le lieu habituel du scénario.
+      var loc = session.location || sc.location || "";
+      sc.days.forEach(function(day){
+        var d = session.dates ? session.dates[day.id] : null;
+        if(d) list.push({ day:day, date:d, sessionLabel:session.label||"", sessionId:session.id, location:loc });
+      });
+    });
+    return list;
+  }
+  // index date ISO -> liste des occurrences (jour de scénario) programmées ce jour-là.
+  function buildCalendarEvents(){
+    var map = {};
+    state.scenarios.forEach(function(sc){
+      scenarioOccurrences(sc).forEach(function(occ){
+        if(!map[occ.date]) map[occ.date] = [];
+        map[occ.date].push({ scenario:sc, day:occ.day, sessionLabel:occ.sessionLabel, sessionId:occ.sessionId, location:occ.location });
+      });
+    });
+    return map;
+  }
+  function scenarioDateRange(sc){
+    var dates = sc.days.map(function(d){ return d.date; }).filter(Boolean).sort();
+    var extraCount = (sc.extraSessions||[]).length;
+    if(!dates.length){
+      if(!extraCount) return null;
+      return extraCount + " session" + (extraCount>1?"s":"") + " programmée" + (extraCount>1?"s":"");
+    }
+    var first = formatFR(dates[0]), last = formatFR(dates[dates.length-1]);
+    var range = first === last ? first : (first + " → " + last);
+    if(extraCount) range += " · +" + extraCount + " session" + (extraCount>1?"s":"");
+    return range;
+  }
+
+  /* ---------------- statut du scénario (carte de la bibliothèque) ----------------
+     Quatre états, dans cet ordre de priorité :
+       1. "done"       Formation terminée      — la dernière date connue est déjà passée.
+       2. "incomplete" Scénario incomplet       — au moins un bloc (hors Pause) sans titre, sans déroulé,
+                                                   ou (pour un Atelier pratique) sans restitution.
+       3. "material"   Matériel à préparer      — contenu complet, mais du matériel encore non marqué "Prêt".
+       4. "ready"      Prêt                     — contenu et matériel entièrement complets.
+     Calculé à chaque rendu à partir des données du scénario : jamais stocké, donc jamais désynchronisé. */
+  function scenarioContentBlocks(sc){
+    var list = [];
+    sc.days.forEach(function(day){
+      day.blocks.forEach(function(b){ if(b.typeId !== PAUSE_TYPE_ID) list.push(b); });
+    });
+    return list;
+  }
+  function scenarioStatus(sc){
+    var dates = scenarioOccurrences(sc).map(function(o){ return o.date; });
+    if(dates.length){
+      var lastDate = dates.slice().sort()[dates.length-1];
+      if(lastDate < todayISO()){
+        return { key:"done", label:"Formation terminée", icon:"🏁" };
+      }
+    }
+    var blocks = scenarioContentBlocks(sc);
+    var target = sc.dayTargetMinutes || 0;
+    // "Scénario incomplet" = le nombre de minutes visé n'est pas atteint sur au moins une journée
+    // (peu importe le contenu des blocs — c'est la durée totale qui compte ici).
+    var minutesReached = sc.days.length > 0 && sc.days.every(function(day){
+      return dayTimeline(day).totalMinutes >= target;
+    });
+    if(!minutesReached){
+      return { key:"incomplete", label:"Scénario incomplet", icon:"✗" };
+    }
+    var materialComplete = blocks.every(function(b){ return b.materialsNone || b.materialsReady; });
+    if(!materialComplete){
+      return { key:"material", label:"Matériel à préparer", icon:"🎒" };
+    }
+    return { key:"ready", label:"Prêt", icon:"✅" };
+  }
+
+  /* ---------------- export .ics (import dans Google Agenda / Outlook / Apple Calendar) ----------------
+     Pas de synchronisation en direct possible depuis un simple fichier HTML ouvert en local (pas de serveur,
+     pas d'authentification OAuth possible sans origine web hébergée) : ceci génère un fichier .ics contenant
+     toutes les formations datées, à importer manuellement (une fois, ou à réimporter après mise à jour). */
+  function icsEscape(s){
+    return String(s==null ? "" : s)
+      .replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+  function icsDateTime(dateStr, hhmm){
+    // Heure "flottante" (sans suffixe Z, sans TZID) : l'application d'import applique son fuseau par défaut,
+    // ce qui correspond à l'usage normal (formation et import faits dans le même fuseau horaire).
+    var p = dateStr.split("-");
+    var t = (hhmm || "00:00").split(":");
+    return p[0] + p[1] + p[2] + "T" + (t[0]||"00") + (t[1]||"00") + "00";
+  }
+  function icsTimestampUTC(){
+    var d = new Date(), pad = function(n){ return (n<10?"0":"")+n; };
+    return d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()) + "T" +
+      pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + "Z";
+  }
+  function buildICS(){
+    var lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Conducteur de Formation//FR","CALSCALE:GREGORIAN"];
+    var stamp = icsTimestampUTC();
+    state.scenarios.forEach(function(sc){
+      scenarioOccurrences(sc).forEach(function(occ){
+        var day = occ.day;
+        var tl = dayTimeline(day);
+        var endClock = minutesToClock(clockToMinutes(day.start) + (tl.totalMinutes || 0));
+        var descParts = [];
+        if(sc.subtitle) descParts.push(sc.subtitle);
+        var trainers = [sc.trainer1, sc.trainer2].filter(Boolean).join(" & ");
+        if(trainers) descParts.push("Formateur(s) : " + trainers);
+        var suffixParts = [];
+        if(sc.days.length > 1) suffixParts.push(day.label);
+        if(occ.sessionLabel) suffixParts.push(occ.sessionLabel);
+        lines.push("BEGIN:VEVENT");
+        lines.push("UID:" + day.id + "-" + (occ.sessionId || "primary") + "@conducteur-de-formation");
+        lines.push("DTSTAMP:" + stamp);
+        lines.push("DTSTART:" + icsDateTime(occ.date, day.start));
+        lines.push("DTEND:" + icsDateTime(occ.date, endClock));
+        lines.push("SUMMARY:" + icsEscape(sc.title + (suffixParts.length ? " — " + suffixParts.join(" · ") : "")));
+        if(descParts.length) lines.push("DESCRIPTION:" + icsEscape(descParts.join(" — ")));
+        if(occ.location) lines.push("LOCATION:" + icsEscape(occ.location));
+        lines.push("END:VEVENT");
+      });
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+  function icsFilename(){
+    var d = new Date(), pad = function(n){ return (n<10?"0":"")+n; };
+    return "formations-" + d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+      "_" + pad(d.getHours()) + "h" + pad(d.getMinutes()) + ".ics";
+  }
+  function exportICS(){
+    var count = 0;
+    state.scenarios.forEach(function(sc){ count += scenarioOccurrences(sc).length; });
+    if(!count){
+      window.alert("Aucune formation n'a de date renseignée pour l'instant : ajoute une date (📅) sur au moins une journée avant d'exporter.");
+      return;
+    }
+    var blob = new Blob([buildICS()], { type:"text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = icsFilename();
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  // Jours de week-end configurables (par défaut vendredi+samedi, semaine de travail dim.-jeu. au Caire) :
+  // state.weekendDays est une liste de jours au format Date.getDay() (0=dimanche…6=samedi).
+  function isWeekendDay(jsDay){
+    return state.weekendDays.indexOf(jsDay) !== -1;
+  }
+  function toggleWeekendDay(jsDay){
+    var idx = state.weekendDays.indexOf(jsDay);
+    if(idx === -1) state.weekendDays.push(jsDay); else state.weekendDays.splice(idx, 1);
+    state.weekendDays.sort(function(a,b){ return a-b; });
+    render(); scheduleSave();
+  }
+  // Libellé dynamique de la légende ("Week-end (Ven., Sam.)"), dans l'ordre lundi->dimanche.
+  function weekendLegendText(){
+    if(!state.weekendDays.length) return "Week-end (aucun)";
+    var labels = state.weekendDays.slice()
+      .sort(function(a,b){ return mondayIndex(a) - mondayIndex(b); })
+      .map(function(d){ return WEEKDAY_LABELS[mondayIndex(d)]; });
+    return "Week-end (" + labels.join(", ") + ")";
+  }
+  function isHolidayDate(dateStr){
+    for(var i=0;i<state.holidays.length;i++){
+      var h = state.holidays[i];
+      if(h.start && h.end && dateStr >= h.start && dateStr <= h.end) return h;
+    }
+    return null;
+  }
+  function findHoliday(id){
+    for(var i=0;i<state.holidays.length;i++){ if(state.holidays[i].id===id) return state.holidays[i]; }
+    return null;
+  }
+  function openHolidayForm(editId){
+    calendarEditingHolidayId = editId || null;
+    calendarAddingHoliday = true;
+    render();
+  }
+  function closeHolidayForm(){
+    calendarAddingHoliday = false;
+    calendarEditingHolidayId = null;
+    render();
+  }
+  function deleteHoliday(id){
+    var h = findHoliday(id); if(!h) return;
+    if(!window.confirm('Supprimer la période de vacances "' + h.label + '" ?')) return;
+    state.holidays = state.holidays.filter(function(x){ return x.id!==id; });
+    render(); scheduleSave();
+  }
+
+  function renderHolidayForm(){
+    var editing = calendarEditingHolidayId ? findHoliday(calendarEditingHolidayId) : null;
+    var labelInput = el("input", { type:"text", placeholder:"Ex : Vacances de la Toussaint", value: editing ? editing.label : "", "aria-label":"Nom de la période de vacances" });
+    var startInput = el("input", { type:"date", value: editing ? editing.start : "", "aria-label":"Date de début des vacances" });
+    var endInput = el("input", { type:"date", value: editing ? editing.end : "", "aria-label":"Date de fin des vacances" });
+    function submit(){
+      var label = labelInput.value.trim();
+      var start = startInput.value, end = endInput.value;
+      if(!label || !start || !end){ window.alert("Indique un nom, une date de début et une date de fin."); return; }
+      if(end < start){ window.alert("La date de fin doit être postérieure (ou égale) à la date de début."); return; }
+      if(editing){
+        editing.label = label; editing.start = start; editing.end = end;
+      } else {
+        state.holidays.push({ id: uid("hol"), label:label, start:start, end:end });
+      }
+      closeHolidayForm();
+      scheduleSave();
+    }
+    return el("div", { class:"holiday-form" }, [
+      labelInput, startInput, endInput,
+      el("button", { class:"btn primary", type:"button", onclick:submit }, [editing ? "Enregistrer" : "Ajouter"]),
+      el("button", { class:"icon-btn", type:"button", "aria-label":"Annuler", title:"Annuler", onclick:closeHolidayForm }, ["✕"])
+    ]);
+  }
+
+  /* ---------------- jours bloqués (calendrier) ----------------
+     Distinct des vacances scolaires : un jour bloqué signale une indisponibilité ponctuelle ou récurrente
+     (réunion, coordination…) un jour normalement travaillé — purement informatif sur le calendrier, comme
+     les vacances (aucune contrainte n'empêche de dater une formation sur un jour bloqué, c'est à l'utilisateur
+     d'en tenir compte). Deux formes, distinguées par `kind` :
+       - "once"   : { id, kind:"once", label, date }                        — une seule date.
+       - "weekly" : { id, kind:"weekly", label, weekday, start, end }       — même jour de semaine
+                    (weekday au format Date.getDay() : 0=dimanche…6=samedi), répété entre deux bornes. */
+  function isoWeekday(dateStr){
+    var p = dateStr.split("-");
+    return new Date(Number(p[0]), Number(p[1])-1, Number(p[2])).getDay();
+  }
+  function isBlockedDate(dateStr){
+    for(var i=0;i<state.blockedDays.length;i++){
+      var b = state.blockedDays[i];
+      if(b.kind === "weekly"){
+        if(b.start && b.end && dateStr >= b.start && dateStr <= b.end && isoWeekday(dateStr) === b.weekday) return b;
+      } else if(b.date === dateStr){
+        return b;
+      }
+    }
+    return null;
+  }
+  function findBlockedDay(id){
+    for(var i=0;i<state.blockedDays.length;i++){ if(state.blockedDays[i].id===id) return state.blockedDays[i]; }
+    return null;
+  }
+  function openBlockedDayForm(editId){
+    calendarEditingBlockedDayId = editId || null;
+    var editing = editId ? findBlockedDay(editId) : null;
+    calendarBlockedDayFormKind = editing ? editing.kind : "once";
+    calendarBlockedDayDraftLabel = editing ? (editing.label||"") : "";
+    calendarAddingBlockedDay = true;
+    render();
+  }
+  function closeBlockedDayForm(){
+    calendarAddingBlockedDay = false;
+    calendarEditingBlockedDayId = null;
+    calendarBlockedDayDraftLabel = "";
+    render();
+  }
+  function deleteBlockedDay(id){
+    var b = findBlockedDay(id); if(!b) return;
+    if(!window.confirm('Supprimer le jour bloqué "' + (b.label || "(sans nom)") + '" ?')) return;
+    state.blockedDays = state.blockedDays.filter(function(x){ return x.id!==id; });
+    render(); scheduleSave();
+  }
+  // Résumé lisible pour la puce : une date pour un blocage ponctuel, le jour de semaine + la plage pour une répétition.
+  function blockedDaySummary(b){
+    if(b.kind === "weekly"){
+      return "tous les " + (WEEKDAY_FULL_LABELS[mondayIndex(b.weekday)] || "?") + ", " + formatFR(b.start) + " → " + formatFR(b.end);
+    }
+    return formatFR(b.date);
+  }
+  function renderBlockedDayForm(){
+    var editing = calendarEditingBlockedDayId ? findBlockedDay(calendarEditingBlockedDayId) : null;
+    // value vient de calendarBlockedDayDraftLabel (pas directement de editing.label) pour que le motif
+    // déjà tapé survive au redessin complet du formulaire quand on bascule Ponctuelle <-> Répétition.
+    var labelInput = el("input", { type:"text", placeholder:"Ex : Réunion pédagogique, Coordination stats…", value: calendarBlockedDayDraftLabel,
+      "aria-label":"Motif du jour bloqué", oninput:function(e){ calendarBlockedDayDraftLabel = e.target.value; } });
+
+    function setKind(kind){ calendarBlockedDayFormKind = kind; render(); }
+    var kindRow = el("div", { class:"blockedday-form-kind" }, [
+      el("label", {}, [
+        el("input", { type:"radio", name:"blockedday-kind", checked: calendarBlockedDayFormKind==="once" ? "checked" : null,
+          onchange:function(){ setKind("once"); } }),
+        "Ponctuelle"
+      ]),
+      el("label", {}, [
+        el("input", { type:"radio", name:"blockedday-kind", checked: calendarBlockedDayFormKind==="weekly" ? "checked" : null,
+          onchange:function(){ setKind("weekly"); } }),
+        "Répétition (jour de semaine)"
+      ])
+    ]);
+
+    var fields = [labelInput, kindRow];
+    var dateInput, weekdaySelect, startInput, endInput;
+    if(calendarBlockedDayFormKind === "weekly"){
+      weekdaySelect = el("select", { "aria-label":"Jour de semaine à bloquer" });
+      WEEKDAY_FULL_LABELS.forEach(function(lbl, idx){
+        var jsDay = (idx + 1) % 7; // idx (lundi en premier) -> convention Date.getDay()
+        weekdaySelect.appendChild(el("option", { value:String(jsDay), selected: (editing && editing.kind==="weekly" && editing.weekday===jsDay) ? "selected" : null, text:lbl }));
+      });
+      startInput = el("input", { type:"date", value: (editing && editing.kind==="weekly") ? editing.start : "", "aria-label":"Début de la période de répétition" });
+      endInput = el("input", { type:"date", value: (editing && editing.kind==="weekly") ? editing.end : "", "aria-label":"Fin de la période de répétition" });
+      fields.push(weekdaySelect, startInput, endInput);
+    } else {
+      dateInput = el("input", { type:"date", value: (editing && editing.kind!=="weekly") ? editing.date : "", "aria-label":"Date du jour bloqué" });
+      fields.push(dateInput);
+    }
+
+    function submit(){
+      var label = labelInput.value.trim();
+      if(!label){ window.alert("Indique un motif (ex : Réunion pédagogique)."); return; }
+      if(calendarBlockedDayFormKind === "weekly"){
+        var weekday = parseInt(weekdaySelect.value, 10);
+        var start = startInput.value, end = endInput.value;
+        if(!start || !end){ window.alert("Indique une date de début et une date de fin pour la répétition."); return; }
+        if(end < start){ window.alert("La date de fin doit être postérieure (ou égale) à la date de début."); return; }
+        if(editing){
+          editing.kind = "weekly"; editing.label = label; editing.weekday = weekday; editing.start = start; editing.end = end;
+          delete editing.date;
+        } else {
+          state.blockedDays.push({ id: uid("blk"), kind:"weekly", label:label, weekday:weekday, start:start, end:end });
+        }
+      } else {
+        var date = dateInput.value;
+        if(!date){ window.alert("Indique une date."); return; }
+        if(editing){
+          editing.kind = "once"; editing.label = label; editing.date = date;
+          delete editing.weekday; delete editing.start; delete editing.end;
+        } else {
+          state.blockedDays.push({ id: uid("blk"), kind:"once", label:label, date:date });
+        }
+      }
+      closeBlockedDayForm();
+      scheduleSave();
+    }
+    fields.push(el("button", { class:"btn primary", type:"button", onclick:submit }, [editing ? "Enregistrer" : "Ajouter"]));
+    fields.push(el("button", { class:"icon-btn", type:"button", "aria-label":"Annuler", title:"Annuler", onclick:closeBlockedDayForm }, ["✕"]));
+    return el("div", { class:"blockedday-form" }, fields);
+  }
+
+  function renderCalMonth(year, month, events, today){
+    var card = el("div", { class:"cal-month" });
+    card.appendChild(el("div", { class:"cal-month-title", text: MONTH_LABELS[month-1] + " " + year }));
+    var wdRow = el("div", { class:"cal-weekdays" });
+    WEEKDAY_LABELS.forEach(function(lbl){ wdRow.appendChild(el("div", { text:lbl })); });
+    card.appendChild(wdRow);
+
+    var leading = mondayIndex(new Date(year, month-1, 1).getDay());
+    var total = daysInMonth(year, month);
+    var grid = el("div", { class:"cal-days-grid" });
+
+    for(var i=0;i<leading;i++){ grid.appendChild(el("div", { class:"cal-day outside" })); }
+    for(var d=1; d<=total; d++){
+      var dateStr = isoDate(year, month, d);
+      var jsDay = new Date(year, month-1, d).getDay();
+      var isWeekend = isWeekendDay(jsDay); // configurable — voir "🗓️ Jours de week-end" dans la barre du calendrier
+      var holiday = isHolidayDate(dateStr);
+      // Un jour de vacances est déjà entièrement chômé : on n'affiche pas en plus le style "bloqué"
+      // par-dessus (redondant), même si un blocage ponctuel/récurrent tombe aussi sur cette date.
+      var blocked = !holiday ? isBlockedDate(dateStr) : null;
+      var cls = "cal-day" + (isWeekend ? " weekend" : "") + (holiday ? " holiday" : "") + (blocked ? " blocked" : "") + (dateStr===today ? " today" : "");
+      var cellTitle = holiday ? holiday.label : (blocked ? ("🚫 " + (blocked.label || "Jour bloqué")) : null);
+      var cell = el("div", { class:cls, title: cellTitle }, [
+        el("div", { class:"cal-day-num", text:String(d) })
+      ]);
+      var dayEvents = events[dateStr] || [];
+      if(dayEvents.length){
+        var eventsRow = el("div", { class:"cal-day-events" });
+        dayEvents.forEach(function(ev){
+          // Pastille de taille fixe (jamais de texte libre ici, quelle que soit la longueur du titre) :
+          // le nom de la formation n'apparaît que dans l'info-bulle au survol/focus, pour que le calendrier
+          // ne puisse jamais être déformé par le contenu d'un scénario.
+          // La pastille reprend le code couleur du badge de statut de la carte scénario (bibliothèque) :
+          // même logique scenarioStatus(), donc toujours synchronisée avec ce que montre la sidebar.
+          var evStatus = scenarioStatus(ev.scenario);
+          var evSuffixParts = [ev.day.label];
+          if(ev.sessionLabel) evSuffixParts.push(ev.sessionLabel);
+          var evSuffix = evSuffixParts.join(" · ");
+          var evTip = ev.scenario.title + " — " + evSuffix + " (" + evStatus.icon + " " + evStatus.label + ")";
+          if(ev.location) evTip += " · 📍 " + ev.location;
+          eventsRow.appendChild(el("button", { class:"cal-event-dot status-" + evStatus.key, type:"button",
+            "aria-label":"Formation : " + ev.scenario.title + " (" + evSuffix + ") — " + evStatus.label + (ev.location ? " — " + ev.location : "") + " — cliquer pour ouvrir",
+            onclick:function(){ selectScenario(ev.scenario.id); } }, [
+            el("span", { class:"cal-event-tip", text: evTip })
+          ]));
+        });
+        cell.appendChild(eventsRow);
+      }
+      grid.appendChild(cell);
+    }
+    var trailing = (7 - ((leading+total) % 7)) % 7;
+    for(var j=0;j<trailing;j++){ grid.appendChild(el("div", { class:"cal-day outside" })); }
+
+    card.appendChild(grid);
+    return card;
+  }
+
+  function renderCalendarView(root){
+    var events = buildCalendarEvents();
+    var today = todayISO();
+
+    root.appendChild(el("button", { class:"btn ghost calendar-back-btn", type:"button",
+      onclick:function(){ view = "scenario"; render(); } }, ["← Retour au scénario"]));
+
+    root.appendChild(el("div", { class:"calendar-toolbar" }, [
+      el("div", { class:"calendar-year-nav" }, [
+        el("button", { class:"icon-btn", type:"button", "aria-label":"Année scolaire précédente", title:"Année scolaire précédente",
+          onclick:function(){ calendarStartYear -= 1; render(); } }, ["◀"]),
+        el("span", { text:"Année scolaire" }),
+        el("input", { class:"calendar-year-input", type:"number", value:String(calendarStartYear), step:"1", "aria-label":"Année de rentrée (septembre) de l'année scolaire affichée",
+          onchange:function(e){
+            var y = parseInt(e.target.value, 10);
+            if(!isNaN(y) && y >= 1970 && y <= 2200){ calendarStartYear = y; }
+            render();
+          } }),
+        el("span", { text:"–" + (calendarStartYear+1) }),
+        el("button", { class:"icon-btn", type:"button", "aria-label":"Année scolaire suivante", title:"Année scolaire suivante",
+          onclick:function(){ calendarStartYear += 1; render(); } }, ["▶"])
+      ]),
+      el("button", { class:"btn ghost", type:"button", onclick:function(){ calendarStartYear = computeDefaultSchoolYear(); render(); } }, ["Aujourd'hui"]),
+      el("button", { class:"btn", type:"button", onclick:function(){ openHolidayForm(); } }, ["+ Période de vacances"]),
+      el("button", { class:"btn", type:"button", onclick:function(){ openBlockedDayForm(); } }, ["🚫 + Jour bloqué"]),
+      el("button", { class:"btn", type:"button", title:"Génère un fichier .ics avec toutes les formations datées, à importer dans Google Agenda, Outlook, Apple Calendar…", onclick:exportICS }, ["📆 Exporter iCal (.ics)"]),
+      el("div", { class:"calendar-legend" }, [
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch weekend"}), weekendLegendText() ]),
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch holiday"}), "Vacances" ]),
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch blocked"}), "Jour bloqué" ]),
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch status-incomplete"}), "Incomplet" ]),
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch status-material"}), "Matériel à préparer" ]),
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch status-ready"}), "Prêt" ]),
+        el("span", { class:"calendar-legend-item" }, [ el("span",{class:"legend-swatch status-done"}), "Terminée" ])
+      ])
+    ]));
+
+    var weekendRow = el("div", { class:"weekend-days-config" }, [
+      el("span", { class:"weekend-days-label", text:"Jours de week-end :" })
+    ]);
+    WEEKDAY_LABELS.forEach(function(shortLabel, idx){
+      var jsDay = (idx+1)%7; // index Lundi-premier -> convention Date.getDay() (0=dimanche…6=samedi)
+      var checked = state.weekendDays.indexOf(jsDay) !== -1;
+      weekendRow.appendChild(el("label", { class:"weekend-day-toggle", title:WEEKDAY_FULL_LABELS[idx] }, [
+        el("input", { type:"checkbox", checked: checked ? "checked" : null,
+          onchange:function(){ toggleWeekendDay(jsDay); } }),
+        shortLabel
+      ]));
+    });
+    root.appendChild(weekendRow);
+
+    if(state.holidays.length){
+      var chipsWrap = el("div", { class:"calendar-holidays" });
+      state.holidays.slice().sort(function(a,b){ return (a.start||"").localeCompare(b.start||""); }).forEach(function(h){
+        chipsWrap.appendChild(el("span", { class:"holiday-chip" }, [
+          "🏖️ " + h.label + " (" + formatFR(h.start) + " → " + formatFR(h.end) + ")",
+          el("button", { type:"button", "aria-label":"Modifier cette période", title:"Modifier", onclick:function(){ openHolidayForm(h.id); } }, ["✎"]),
+          el("button", { type:"button", "aria-label":"Supprimer cette période", title:"Supprimer", onclick:function(){ deleteHoliday(h.id); } }, ["🗑"])
+        ]));
+      });
+      root.appendChild(chipsWrap);
+    }
+
+    if(calendarAddingHoliday){
+      root.appendChild(renderHolidayForm());
+    }
+
+    if(state.blockedDays.length){
+      var blockedChipsWrap = el("div", { class:"calendar-blocked-days" });
+      state.blockedDays.slice().sort(function(a,b){
+        var ka = a.kind==="weekly" ? (a.start||"") : (a.date||"");
+        var kb = b.kind==="weekly" ? (b.start||"") : (b.date||"");
+        return ka.localeCompare(kb);
+      }).forEach(function(b){
+        blockedChipsWrap.appendChild(el("span", { class:"blockedday-chip" }, [
+          "🚫 " + (b.label || "(sans nom)") + " (" + blockedDaySummary(b) + ")",
+          el("button", { type:"button", "aria-label":"Modifier ce jour bloqué", title:"Modifier", onclick:function(){ openBlockedDayForm(b.id); } }, ["✎"]),
+          el("button", { type:"button", "aria-label":"Supprimer ce jour bloqué", title:"Supprimer", onclick:function(){ deleteBlockedDay(b.id); } }, ["🗑"])
+        ]));
+      });
+      root.appendChild(blockedChipsWrap);
+    }
+
+    if(calendarAddingBlockedDay){
+      root.appendChild(renderBlockedDayForm());
+    }
+
+    var grid = el("div", { class:"calendar-months-grid" });
+    schoolYearMonths(calendarStartYear).forEach(function(m){
+      grid.appendChild(renderCalMonth(m.year, m.month, events, today));
+    });
+    root.appendChild(grid);
+  }
+
+  function renderPrintSheet(){
+    var sheet = document.getElementById("print-sheet");
+    sheet.innerHTML = "";
+    var scenario = findScenario(activeScenarioId);
+    if(!scenario) return;
+    sheet.appendChild(el("div", { class:"p-title", text: scenario.title }));
+    if(scenario.subtitle) sheet.appendChild(el("div", { class:"p-subtitle", text: scenario.subtitle }));
+    if(scenario.location) sheet.appendChild(el("div", { class:"p-subtitle", text: "📍 " + scenario.location }));
+    if(scenario.trainer1 || scenario.trainer2){
+      var trainerNames = [scenario.trainer1, scenario.trainer2].filter(Boolean).join(" · ");
+      sheet.appendChild(el("div", { class:"p-subtitle", text: "🧑‍🏫 " + trainerNames }));
+    }
+    scenario.days.forEach(function(day){
+      var tl = dayTimeline(day);
+      var dayBlock = el("div", { class:"p-day" });
+      dayBlock.appendChild(el("h2", { text: day.label + " — début " + day.start + " · total " + formatDuration(tl.totalMinutes) }));
+      tl.rows.forEach(function(row){
+        var type = findBlockType(row.block.typeId);
+        var modMeta = MODALITY_META[row.block.modality];
+        var typeText = type.label + ((row.block.modality && row.block.typeId !== PAUSE_TYPE_ID) ? " · " + (modMeta ? modMeta.icon + " " : "") + row.block.modality : "");
+        if(row.block.typeId === THEORIE_TYPE_ID && row.block.presenter) typeText += " · " + trainerLabel(scenario, row.block.presenter);
+        var body = el("div", { class:"p-body" }, [
+          el("div", { class:"p-type", text: typeText }),
+          el("b", { text: row.block.title })
+        ]);
+        if(row.block.notes && row.block.typeId !== PAUSE_TYPE_ID) body.appendChild(el("div", { class:"p-notes", text: row.block.notes }));
+        if(row.block.typeId === ATELIER_TYPE_ID && row.block.restitution) body.appendChild(el("div", { class:"p-notes", text: "🗣️ Restitution : " + row.block.restitution }));
+        if(row.block.typeId !== PAUSE_TYPE_ID && row.block.materialsNone) body.appendChild(el("div", { class:"p-materials", text: "🎒 Aucun matériel nécessaire" }));
+        else if(row.block.materials && row.block.typeId !== PAUSE_TYPE_ID) body.appendChild(el("div", { class:"p-materials", text: "🎒 Matériel : " + row.block.materials + (row.block.materialsReady ? " ✅" : "") }));
+        dayBlock.appendChild(el("div", { class:"p-row", style:"border-left:4px solid var(--cat-" + type.hue + "-solid);padding-left:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact;" }, [
+          el("div", { class:"p-time", text: minutesToClock(row.start) + "–" + minutesToClock(row.end) + "  (" + formatDuration(row.block.minutes) + ")" }),
+          body
+        ]));
+      });
+      sheet.appendChild(dayBlock);
+    });
+  }
+
+  /* ---------------- export / import (.json) ---------------- */
+  function exportFilename(){
+    var d = new Date();
+    var pad = function(n){ return (n<10?"0":"")+n; };
+    return "conducteur-formation-" + d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+      "_" + pad(d.getHours()) + "h" + pad(d.getMinutes()) + ".json";
+  }
+  function exportStateToFile(){
+    var payload = JSON.stringify(state, null, 2);
+    var filename = exportFilename();
+    var blob = new Blob([payload], { type:"application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function importStateFromFile(file){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var json;
+      try{ json = JSON.parse(reader.result); }
+      catch(e){ window.alert("Ce fichier n'est pas un JSON valide."); return; }
+      if(!json || !Array.isArray(json.scenarios)){
+        window.alert("Ce fichier ne ressemble pas à une sauvegarde du Conducteur de Formation (structure inattendue)."); return;
+      }
+      var ok = window.confirm(
+        "Importer ce fichier va remplacer toutes les formations actuellement affichées sur cet appareil.\n\n" +
+        "Astuce : clique d'abord sur \"Exporter\" si tu veux garder une copie de l'état actuel.\n\n" +
+        "Continuer l'import ?"
+      );
+      if(!ok) return;
+      state = json;
+      if(!Array.isArray(state.blockTypes) || !state.blockTypes.length) state.blockTypes = DEFAULT_TYPES.slice();
+      state = ensureFolders(migrateBlockTypes(state));
+      activeScenarioId = state.scenarios[0] ? state.scenarios[0].id : null;
+      try{ localStorage.setItem(LS_ACTIVE_KEY, activeScenarioId || ""); }catch(e){}
+      saveLocal(state);
+      render();
+      if(mode !== "cloud") setSyncStatus("local", "Importé depuis un fichier");
+      else scheduleSave();
+    };
+    reader.onerror = function(){ window.alert("Impossible de lire ce fichier."); };
+    reader.readAsText(file);
+  }
+  document.getElementById("btn-export-json").addEventListener("click", exportStateToFile);
+  document.getElementById("btn-import-json").addEventListener("click", function(){
+    document.getElementById("import-file-input").click();
+  });
+  document.getElementById("import-file-input").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    importStateFromFile(file);
+    e.target.value = ""; // allow re-importing the same filename later
+  });
+
+  /* ---------------- export vers Magistère ---------------- */
+  function escapeHtml(s){
+    return String(s==null?"":s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function nl2br(s){ return escapeHtml(s).replace(/\r\n|\r|\n/g, "<br>"); }
+
+  function dayMagistereHtml(scenario, day){
+    var tl = dayTimeline(day);
+    var rows = tl.rows.map(function(row){
+      var type = findBlockType(row.block.typeId);
+      var notes = (row.block.notes && row.block.typeId !== PAUSE_TYPE_ID) ? nl2br(row.block.notes) : "&#8212;";
+      if(row.block.typeId === ATELIER_TYPE_ID && row.block.restitution){
+        var restit = "&#128483;&#65039; Restitution&#160;: " + nl2br(row.block.restitution);
+        notes = notes === "&#8212;" ? restit : (notes + "<br><br>" + restit);
+      }
+      var materials = (row.block.typeId !== PAUSE_TYPE_ID && row.block.materialsNone)
+        ? "Aucun"
+        : (row.block.materials && row.block.typeId !== PAUSE_TYPE_ID)
+          ? "&#127890; " + escapeHtml(row.block.materials) + (row.block.materialsReady ? " &#9989;" : "")
+          : "&#8212;";
+      var modMeta = MODALITY_META[row.block.modality];
+      var typeLine = escapeHtml(type.label) + ((row.block.modality && row.block.typeId !== PAUSE_TYPE_ID) ? " &#183; " + (modMeta ? modMeta.entity + " " : "") + escapeHtml(row.block.modality) : "");
+      if(row.block.typeId === THEORIE_TYPE_ID && row.block.presenter) typeLine += " &#183; " + escapeHtml(trainerLabel(scenario, row.block.presenter));
+      return (
+        "<tr>" +
+        "<td>" + minutesToClock(row.start) + "&#8211;" + minutesToClock(row.end) + "</td>" +
+        "<td>" + escapeHtml(formatDuration(row.block.minutes)) + "</td>" +
+        "<td><strong>" + escapeHtml(row.block.title) + "</strong><br><span style=\"font-size:85%;color:#666;\">" + typeLine + "</span></td>" +
+        "<td>" + notes + "</td>" +
+        "<td>" + materials + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+    return (
+      "<h3>" + escapeHtml(day.label) + " &#8212; d&#233;but " + escapeHtml(day.start) + " &#183; total " + escapeHtml(formatDuration(tl.totalMinutes)) + "</h3>\n" +
+      "<table style=\"border-collapse:collapse;width:100%;\">\n" +
+      "<thead><tr>" +
+      "<th style=\"border:1px solid #ccc;padding:4px 8px;text-align:left;\">Horaire</th>" +
+      "<th style=\"border:1px solid #ccc;padding:4px 8px;text-align:left;\">Dur&#233;e</th>" +
+      "<th style=\"border:1px solid #ccc;padding:4px 8px;text-align:left;\">S&#233;quence</th>" +
+      "<th style=\"border:1px solid #ccc;padding:4px 8px;text-align:left;\">D&#233;roul&#233;</th>" +
+      "<th style=\"border:1px solid #ccc;padding:4px 8px;text-align:left;\">Mat&#233;riel</th>" +
+      "</tr></thead>\n<tbody>\n" +
+      rows.replace(/<tr>/g, "<tr style=\"vertical-align:top;\">").replace(/<td>/g, "<td style=\"border:1px solid #ccc;padding:4px 8px;\">") +
+      "\n</tbody>\n</table>"
+    );
+  }
+  function scenarioMagistereHtml(scenario){
+    var intro = "";
+    if(scenario.location){
+      intro += "<p>&#128205; Lieu&#160;: " + escapeHtml(scenario.location) + "</p>\n\n";
+    }
+    if(scenario.trainer1 || scenario.trainer2){
+      var names = [scenario.trainer1, scenario.trainer2].filter(Boolean).map(escapeHtml).join(" &#183; ");
+      intro += "<p>&#129489;&#8205;&#127979; Formateurs&#160;: " + names + "</p>\n\n";
+    }
+    return intro + scenario.days.map(function(day){ return dayMagistereHtml(scenario, day); }).join("\n\n<hr>\n\n");
+  }
+
+  function copyTextToClipboard(text, statusEl){
+    var done = function(ok){
+      if(!statusEl) return;
+      statusEl.textContent = ok ? "Copié ✓" : "Échec — sélectionne le code ci-dessous et fais Ctrl+C";
+      statusEl.style.color = ok ? "var(--meter-ok)" : "var(--danger)";
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(false); });
+    } else {
+      done(false);
+    }
+  }
+
+  function openMagistereExport(){
+    var scenario = findScenario(activeScenarioId);
+    var body = document.getElementById("magistere-panel-body");
+    body.innerHTML = "";
+    if(!scenario){
+      body.appendChild(el("p", { text:"Aucun scénario sélectionné." }));
+    } else {
+      var topActions = el("div", { class:"magistere-top-actions" });
+      var allStatus = el("span", { class:"magistere-copy-note" }, ["Copie le code HTML de chaque jour, ou de la formation entière."]);
+      topActions.appendChild(el("button", { class:"btn primary", type:"button", onclick:function(){
+        copyTextToClipboard(scenarioMagistereHtml(scenario), allStatus);
+      } }, ["Copier tout (" + scenario.days.length + " jour" + (scenario.days.length>1?"s":"") + ")"]));
+      topActions.appendChild(allStatus);
+      body.appendChild(topActions);
+
+      scenario.days.forEach(function(day){
+        var html = dayMagistereHtml(scenario, day);
+        var status = el("span", { class:"magistere-copy-note" }, ["Colle ce code via « Modifier le code source » dans Magistère."]);
+        var block = el("div", { class:"magistere-day-block" }, [
+          el("div", { class:"magistere-day-head" }, [
+            el("strong", { text: day.label }),
+            el("button", { class:"btn", type:"button", onclick:function(){ copyTextToClipboard(html, status); } }, ["Copier le code HTML"])
+          ]),
+          el("div", { class:"magistere-preview", html: html }),
+          el("textarea", { class:"magistere-code", readonly:true, rows:"4", onclick:function(e){ e.target.select(); } }, [html]),
+          el("div", { class:"magistere-copy-row" }, [status])
+        ]);
+        body.appendChild(block);
+      });
+    }
+    document.getElementById("magistere-overlay").style.display = "flex";
+  }
+  function closeMagistereExport(){
+    document.getElementById("magistere-overlay").style.display = "none";
+  }
+  document.getElementById("btn-export-magistere").addEventListener("click", openMagistereExport);
+  document.getElementById("btn-magistere-close").addEventListener("click", closeMagistereExport);
+  document.getElementById("magistere-overlay").addEventListener("click", function(e){
+    if(e.target.id === "magistere-overlay") closeMagistereExport();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && document.getElementById("magistere-overlay").style.display !== "none") closeMagistereExport();
+  });
+
+  /* ---------------- theme toggle ---------------- */
+  var THEME_KEY = "conducteur-formation-theme";
+  var THEME_LABELS = { system:"🌓 Auto", light:"☀️ Clair", dark:"🌙 Sombre" };
+  function getStoredTheme(){
+    try{ return localStorage.getItem(THEME_KEY) || "system"; }catch(e){ return "system"; }
+  }
+  function applyTheme(mode){
+    if(mode === "light" || mode === "dark") document.documentElement.setAttribute("data-theme", mode);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  function renderThemeToggle(){
+    var btn = document.getElementById("theme-toggle");
+    var mode = getStoredTheme();
+    btn.textContent = THEME_LABELS[mode];
+    btn.setAttribute("aria-label", "Thème actuel : " + THEME_LABELS[mode].replace(/^\S+\s/, "") + ". Cliquer pour changer.");
+    btn.title = "Cliquer pour changer de thème (auto / clair / sombre)";
+  }
+  document.getElementById("theme-toggle").addEventListener("click", function(){
+    var order = ["system","light","dark"];
+    var next = order[(order.indexOf(getStoredTheme())+1) % order.length];
+    try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+    applyTheme(next);
+    renderThemeToggle();
+  });
+  applyTheme(getStoredTheme());
+  renderThemeToggle();
+
+  document.getElementById("btn-calendar").addEventListener("click", function(){
+    view = (view === "calendar") ? "scenario" : "calendar";
+    render();
+  });
+  document.getElementById("btn-new-scenario").addEventListener("click", openNewScenarioPicker);
+  document.getElementById("btn-new-folder").addEventListener("click", addFolder);
+  document.getElementById("btn-format-close").addEventListener("click", closeNewScenarioPicker);
+  document.getElementById("new-scenario-overlay").addEventListener("click", function(e){
+    if(e.target.id === "new-scenario-overlay") closeNewScenarioPicker();
+  });
+  document.querySelectorAll(".format-choice-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ addScenario(btn.getAttribute("data-format")); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && document.getElementById("new-scenario-overlay").style.display !== "none") closeNewScenarioPicker();
+    if(e.key === "Escape" && document.getElementById("types-overlay").style.display !== "none") closeTypesPicker();
+  });
+  document.getElementById("btn-manage-types").addEventListener("click", openTypesPicker);
+  document.getElementById("btn-types-close").addEventListener("click", closeTypesPicker);
+  document.getElementById("types-overlay").addEventListener("click", function(e){
+    if(e.target.id === "types-overlay") closeTypesPicker();
+  });
+  document.getElementById("btn-undo-move").addEventListener("click", undoLastMove);
+  document.getElementById("btn-print").addEventListener("click", function(){ renderPrintSheet(); window.print(); });
+
+  // Ré-ajuste la hauteur des champs Déroulé/Restitution quand leur largeur change
+  // (redimensionnement de la fenêtre, repli/dépli de la barre latérale…) : sans cela, un champ
+  // dimensionné pour une largeur donnée peut se retrouver trop petit une fois le texte réparti
+  // sur plus de lignes à une largeur plus étroite.
+  if(typeof ResizeObserver !== "undefined"){
+    var mainContentEl = document.getElementById("main-content");
+    var resizeRaf = null;
+    var mainResizeObserver = new ResizeObserver(function(){
+      if(resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(function(){
+        document.querySelectorAll(".block-notes, .block-restitution").forEach(autosizeTextarea);
+      });
+    });
+    mainResizeObserver.observe(mainContentEl);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

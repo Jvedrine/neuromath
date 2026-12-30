@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantité, position ou mesure ? Classer les représentations du nombre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfcfe; --line:#dfe6f3; --margin:#e9a3a3; --ink:#1f2b45; --muted:#56607a;
+  --card:#ffffff; --edge:#cfd6e4;
+  --q:#c4372f; --q-soft:#fbe7e5; --p:#2a5bb0; --p-soft:#e4ecfa; --m:#1f7a4d; --m-soft:#e2f3ea;
+  --ok:#1f7a4d; --warn:#b36b00; --ko:#c4372f; --focus:#f2b705;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141a26; --line:#1f2839; --margin:#5a2f35; --ink:#e8ecf5; --muted:#a4adc2;
+    --card:#1b2231; --edge:#34405a;
+    --q:#f0776d; --q-soft:#3a2124; --p:#7ea6ec; --p-soft:#1d2940; --m:#5cc592; --m-soft:#17302a;
+    --ok:#5cc592; --warn:#f0b35a; --ko:#f0776d;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141a26; --line:#1f2839; --margin:#5a2f35; --ink:#e8ecf5; --muted:#a4adc2;
+  --card:#1b2231; --edge:#34405a;
+  --q:#f0776d; --q-soft:#3a2124; --p:#7ea6ec; --p-soft:#1d2940; --m:#5cc592; --m-soft:#17302a;
+  --ok:#5cc592; --warn:#f0b35a; --ko:#f0776d;
+}
+:root{box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  font-size:clamp(12px, min(1.95vh, 1.45vw), 19px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%}
+body{
+  margin:0; height:100%; color:var(--ink); font-family:Andika, "Trebuchet MS", "Segoe UI", sans-serif; font-size:1rem; line-height:1.35;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 22px, var(--margin) 22px, var(--margin) 24px, transparent 24px),
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size:100% 100%, 100% 1.9rem;
+}
+.wrap{height:100%; max-width:1600px; margin:0 auto; padding:1rem 1.2rem 1rem 2.6rem;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:.8rem}
+header{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem}
+h1{font-size:1.75rem; line-height:1.1; margin:0; font-weight:700}
+.bar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-left:auto}
+.lead{flex-basis:100%; margin:0; color:var(--muted); font-size:.95rem}
+.btn{font:inherit; font-weight:700; border:2px solid var(--ink); background:var(--card); color:var(--ink); padding:.35rem .9rem; border-radius:.6rem; cursor:pointer}
+.btn.primary{background:var(--ink); color:var(--paper)}
+button:focus-visible,.item:focus-visible,.zone:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.score{font-weight:700; font-size:1.15rem}
+
+.board{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; min-height:0}
+.zone{background:var(--card); border:2px solid var(--edge); border-top:.6rem solid var(--c); border-radius:.7rem; padding:.55rem .6rem; display:flex; flex-direction:column; gap:.4rem; cursor:pointer; min-height:0}
+.zone.target{background:var(--soft); border-color:var(--c)}
+.zone.over{background:var(--soft); border-style:dashed; border-color:var(--c)}
+.zone h2{margin:0; font-size:1.45rem; color:var(--c); display:flex; align-items:baseline; gap:.5rem}
+.zone h2 .n{font-size:.9rem; color:var(--muted); font-weight:400}
+.zone .def{margin:0; font-size:.88rem; color:var(--muted)}
+.zone .list{display:flex; flex-direction:column; gap:.3rem; flex:1; min-height:0; overflow:auto}
+.z-q{--c:var(--q); --soft:var(--q-soft)} .z-p{--c:var(--p); --soft:var(--p-soft)} .z-m{--c:var(--m); --soft:var(--m-soft)}
+
+.tray{background:var(--card); border:2px dashed var(--edge); border-radius:.7rem; padding:.55rem .6rem}
+.tray h2{font-size:1.05rem; margin:0 0 .4rem}
+.tray .list{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.45rem}
+.tray .item{position:relative; flex-direction:column; align-items:stretch; gap:.25rem; padding:.4rem .4rem .35rem; text-align:center}
+.tray .item svg{flex:none; width:100%; height:2.6rem}
+.tray .item .t{align-items:center}
+.tray .item .t b{font-size:.85rem}
+.tray .item .dots{position:absolute; top:.25rem; left:.3rem; margin:0}
+.tray .item .mark{position:absolute; top:.1rem; right:.35rem; margin:0}
+
+.item{display:flex; align-items:center; gap:.5rem; background:var(--card); border:2px solid var(--edge); border-radius:.55rem; padding:.3rem .45rem; cursor:grab; user-select:none; text-align:left; font:inherit; color:var(--ink); width:100%; min-width:0}
+.item svg{flex:0 0 5.2rem; width:5.2rem; height:2.4rem}
+.item .t{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+.item .t b{font-size:.95rem}
+.item .t small{font-size:.78rem; color:var(--muted)}
+.item.sel{border-color:var(--focus); box-shadow:0 0 0 3px var(--focus)}
+.item.dragging{opacity:.4}
+.item.ok{border-color:var(--ok)} .item.part{border-color:var(--warn)} .item.ko{border-color:var(--ko)}
+.item .mark{margin-left:auto; font-weight:700; font-size:1.2rem}
+.item.ok .mark{color:var(--ok)} .item.part .mark{color:var(--warn)} .item.ko .mark{color:var(--ko)}
+.item .dots{display:flex; gap:.2rem; margin-left:auto}
+.item .dot{width:.7rem; height:.7rem; border-radius:50%; background:var(--c)}
+
+/* cartes compactes dans les colonnes */
+.chip{display:flex; align-items:center; gap:.35rem}
+.chip .item{flex:1; padding:.15rem .4rem}
+.chip .item svg{flex-basis:3.2rem; width:3.2rem; height:1.5rem}
+.chip .item .t b{font-size:.88rem}
+.chip .x{font:inherit; font-size:1.1rem; line-height:1; width:1.8rem; height:1.8rem; flex:0 0 1.8rem; border-radius:.45rem; border:2px solid var(--edge); background:var(--card); color:var(--ink); cursor:pointer; padding:0}
+.chip.good .item{border-color:var(--ok)} .chip.bad .item{border-color:var(--ko)}
+.chip .mark{font-weight:700; font-size:1.1rem; width:1rem; text-align:center}
+.chip.good .mark{color:var(--ok)} .chip.bad .mark{color:var(--ko)}
+
+.panel{position:fixed; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom,0px)); width:min(34rem, calc(100% - 2rem)); background:var(--card); border:2px solid var(--ink); border-radius:.7rem; padding:.8rem 1rem; box-shadow:0 .4rem 1.6rem rgba(20,30,50,.25); z-index:5}
+.panel h3{margin:0 2rem .3rem 0; font-size:1.2rem}
+.panel p{margin:.35rem 0; font-size:.95rem}
+.panel .close{position:absolute; top:.4rem; right:.5rem; font:inherit; font-size:1.3rem; border:0; background:transparent; color:var(--ink); cursor:pointer; width:2rem; height:2rem}
+.tags{display:flex; gap:.35rem; flex-wrap:wrap; margin:.3rem 0}
+.tag{font-size:.82rem; font-weight:700; padding:.1rem .6rem; border-radius:1rem; border:2px solid var(--c); color:var(--c); background:var(--soft)}
+.tag.opt{background:transparent; font-weight:400; border-style:dashed}
+
+/* petits écrans : défilement normal */
+@media (max-width:760px), (max-height:520px){
+  :root{font-size:15px}
+  body{height:auto}
+  .wrap{height:auto; display:flex; flex-direction:column}
+  .board{grid-template-columns:1fr}
+  .zone{min-height:8rem}
+  .tray .list{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:no-preference){ .item{transition:border-color .15s, box-shadow .15s} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Quantité, position ou mesure ?</h1>
+    <div class="bar">
+      <span class="score" id="score" aria-live="polite"></span>
+      <button class="btn primary" id="check">Vérifier</button>
+      <button class="btn" id="solve">Voir la correction</button>
+      <button class="btn" id="reset">Recommencer</button>
+    </div>
+    <p class="lead" id="lead">Quelle(s) facette(s) du nombre chaque représentation travaille-t-elle ? Une carte peut aller dans plusieurs colonnes : touchez-la, puis touchez une ou plusieurs colonnes (ou faites-la glisser). Le × la retire.</p>
+  </header>
+
+  <section class="board" aria-label="Colonnes de classement">
+    <div class="zone z-q" data-zone="q" tabindex="0" role="button" aria-label="Colonne Quantité">
+      <h2>Quantité <span class="n" id="n-q"></span></h2>
+      <p class="def">Le nombre dit combien.</p>
+      <div class="list"></div>
+    </div>
+    <div class="zone z-p" data-zone="p" tabindex="0" role="button" aria-label="Colonne Position">
+      <h2>Position <span class="n" id="n-p"></span></h2>
+      <p class="def">Le nombre dit où : un rang, une place.</p>
+      <div class="list"></div>
+    </div>
+    <div class="zone z-m" data-zone="m" tabindex="0" role="button" aria-label="Colonne Mesure">
+      <h2>Mesure <span class="n" id="n-m"></span></h2>
+      <p class="def">Le nombre dit quelle longueur, en unités.</p>
+      <div class="list"></div>
+    </div>
+  </section>
+
+  <section class="tray" data-zone="tray" aria-label="Représentations à classer">
+    <h2>Les représentations de la figure du CSEN</h2>
+    <div class="list"></div>
+  </section>
+</main>
+<section class="panel" id="panel" hidden aria-live="polite"></section>
+
+<script>
+const INK='currentColor';
+const svg=(inner,label)=>`<svg viewBox="0 0 160 70" role="img" aria-label="${label}">${inner}</svg>`;
+const T=(x,y,t,s=13,a='middle',w='700')=>`<text x="${x}" y="${y}" font-size="${s}" font-family="Andika, sans-serif" text-anchor="${a}" font-weight="${w}" fill="${INK}">${t}</text>`;
+const line=(y,x1=8,x2=152)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${INK}" stroke-width="2.5"/>`;
+const tick=(x,y,h=7,w=2)=>`<line x1="${x}" y1="${y-h}" x2="${x}" y2="${y+h}" stroke="${INK}" stroke-width="${w}"/>`;
+const range=n=>[...Array(n).keys()];
+
+const PICS={
+  jetons: ()=>range(6).map(i=>`<circle cx="${16+i*25.5}" cy="35" r="11" fill="${INK}"/><text x="${16+i*25.5}" y="40" font-size="12" text-anchor="middle" fill="var(--paper)" font-weight="700" font-family="Andika, sans-serif">${i+1}</text>`).join(''),
+  bande: ()=>range(7).map(i=>`<rect x="${6+i*21.3}" y="20" width="21.3" height="28" fill="none" stroke="${INK}" stroke-width="2"/>`+T(16.6+i*21.3,39,i+1)).join(''),
+  batons: ()=>range(5).map(i=>`<rect x="10" y="${8+i*11}" width="${27*(i+1)}" height="7" fill="var(--p)"/>`+range(i+1).filter(k=>k%2).map(k=>`<rect x="${10+27*k}" y="${8+i*11}" width="27" height="7" fill="var(--focus)"/>`).join('')).join(''),
+  ligne: ()=>line(34)+range(11).map(i=>tick(8+i*14.4,34,i%5?5:8))+[0,5,10].map(v=>T(8+v*14.4,62,v)).join(''),
+  nongrad: ()=>line(34)+tick(8,34,10)+tick(152,34,10)+T(8,62,0)+T(152,62,10),
+  grands: ()=>line(34)+range(4).map(i=>tick(8+i*48,34,9)+T(8+i*48,62,i*10)).join(''),
+  tableau: ()=>range(3).map(r=>range(5).map(c=>`<rect x="${12+c*27}" y="${6+r*20}" width="27" height="20" fill="none" stroke="${INK}" stroke-width="1.5"/>`+T(25.5+c*27,21+r*20,(2-r)*10+c,11)).join('')).join(''),
+  deci: ()=>line(34)+range(31).map(i=>tick(8+i*4.8,34,i%10?(i%5?3:5):9,i%10?1.2:2)).join('')+[0,1,2,3].map(v=>T(8+v*48,62,v)).join('')
+};
+
+const ITEMS=[
+  {id:'jetons',short:'Jetons ordonnés',name:'Jetons ordonnés',sub:'de 1 à 10',pic:'jetons',req:['q','p'],opt:[],
+   exp:'Chaque jeton est un objet qu\'on compte : le nombre dit combien (quantité). Rangés et numérotés en file, ils donnent aussi un rang (position). Le CSEN les associe au sens des ensembles d\'objets concrets.'},
+  {id:'bande',short:'Bande numérique',name:'Bande numérique',sub:'une case par nombre',pic:'bande',req:['p'],opt:['q'],
+   exp:'Chaque nombre a sa case : la bande dit où il se trouve, et les déplacements préparent l\'addition et la soustraction. En comptant les cases depuis le début, on retrouve une quantité : la colonne Quantité est possible. Pas de mesure : ce sont des cases, pas des distances depuis une origine.'},
+  {id:'batons',short:'Bâtons de Montessori',name:'Bâtons de Montessori',sub:'de 1 à 10',pic:'batons',req:['m','q'],opt:[],
+   exp:'Le bâton de 5 est fait de cinq segments que l\'on compte (quantité) et mesure cinq fois le bâton de 1 (mesure). Le CSEN y voit la transition entre la bande et la ligne : ils relient comptage et mesure de l\'espace.'},
+  {id:'ligne',short:'Ligne graduée',name:'Ligne graduée',sub:'de 0 à 10, pas de 1',pic:'ligne',req:['p','m'],opt:[],
+   exp:'Le point de rencontre : 6 est la sixième graduation après 0 (position) et il est à 6 unités de l\'origine (mesure). Pas de quantité d\'objets ici : on ne compte pas des éléments, on repère des points.'},
+  {id:'nongrad',short:'Ligne non graduée',name:'Ligne non graduée',sub:'seules les bornes 0 et 10',pic:'nongrad',req:['m'],opt:['p'],
+   exp:'Sans graduation, impossible de compter des traits : il faut raisonner en distances (5 est à mi-chemin). C\'est la mesure qui domine, au service d\'une position à estimer : la colonne Position est possible.'},
+  {id:'grands',short:'Ligne graduée, grands nombres',name:'Ligne graduée avec de grands nombres',sub:'pas de 10',pic:'grands',req:['p','m'],opt:[],
+   exp:'Même principe que la ligne graduée, avec un pas de 10 : chaque intervalle vaut 10 unités. Le CSEN souligne qu\'elle rend intuitive la grandeur des nombres à deux chiffres. Position et mesure sont toutes deux attendues.'},
+  {id:'tableau',short:'Tableau de nombres',name:'Tableau de nombres',sub:'dizaines en lignes',pic:'tableau',req:['p'],opt:['q'],
+   exp:'Chaque nombre a une place, mais les distances ne comptent pas : 19 et 20 ne sont pas côte à côte. La mesure n\'a donc pas sa place. On peut défendre la quantité à travers la structure en dizaines et unités : le tableau sert surtout la numération.'},
+  {id:'deci',short:'Graduations décimales',name:'Ligne avec graduations décimales',sub:'unité partagée en dixièmes',pic:'deci',req:['m','p'],opt:[],
+   exp:'On partage l\'unité de longueur en dixièmes : c\'est une mesure plus fine, qui donne leur place (position) aux fractions et aux décimaux.'}
+];
+const Z={q:'Quantité',p:'Position',m:'Mesure'};
+const ZC={q:'z-q',p:'z-p',m:'z-m'};
+const COL={q:'var(--q)',p:'var(--p)',m:'var(--m)'};
+
+let place={}, checked=false, selected=null;
+ITEMS.forEach(i=>place[i.id]=new Set());
+const $=s=>document.querySelector(s);
+const zones=[...document.querySelectorAll('[data-zone]')];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order=shuffle(ITEMS.map(i=>i.id));
+const items=()=>order.map(id=>ITEMS.find(i=>i.id===id));
+const good=(it,z)=>it.req.includes(z)||it.opt.includes(z);
+function verdict(it){const s=place[it.id]; if(!s.size)return null;
+  if([...s].some(z=>!good(it,z)))return 'ko'; if(it.req.every(z=>s.has(z)))return 'ok'; return 'part';}
+
+function card(it){
+  const b=document.createElement('button'); b.className='item'; b.draggable=true; b.dataset.id=it.id;
+  b.innerHTML=svg(PICS[it.pic](),it.name)+`<span class="t"><b>${it.short}</b></span>`;
+  return b;
+}
+function render(){
+  zones.forEach(zn=>zn.querySelector('.list').innerHTML='');
+  const counts={q:0,p:0,m:0};
+  items().forEach(it=>{
+    const s=place[it.id];
+    const b=card(it);
+    const where=[...s].map(z=>Z[z]).join(', ');
+    b.setAttribute('aria-label',`${it.name}, ${it.sub}${where?', placée en '+where:', non classée'}`);
+    const dots=['q','p','m'].filter(z=>s.has(z)).map(z=>`<span class="dot" style="--c:${COL[z]}"></span>`).join('');
+    if(dots)b.insertAdjacentHTML('beforeend',`<span class="dots" aria-hidden="true">${dots}</span>`);
+    if(checked){const v=verdict(it); if(v){b.classList.add(v); b.insertAdjacentHTML('beforeend',`<span class="mark" aria-hidden="true">${v==='ok'?'✓':v==='part'?'~':'✗'}</span>`);}}
+    if(selected===it.id)b.classList.add('sel');
+    $('[data-zone="tray"] .list').appendChild(b);
+    ['q','p','m'].filter(z=>s.has(z)).forEach(z=>{
+      counts[z]++;
+      const w=document.createElement('div'); w.className='chip';
+      const c=card(it); c.dataset.in=z; c.setAttribute('aria-label',`${it.name} dans ${Z[z]}`);
+      w.appendChild(c);
+      if(checked){w.classList.add(good(it,z)?'good':'bad'); w.insertAdjacentHTML('beforeend',`<span class="mark" aria-hidden="true">${good(it,z)?'✓':'✗'}</span>`);}
+      w.insertAdjacentHTML('beforeend',`<button class="x" data-rm="${it.id}" data-z="${z}" aria-label="Retirer ${it.name} de ${Z[z]}">×</button>`);
+      document.querySelector(`[data-zone="${z}"] .list`).appendChild(w);
+    });
+  });
+  ['q','p','m'].forEach(k=>$('#n-'+k).textContent=counts[k]?`(${counts[k]})`:'');
+  zones.forEach(zn=>zn.classList.toggle('target',!!selected&&zn.dataset.zone!=='tray'));
+  $('#lead').textContent=checked?'Colonnes : ✓ facette pertinente, ✗ à discuter. Cartes : ✓ complet, ~ il manque une facette, ✗ une facette à discuter. Touchez une carte pour l’explication.':'Quelle(s) facette(s) du nombre chaque représentation travaille-t-elle ? Une carte peut aller dans plusieurs colonnes : touchez-la, puis touchez une ou plusieurs colonnes (ou faites-la glisser). Le × la retire.';
+  if(checked){const vs=items().map(verdict); const ok=vs.filter(v=>v==='ok').length, part=vs.filter(v=>v==='part').length, ko=vs.filter(v=>v==='ko').length;
+    $('#score').textContent=`${ok} / ${ITEMS.length} complets`+(part?`, ${part} incomplet${part>1?'s':''}`:'')+(ko?`, ${ko} à discuter`:'');}
+  else $('#score').textContent='';
+}
+function add(id,z){ if(z==='tray')return; place[id].add(z); checked=false; $('#panel').hidden=true; render(); }
+function showExp(id){
+  const it=ITEMS.find(i=>i.id===id); const p=$('#panel'); const s=place[id];
+  const tags=it.req.map(z=>`<span class="tag ${ZC[z]}">${Z[z]}</span>`).join('')+it.opt.map(z=>`<span class="tag opt ${ZC[z]}">${Z[z]} (possible)</span>`).join('');
+  const miss=it.req.filter(z=>!s.has(z)), extra=[...s].filter(z=>!good(it,z));
+  let note=''; if(miss.length)note+=`<p><b>Il manque :</b> ${miss.map(z=>Z[z]).join(', ')}.</p>`; if(extra.length)note+=`<p><b>À discuter :</b> ${extra.map(z=>Z[z]).join(', ')}.</p>`;
+  p.innerHTML=`<button class="close" data-close aria-label="Fermer l’explication">×</button><h3>${it.name}</h3><div class="tags">${tags}</div><p>${it.exp}</p>${note}`; p.hidden=false;
+  const tr=document.querySelector('.tray').getBoundingClientRect();
+  if(innerWidth>760&&innerHeight>520) p.style.bottom=(innerHeight-tr.top+8)+'px'; else p.style.bottom='';
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){$('#panel').hidden=true; return;}
+  if(e.target.closest('#panel'))return;
+  const rm=e.target.closest('[data-rm]');
+  if(rm){e.stopPropagation(); place[rm.dataset.rm].delete(rm.dataset.z); checked=false; $('#panel').hidden=true; render(); return;}
+  const item=e.target.closest('.item');
+  if(item){ e.stopPropagation(); const id=item.dataset.id;
+    if(checked){showExp(id); selected=null; render(); return;}
+    selected=selected===id?null:id; render(); return; }
+  const zn=e.target.closest('[data-zone]');
+  if(zn&&selected&&zn.dataset.zone!=='tray'){add(selected,zn.dataset.zone);}
+  else if(!zn&&selected){selected=null; render();}
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.zone')&&selected){e.preventDefault(); add(selected,e.target.dataset.zone);}
+  if(selected&&['1','2','3'].includes(e.key)){add(selected,['q','p','m'][+e.key-1]);}
+  if(e.key==='Escape'&&selected){selected=null; render();}
+});
+document.addEventListener('dragstart',e=>{const it=e.target.closest('.item'); if(!it)return; e.dataTransfer.setData('text/plain',it.dataset.id); it.classList.add('dragging');});
+document.addEventListener('dragend',e=>{const it=e.target.closest('.item'); if(it)it.classList.remove('dragging'); zones.forEach(z=>z.classList.remove('over'));});
+zones.filter(z=>z.dataset.zone!=='tray').forEach(zn=>{
+  zn.addEventListener('dragover',e=>{e.preventDefault(); zn.classList.add('over');});
+  zn.addEventListener('dragleave',e=>{if(!zn.contains(e.relatedTarget))zn.classList.remove('over');});
+  zn.addEventListener('drop',e=>{e.preventDefault(); zn.classList.remove('over'); const id=e.dataTransfer.getData('text/plain'); if(id)add(id,zn.dataset.zone);});
+});
+$('#check').onclick=()=>{checked=true; selected=null; $('#panel').hidden=true; render();};
+$('#solve').onclick=()=>{ITEMS.forEach(it=>place[it.id]=new Set(it.req)); checked=true; selected=null; $('#panel').hidden=true; render();};
+$('#reset').onclick=()=>{ITEMS.forEach(it=>place[it.id]=new Set()); checked=false; selected=null; order=shuffle(order); $('#panel').hidden=true; render();};
+render();
+</script>
+</body>
+</html>

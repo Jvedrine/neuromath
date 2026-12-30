@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programemo v4.1</title>
+<style>
+:root{
+  --brand:#8aa9d9; --brand-dark:#5c7fb3; --brand-soft:#eef3fc;
+  --calc:#f0a99a; --calc-dark:#d97e6c; --calc-soft:#fcf0ec;
+  --num:#8fcab5; --num-dark:#5da688; --num-soft:#eef8f3;
+  --c2:#8aa9d9; --c2-dark:#5c7fb3; --c2-soft:#eef3fc;
+  --c3:#c3a8e0; --c3-dark:#9575bf; --c3-soft:#f6f0fb;
+  --accent:#ef8f96; --accent-soft:#fdf0f1;
+  --green:#8ec19a; --green-soft:#eff7f1;
+  --purple:#a898d1; --purple-soft:#f3f0fa;
+  --teal:#7cbdba; --teal-soft:#eef8f7;
+  --orange:#f0b573; --orange-soft:#fef6ec;
+  --gram:#d9b95c; --gram-dark:#a3872e; --gram-soft:#faf3e0;
+  --ink:#3d4a5e; --muted:#7c8a9c; --line:#e3e9f1;
+  --surface:#ffffff; --page:#f8f9fc;
+  --shadow:0 4px 16px rgba(70,90,130,.08);
+  --shadow-hover:0 7px 22px rgba(70,90,130,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);background:var(--page);font-size:15px}
+button,input,textarea{font-family:inherit}
+.app{max-width:1500px;margin:0 auto;background:var(--surface);min-height:100vh;box-shadow:0 0 35px rgba(37,61,84,.08)}
+.topbar{position:sticky;top:0;z-index:30;padding:15px 28px 14px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 2px 10px rgba(38,62,84,.06)}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#70b4df);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 4px 10px rgba(75,143,196,.25)}
+.brand{font-size:25px;line-height:1;font-weight:800;letter-spacing:-.5px;color:#29445d}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.save-status{font-size:12px;color:var(--green);background:var(--green-soft);padding:7px 11px;border-radius:999px;font-weight:700}
+.page{display:none;padding:28px 30px 105px;min-height:calc(100vh - 68px)}
+.page.active{display:block}
+h2{margin:0 0 5px;font-size:25px;letter-spacing:-.4px;color:#29445d}
+h3{margin:0}
+.page-intro{color:var(--muted);margin-bottom:20px}
+.explanations{font-size:14px;line-height:1.55;color:#435466}
+.explanations p{margin:9px 0}
+.explanations strong{color:#29445d;font-weight:800}
+.highlight{color:#d95663;text-decoration:none;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.fieldbox{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 2px 8px rgba(38,62,84,.04);transition:.2s}
+.fieldbox:focus-within{border-color:#8fc2e4;box-shadow:0 0 0 3px rgba(75,143,196,.12)}
+.fieldbox label{font-weight:800;color:#506275;background:#f5f8fb;padding:11px 14px;min-width:125px;border-right:1px solid var(--line)}
+.fieldbox input{border:0;outline:0;padding:11px 13px;font-size:15px;width:100%;background:#fff;color:var(--ink)}
+.section-title{font-size:19px;font-weight:800;color:#29445d;margin:27px 0 11px;display:flex;align-items:center;gap:9px}
+.section-title:before{content:"";width:5px;height:20px;background:var(--brand);border-radius:4px}
+.memo-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 26px}
+.memo-hub-card{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;transition:.18s;box-shadow:var(--shadow);font:inherit}
+.memo-hub-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.memo-hub-card:focus-visible{outline:2px solid var(--brand)}
+.memo-hub-card .hub-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.memo-hub-card.hub-calc .hub-icon{background:var(--calc-soft);color:var(--calc-dark)}
+.memo-hub-card.hub-num .hub-icon{background:var(--num-soft);color:var(--num-dark)}
+.memo-hub-card .hub-title{font-weight:800;color:#29445d;font-size:15px}
+.memo-hub-card .hub-cycle{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:5px}
+.memo-hub-card.hub-c2 .hub-cycle{background:var(--c2-soft);color:var(--c2-dark)}
+.memo-hub-card.hub-c3 .hub-cycle{background:var(--c3-soft);color:var(--c3-dark)}
+
+/* Page d'accueil / titre */
+.landing{padding:38px 20px 10px;text-align:center}
+.landing-title{font-size:52px;font-weight:900;letter-spacing:-1.5px;color:var(--brand-dark);margin:8px 0 6px}
+.landing-tagline{font-size:16px;color:var(--muted);max-width:620px;margin:0 auto 22px;line-height:1.55}
+.landing-credits{max-width:560px;margin:0 auto 8px;background:var(--brand-soft);border-radius:14px;padding:14px 18px;font-size:12.5px;color:#506275;line-height:1.6}
+.landing-credits strong{color:#29445d}
+.landing-links{max-width:1080px;margin:30px auto 10px}
+.landing-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0 0 14px}
+.landing-row .landing-card{flex:0 1 220px;min-width:160px}
+.landing-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:22px 14px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.18s;box-shadow:var(--shadow);font:inherit}
+.landing-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.landing-card:focus-visible{outline:2px solid var(--brand)}
+.landing-card .ll-icon{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px}
+.landing-card .ll-title{font-weight:800;color:#29445d;font-size:14.5px}
+.landing-card .ll-sub{font-size:11px;color:var(--muted);font-weight:700}
+.ll-home .ll-icon{background:var(--brand-soft);color:var(--brand-dark)}
+.ll-prog .ll-icon{background:var(--orange-soft);color:#b97a2e}
+.ll-today .ll-icon{background:var(--green-soft);color:#4f8060}
+.ll-calc .ll-icon{background:var(--calc-soft);color:var(--calc-dark)}
+.ll-num .ll-icon{background:var(--num-soft);color:var(--num-dark)}
+.ll-gram .ll-icon{background:var(--gram-soft);color:var(--gram-dark)}
+.section-title:before{content:"";width:5px;height:20px;background:var(--brand);border-radius:4px}
+.calendar-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.year-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:0}
+.year-row>div{padding:9px 12px;border-right:1px solid var(--line)}
+.year-row>div:last-child{border-right:0}
+.year-label{background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center}
+.year-input{background:var(--brand-soft);text-align:center}
+.year-input input{width:100%;border:0;background:transparent;text-align:center;font-size:17px;font-weight:800;color:var(--brand-dark);outline:0}
+.vac-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.vac{border-top:1px solid var(--line);border-right:1px solid var(--line);text-align:center}
+.vac:last-child{border-right:0}
+.vac-title{padding:9px;color:#fff;font-weight:800;font-size:14px}
+.vac:nth-child(1) .vac-title{background:var(--orange)}
+.vac:nth-child(2) .vac-title{background:#e98b67}
+.vac:nth-child(3) .vac-title{background:var(--purple)}
+.vac:nth-child(4) .vac-title{background:var(--teal)}
+.vac-sub{display:grid;grid-template-columns:1fr 1fr;background:#f7f9fb;color:#69798a}
+.vac-sub div{padding:7px;border-right:1px solid var(--line);font-size:12px}
+.vac-sub div:last-child{border-right:0}
+.vac-dates{display:grid;grid-template-columns:1fr 1fr}
+.vac-dates input{width:100%;border:0;border-top:1px solid var(--line);padding:10px 5px;text-align:center;background:#fffaf2;color:#405366;font-weight:600}
+.vac:nth-child(2) input{background:#fff4ee}.vac:nth-child(3) input{background:#f5f1fb}.vac:nth-child(4) input{background:#effafa}
+.holiday-title{margin-top:24px;background:var(--green);color:#fff;padding:10px 13px;font-weight:800;border-radius:11px 11px 0 0}
+.holidays{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid var(--line);border-top:0;border-radius:0 0 11px 11px;overflow:hidden;box-shadow:var(--shadow)}
+.holiday{text-align:center;border-right:1px solid var(--line);background:#fff}
+.holiday:last-child{border-right:0}
+.holiday .num{background:var(--green-soft);color:#4f8060;padding:8px;font-weight:800;font-size:12px}
+.holiday input{width:100%;border:0;padding:10px 4px;text-align:center;background:#fff;outline:0;color:#526578}
+.other-title{margin-top:24px;background:var(--brand);color:#fff;padding:11px 13px;font-weight:800;border-radius:11px 11px 0 0}
+.other-wrap{border:1px solid var(--line);border-top:0;padding:14px;background:var(--brand-soft);border-radius:0 0 11px 11px}
+.other-list{display:flex;flex-wrap:wrap;gap:8px}
+.date-chip{display:flex;gap:6px;align-items:center;background:white;border:1px solid #d7e2ec;padding:5px 7px;border-radius:8px;box-shadow:0 2px 5px rgba(38,62,84,.05)}
+.date-chip input{border:0;outline:0;color:#526578}
+.date-chip button,.mini-btn{border:0;background:#edf1f5;color:#647487;cursor:pointer;border-radius:6px;width:25px;height:25px}
+.freq-title{margin-top:25px;background:#5d4a88;color:white;padding:10px 14px;font-weight:800;border-radius:11px 11px 0 0;width:max-content;min-width:145px}
+.freq-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:700px;border:1px solid #d5cde8;border-top:0;border-radius:0 0 11px 11px;overflow:hidden;box-shadow:var(--shadow)}
+.freq-grid label{background:#f2effa;color:#5d4a88;padding:9px;text-align:center;border-right:1px solid #ddd5ee;font-size:12px;font-weight:800}
+.freq-grid input{width:100%;padding:11px;border:0;border-right:1px solid #ddd5ee;background:#fff;text-align:center;font-weight:800;color:#5d4a88;outline:0;font-size:16px}
+.freq-grid input:last-child{border-right:0}
+.note{background:#fff8ea;border:1px solid #f4dfb9;border-left:5px solid var(--orange);padding:12px 14px;margin:16px 0;border-radius:9px;color:#5c5549;font-size:13px;line-height:1.5}
+button{font-family:inherit}
+.primary{background:var(--brand);color:white;border:0;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:800;box-shadow:0 3px 8px rgba(75,143,196,.2);transition:.18s}
+.primary:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:var(--shadow-hover)}
+.secondary{background:#fff;color:#506275;border:1px solid #d3dee8;padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:700;transition:.18s}
+.secondary:hover{background:#f5f8fb;border-color:#b9cbd9}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;z-index:40;box-shadow:0 -5px 18px rgba(38,62,84,.08);padding:7px 10px}
+.nav.nav-hidden{display:none}
+.nav button{position:relative;border:0;background:transparent;color:#6b7b8c;padding:9px 16px;font-weight:800;font-size:13px;border-radius:9px;cursor:pointer;transition:.18s}
+.nav button:hover{background:#f1f6fa;color:var(--brand-dark)}
+.nav button.active{background:var(--brand-soft);color:var(--brand-dark)}
+.nav button.active:after{content:"";position:absolute;left:24px;right:24px;bottom:3px;height:3px;border-radius:3px;background:var(--brand)}
+.nav-sep{width:1px;background:var(--line);margin:6px 6px;align-self:stretch}
+.nav button.tab-calc.active{background:var(--calc-soft);color:var(--calc-dark)}
+.nav button.tab-calc.active:after{background:var(--calc)}
+.nav button.tab-num.active{background:var(--num-soft);color:var(--num-dark)}
+.nav button.tab-num.active:after{background:var(--num)}
+.nav button.tab-gram.active{background:var(--gram-soft);color:var(--gram-dark)}
+.nav button.tab-gram.active:after{background:var(--gram)}
+.nav-icon{margin-right:5px}
+.nav-cycle{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:1px}
+.nav button.tab-c2 .nav-cycle{background:var(--c2-soft);color:var(--c2-dark)}
+.nav button.tab-c3 .nav-cycle{background:var(--c3-soft);color:var(--c3-dark)}
+
+/* Bulle d'info (i) */
+.info-tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-size:11px;font-weight:800;font-style:italic;cursor:help;margin-left:6px;position:relative;vertical-align:middle;line-height:1}
+.info-tip:hover,.info-tip:focus{background:var(--brand);color:#fff;outline:0}
+.info-tip:hover::after,.info-tip:focus::after{content:attr(data-tip);position:absolute;left:50%;transform:translateX(-50%);bottom:135%;background:#3d4a5e;color:#fff;padding:9px 12px;border-radius:9px;font-size:12.5px;font-weight:600;font-style:normal;white-space:normal;width:230px;line-height:1.45;box-shadow:0 8px 22px rgba(0,0,0,.18);z-index:60;pointer-events:none;text-align:left}
+.info-tip:hover::before,.info-tip:focus::before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:120%;border:6px solid transparent;border-top-color:#3d4a5e;z-index:60}
+@media(max-width:700px){.info-tip:hover::after,.info-tip:focus::after{width:180px;left:auto;right:-10px;transform:none}.info-tip:hover::before,.info-tip:focus::before{left:auto;right:4px;transform:none}}
+.program-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:14px;border-left:5px solid transparent;padding-left:0}
+.program-head.head-calc{border-left-color:var(--calc);padding-left:14px}
+.program-head.head-num{border-left-color:var(--num);padding-left:14px}
+.program-head.head-gram{border-left-color:var(--gram);padding-left:14px}
+.page-icon{margin-right:6px}
+.page-cycle-badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;vertical-align:3px;margin-left:6px}
+.page-cycle-badge.cycle-c2{background:var(--c2-soft);color:var(--c2-dark)}
+.page-cycle-badge.cycle-c3{background:var(--c3-soft);color:var(--c3-dark)}
+.program-head .tools{display:flex;gap:8px;flex-wrap:wrap}
+.table-wrap{border:1px solid var(--line);overflow:auto;max-height:calc(100vh - 235px);border-radius:12px;box-shadow:var(--shadow);background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:850px}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+th{position:sticky;top:0;z-index:2;background:var(--brand);color:#fff;padding:10px;text-align:left;font-size:13px}
+th.datecol{width:225px;min-width:225px}
+th.lessoncol{min-width:280px}
+th .coltitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+td.date{font-weight:700;padding:9px;background:#f7f9fb;white-space:nowrap;color:#42566a;font-size:13px}
+tbody tr:nth-child(even) td.date{background:#f1f6fa}
+td input{width:100%;height:44px;border:0;padding:8px 10px;font-size:14px;color:#33495d;background:#fff;outline:0}
+td input:focus{background:#f8fcff;box-shadow:inset 0 0 0 2px #8fc2e4}
+.addcol{font-size:20px;line-height:1;background:#fff;color:var(--brand-dark);border:0;cursor:pointer;width:30px;height:30px;border-radius:8px;font-weight:800}
+.addcol:hover{background:#eaf4fb}
+.deletecol{font-size:11px;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;border-radius:6px;padding:4px 7px}
+.deletecol:hover{background:rgba(255,255,255,.28)}
+.today-header{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:15px}
+.today-date{font-size:14px;color:var(--muted);margin-top:2px;text-transform:capitalize}
+.today-instructions{background:#f7f9fb;border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.review-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:.18s;min-height:190px}
+.review-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.review-card .card-head{padding:12px 14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.review-card.r1 .card-head{background:var(--accent)}.review-card.r2 .card-head{background:var(--purple)}.review-card.r3 .card-head{background:var(--teal)}.review-card.r4 .card-head{background:var(--green)}
+.review-card .card-body{padding:14px;background:#fff}
+.lesson{font-size:16px;font-weight:700;line-height:1.35;margin-bottom:12px}
+.lesson-list{margin:0;padding-left:21px}
+.lesson-list li{font-size:15px;font-weight:700;line-height:1.4;margin:0 0 9px;color:#33495d}
+.mini-empty{padding:12px;background:#f8fafc;border-radius:8px;color:#8996a3;font-size:13px}
+.meta{font-size:12px;color:#777;margin-bottom:8px}
+.answer{display:none;margin-top:10px;padding:9px;background:#f3f3f3;border-left:4px solid var(--brand)}
+.answer.show{display:block}
+.answer textarea{width:100%;min-height:60px;border:1px solid #bbb;padding:7px}
+.empty{padding:30px;text-align:center;background:#f8fafc;border:1px dashed #ccd7e1;border-radius:9px;color:#7b8997}
+.small{font-size:12px;color:var(--muted)}
+.credits{margin-top:30px;padding:14px 10px 0;border-top:1px solid var(--line);text-align:center;font-size:11px;color:#7a8794;line-height:1.5}
+
+/* PAGE 4 — Générateur MEMO */
+.memo-intro{background:linear-gradient(135deg,#f3f8fc,#fff);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.memo-meta{display:grid;grid-template-columns:1fr 200px;gap:14px;margin:16px 0}
+.memo-meta.memo-meta-full{grid-template-columns:1fr 1fr}
+.memo-field{background:#fff;border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;overflow:hidden;box-shadow:0 2px 8px rgba(38,62,84,.04)}
+.memo-field label{font-weight:800;color:#506275;background:#f5f8fb;padding:11px 14px;border-right:1px solid var(--line);white-space:nowrap}
+.memo-field input{border:0;outline:0;padding:11px 13px;font-size:16px;width:100%;font-weight:700;color:var(--ink)}
+.memo-field select{border:0;outline:0;padding:11px 13px;font-size:15px;width:100%;font-weight:700;color:var(--ink);background:#fff;cursor:pointer}
+.memo-field select:disabled{color:var(--muted);font-weight:600;font-style:italic;cursor:not-allowed;background:#f7f9fb}
+.memo-generate-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 16px}
+.memo-generate-row .primary:disabled{opacity:.4;cursor:not-allowed}
+.memo-table th.memo-reload-col{width:46px;padding:12px 0}
+.memo-table td.memo-reload-cell{text-align:center;vertical-align:middle;border-right:1px solid var(--line);width:46px}
+.memo-reload{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1;color:var(--brand);display:inline-flex;align-items:center;justify-content:center}
+.memo-reload:hover:not(:disabled){background:#eef5fb}
+.memo-reload:active:not(:disabled){transform:rotate(180deg)}
+.memo-reload:disabled{opacity:.3;cursor:not-allowed}
+.memo-table-wrap{border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:var(--shadow);background:#fff}
+.memo-table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.memo-table th{position:static;background:var(--brand);padding:12px 14px;font-size:14px}
+.memo-table th:first-child{width:calc(50% - 23px)}.memo-table th:last-child{width:calc(50% - 23px)}
+.memo-table td{height:92px;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.memo-table tr:last-child td{border-bottom:0}.memo-table td:last-child{border-right:0}
+.memo-cell{width:100%;height:100%;min-height:92px;border:0;resize:none;outline:0;padding:12px 14px;font-size:17px;line-height:1.25;font-weight:600;color:#29445d;background:#fff;overflow:hidden}
+.memo-cell:focus{background:#f8fcff;box-shadow:inset 0 0 0 2px #8fc2e4}
+.memo-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.memo-hint{font-size:12px;color:var(--muted);margin-left:auto}
+.memo-print-info{margin-top:16px;background:var(--teal-soft);border:1px solid #cbe6e6;border-left:5px solid var(--teal);border-radius:10px;padding:12px 14px;color:#476568;font-size:13px;line-height:1.45}
+.memo-number{font-size:11px;color:#718096;font-weight:800;margin-bottom:4px}
+@media(max-width:700px){.memo-meta,.memo-meta.memo-meta-full{grid-template-columns:1fr}.memo-hint{margin-left:0}}
+
+@media print{
+  body.print-memo{background:#fff}
+  body.print-memo .print-sheet{display:block}
+  body.print-memo .app, body.print-memo .nav{display:none!important}
+  .print-sheet{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111}
+  .print-page{width:190mm;height:277mm;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,1fr);gap:3mm;page-break-after:always;break-after:page;box-sizing:border-box}
+  .print-page:last-child{page-break-after:auto;break-after:auto}
+  .print-card{border:1.2pt solid #333;border-radius:2mm;padding:4mm;display:flex;flex-direction:column;justify-content:center;overflow:hidden;box-sizing:border-box;background:#fff}
+  .print-card .series{font-size:9pt;font-weight:700;text-align:right;margin-bottom:2mm;color:#555}
+  .print-card .content{font-size:16pt;line-height:1.15;text-align:center;font-weight:700;overflow:hidden;overflow-wrap:anywhere}
+  .print-card .label{font-size:8pt;text-transform:uppercase;letter-spacing:.5px;text-align:center;color:#777;margin-bottom:2mm}
+}
+
+
+/* Fiche calcul chrono */
+.chrono-box{margin-top:34px;border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;background:linear-gradient(135deg,var(--calc-soft),#fff 60%);box-shadow:var(--shadow)}
+.chrono-box .section-title{margin-top:0}
+.chrono-box .section-title:before{background:var(--calc)}
+.chrono-sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px;box-shadow:0 2px 8px rgba(38,62,84,.05)}
+.chrono-sheet-title{font-size:20px;font-weight:900;color:#29445d;letter-spacing:.3px}
+.chrono-comp-row{display:flex;align-items:center;gap:8px;margin:10px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.chrono-comp-row label{font-weight:800;color:#506275;white-space:nowrap}
+.chrono-comp-row input{flex:1;border:1px dashed transparent;border-radius:7px;padding:7px 9px;font-size:14px;color:var(--ink);outline:0;background:#fafbfd}
+.chrono-comp-row input:hover{border-color:#d3dee8}
+.chrono-comp-row input:focus{border-color:#8fc2e4;background:#fff}
+.chrono-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.chrono-item{border:1px solid var(--line);border-radius:10px;padding:7px 8px 8px;background:#fff;display:flex;flex-direction:column;gap:5px;min-width:0}
+.chrono-item:focus-within{border-color:#8fc2e4;box-shadow:0 0 0 3px rgba(75,143,196,.12)}
+.chrono-item-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);font-weight:800}
+.chrono-item .memo-reload{width:26px;height:26px;font-size:14px;color:var(--calc-dark)}
+.chrono-q{width:100%;border:0;outline:0;font-size:16px;font-weight:700;color:#29445d;padding:3px 2px;background:transparent;min-width:0}
+.chrono-ans{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:700}
+.chrono-a{flex:1;min-width:0;border:0;border-bottom:1px dashed #d3dee8;outline:0;font-size:14px;font-weight:800;color:var(--calc-dark);padding:2px;background:transparent}
+.chrono-a:focus{border-bottom-color:var(--calc)}
+.chrono-foot{display:flex;gap:30px;flex-wrap:wrap;margin-top:14px;font-weight:800;color:#29445d;font-size:14px}
+@media(max-width:1100px){.chrono-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.chrono-grid{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+ .grid2{grid-template-columns:1fr}.vac-grid{grid-template-columns:1fr 1fr}.holidays{grid-template-columns:repeat(4,1fr)}
+ .topbar{padding:12px 16px}.page{padding:20px 14px 100px}.program-head,.today-header{align-items:flex-start;flex-direction:column}
+ .year-row{grid-template-columns:120px 1fr 1fr}.fieldbox label{min-width:105px}.nav button{padding:10px 14px}
+}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.vac-grid{grid-template-columns:1fr}.holidays{grid-template-columns:repeat(2,1fr)}.brand-sub{display:none}.save-status{display:none}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand-wrap" onclick="showLanding()" style="cursor:pointer" title="Retour à l'accueil"><div class="brand-mark">P</div><div><div class="brand">Programemo v4.1</div><div class="brand-sub">Planification des reprises mnésiques à rythme expansé</div></div></div>
+    <div class="save-status" id="saveStatus">Enregistrement automatique activé</div>
+  </div>
+
+  <section id="page0" class="page active">
+    <div class="landing">
+      <div style="font-size:44px">🧠</div>
+      <h1 class="landing-title">PROGRAMEMO !</h1>
+      <p class="landing-tagline">Planifiez des rappels espacés selon la courbe de l'oubli d'Ebbinghaus, et générez des cartes MEMO de calcul mental et de numération, du CP au CM2.</p>
+    </div>
+
+    <div class="landing-links">
+      <div class="landing-row">
+        <button class="landing-card ll-home" onclick="showPage(1)"><div class="ll-icon">🏠</div><div class="ll-title">Accueil</div><div class="ll-sub">École, classe, calendrier</div></button>
+        <button class="landing-card ll-prog" onclick="showPage(2)"><div class="ll-icon">📅</div><div class="ll-title">Programmation</div><div class="ll-sub">Leçons travaillées</div></button>
+        <button class="landing-card ll-today" onclick="showPage(3)"><div class="ll-icon">☀️</div><div class="ll-title">Aujourd'hui</div><div class="ll-sub">Rappels du jour</div></button>
+      </div>
+      <div class="landing-row">
+        <button class="landing-card ll-calc" onclick="showPage(4)"><div class="ll-icon">🧮</div><div class="ll-title">Calcul mental</div><div class="ll-sub">CP → CE2</div></button>
+        <button class="landing-card ll-num" onclick="showPage(5)"><div class="ll-icon">🔢</div><div class="ll-title">Numération</div><div class="ll-sub">CP → CE2</div></button>
+        <button class="landing-card ll-calc" onclick="showPage(6)"><div class="ll-icon">🧮</div><div class="ll-title">Calcul mental</div><div class="ll-sub">CM1 → CM2</div></button>
+        <button class="landing-card ll-num" onclick="showPage(7)"><div class="ll-icon">🔢</div><div class="ll-title">Numération</div><div class="ll-sub">CM1 → CM2</div></button>
+      </div>
+      <div class="landing-row">
+        <button class="landing-card ll-gram" onclick="showPage(8)"><div class="ll-icon">✏️</div><div class="ll-title">Grammaire</div><div class="ll-sub">CP → CE2</div></button>
+      </div>
+    </div>
+
+    <div class="landing-credits" style="margin:28px auto 10px">
+      Créé par <strong>Jordane Védrine</strong>, CPC – circonscription de Vannes, avec l'aide de <strong>Claude.ai</strong>, à partir d'un logiciel de <strong>Guillaume Carré</strong>.<br>
+      Diffusé sous licence <strong>GNU GPL</strong>.
+    </div>
+  </section>
+
+  <section id="page1" class="page">
+    <div class="grid2">
+      <div class="fieldbox"><label>École</label><input id="school" type="text" placeholder="Nom de l'école"></div>
+      <div class="fieldbox"><label>Classe</label><input id="className" type="text" placeholder="Classe"></div>
+    </div>
+
+    <div class="explanations">
+      <p><strong>L'oubli est naturel.</strong> Programemo espace les rappels selon la courbe d'Ebbinghaus (J-1, J-4, J-8, J-16 par défaut, réglables dans « Fréquences »), calculés à partir des seuls <strong>jours de classe</strong> du calendrier ci-dessous.<span class="info-tip" tabindex="0" data-tip="Les mercredis, week-ends, vacances, jours fériés et « autres dates » exclues ne comptent pas dans le calcul des reprises.">i</span></p>
+      <p><span class="highlight">⚠ Renseignez d'abord le calendrier : année scolaire, vacances et jours fériés. Le premier jour de vacances est le samedi, le dernier le dimanche.</span></p>
+    </div>
+
+    <div class="section-title">🗂️ Cartes MEMO à réviser</div>
+    <div class="memo-hub">
+      <button class="memo-hub-card hub-calc hub-c2" onclick="showPage(4)">
+        <div class="hub-icon">🧮</div>
+        <div><div class="hub-title">Calcul mental</div><span class="hub-cycle">CP → CE2</span></div>
+      </button>
+      <button class="memo-hub-card hub-num hub-c2" onclick="showPage(5)">
+        <div class="hub-icon">🔢</div>
+        <div><div class="hub-title">Numération</div><span class="hub-cycle">CP → CE2</span></div>
+      </button>
+      <button class="memo-hub-card hub-calc hub-c3" onclick="showPage(6)">
+        <div class="hub-icon">🧮</div>
+        <div><div class="hub-title">Calcul mental</div><span class="hub-cycle">CM1 → CM2</span></div>
+      </button>
+      <button class="memo-hub-card hub-num hub-c3" onclick="showPage(7)">
+        <div class="hub-icon">🔢</div>
+        <div><div class="hub-title">Numération</div><span class="hub-cycle">CM1 → CM2</span></div>
+      </button>
+    </div>
+
+    <div class="section-title">Calendrier des jours de classe et de vacances</div>
+    <div class="calendar-card">
+      <div class="year-row">
+        <div class="year-label">Année Scolaire</div>
+        <div class="year-input"><input id="yearStart" type="number" value="2026"></div>
+        <div class="year-input"><input id="yearEnd" type="number" value="2027"></div>
+      </div>
+      <div class="grid2" style="margin:0;gap:0">
+        <div class="fieldbox" style="border:0;border-top:1px solid #777"><label>Rentrée scolaire</label><input id="schoolStart" type="date" value="2026-09-01"></div>
+        <div class="fieldbox" style="border:0;border-top:1px solid #777;border-left:1px solid #777"><label>Sortie scolaire</label><input id="schoolEnd" type="date" value="2027-07-06"></div>
+      </div>
+
+      <div class="vac-grid">
+        <div class="vac">
+          <div class="vac-title">Toussaint</div>
+          <div class="vac-sub"><div>du samedi ...</div><div>au dimanche ...</div></div>
+          <div class="vac-dates"><input id="vac1start" type="date" value="2026-10-17"><input id="vac1end" type="date" value="2026-11-01"></div>
+        </div>
+        <div class="vac">
+          <div class="vac-title">Noël</div>
+          <div class="vac-sub"><div>du samedi ...</div><div>fin</div></div>
+          <div class="vac-dates"><input id="vac2start" type="date" value="2026-12-19"><input id="vac2end" type="date" value="2027-01-03"></div>
+        </div>
+        <div class="vac">
+          <div class="vac-title">Hiver</div>
+          <div class="vac-sub"><div>du samedi ...</div><div>fin</div></div>
+          <div class="vac-dates"><input id="vac3start" type="date" value="2027-02-20"><input id="vac3end" type="date" value="2027-03-07"></div>
+        </div>
+        <div class="vac">
+          <div class="vac-title">Printemps</div>
+          <div class="vac-sub"><div>du samedi ...</div><div>fin</div></div>
+          <div class="vac-dates"><input id="vac4start" type="date" value="2027-04-17"><input id="vac4end" type="date" value="2027-05-02"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="holiday-title">Jours fériés</div>
+    <div class="holidays" id="holidays"></div>
+
+    <div class="other-title">Autres dates (sans reprise mnésique)</div>
+    <div class="other-wrap">
+      <div class="other-list" id="otherDates"></div>
+      <button class="secondary" style="margin-top:10px" onclick="addOtherDate()">+ Ajouter une date</button>
+    </div>
+
+    <div class="freq-title">Fréquence</div>
+    <div class="freq-grid">
+      <label>Reprise 1 à J - ...</label><label>Reprise 2 à J - ...</label><label>Reprise 3 à J - ...</label><label>Reprise 4 à J - ...</label>
+      <input id="freq1" type="number" value="1" min="0"><input id="freq2" type="number" value="4" min="0"><input id="freq3" type="number" value="8" min="0"><input id="freq4" type="number" value="16" min="0">
+    </div>
+
+    <div class="credits">Créé avec l'aide de l'IA à partir d'un fichier de Guillaume Carré, enseignant. Supervisé par Jordane Védrine, CPC circonscription de Vannes.</div>
+  </section>
+
+  <section id="page2" class="page">
+    <div class="program-head">
+      <div>
+        <h2>Programmation</h2>
+        <div class="small">Saisissez les leçons travaillées. Les données sont enregistrées automatiquement.</div>
+      </div>
+      <div class="tools">
+        <button class="primary" onclick="addColumn()">＋ Ajouter une colonne</button>
+        <button class="secondary" onclick="generateDates()">↻ Actualiser les dates</button>
+      </div>
+    </div>
+    <div class="note"><strong>Colonne 1 :</strong> jours de classe de l'année scolaire, hors mercredis, samedis, dimanches, vacances, jours fériés et autres dates sans reprise mnésique. <strong>Colonne 2 et suivantes :</strong> leçons travaillées. Utilisez « + » pour ajouter autant de colonnes que nécessaire.</div>
+    <div class="table-wrap"><table id="programTable"></table></div>
+  </section>
+
+  <section id="page3" class="page">
+    <div class="today-header">
+      <div>
+        <h2>Aujourd'hui</h2>
+        <div class="today-date" id="todayDate"></div>
+      </div>
+      <button class="secondary" onclick="refreshToday()">↻ Actualiser</button>
+    </div>
+    <div class="today-instructions explanations">
+      <p>Les leçons à revoir aujourd'hui s'affichent automatiquement — à projeter en classe pour que les élèves sachent quoi reprendre.<span class="info-tip" tabindex="0" data-tip="Choisissez une autre date pour anticiper ou revenir en arrière. J-1 correspond au jour de classe précédent, J-4 à quatre jours de classe avant, etc. Effacez la date pour revenir à aujourd'hui.">i</span></p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap">
+      <label><strong>Date de travail :</strong></label>
+      <input id="todayPicker" type="date" style="padding:8px;border:1px solid #aaa">
+      <button class="secondary" onclick="resetToday()">Date du jour</button>
+    </div>
+    <div class="cards" id="reviewCards"></div>
+  </section>
+
+  <section id="page4" class="page">
+    <div class="program-head head-calc">
+      <div>
+        <h2><span class="page-icon">🧮</span>Calcul mental<span class="page-cycle-badge cycle-c2">CP → CE2</span></h2>
+        <div class="small">Générez ou écrivez 9 cartes questions-réponses, puis exportez-les.</div>
+      </div>
+    </div>
+
+    <div class="memo-intro explanations">
+      <p>Choisissez un <strong>niveau</strong> et une <strong>compétence</strong>, générez vos 9 questions-réponses en un clic (ou tapez-les vous-même), puis exportez en PDF ou en HTML modifiable.</p>
+    </div>
+
+    <div class="memo-meta">
+      <div class="memo-field"><label>Niveau</label><select id="memoCalcNiveau"></select></div>
+      <div class="memo-field"><label>N° de série</label><input id="memoCalcSeries" type="number" min="1" step="1" placeholder="Ex. 1"></div>
+    </div>
+    <div class="memo-meta memo-meta-full">
+      <div class="memo-field"><label>Compétence</label><select id="memoCalcCompetence"></select></div>
+      <div class="memo-field"><label>Compétences associées<span class="info-tip" tabindex="0" data-tip="Liste indicative des compétences précises couvertes par ce choix, à titre de référence.">i</span></label><select id="memoCalcSousCompetence"></select></div>
+    </div>
+    <div class="memo-generate-row">
+      <button type="button" class="primary" id="memoCalcGenerateBtn" disabled>🎲 Générer la série (9 calculs)</button>
+      <span class="info-tip" tabindex="0" data-tip="Remplit les 9 cartes avec des calculs adaptés à la compétence choisie. La flèche ↻ sur une carte régénère seulement celle-ci. Vous pouvez toujours écrire ou corriger une case à la main.">i</span>
+      <span class="memo-hint" id="memoCalcGenHint">Choisissez un niveau, une compétence puis une compétence associée pour activer la génération automatique.</span>
+    </div>
+
+    <div class="memo-table-wrap">
+      <table class="memo-table">
+        <thead><tr><th>Questions</th><th class="memo-reload-col"></th><th>Réponses</th></tr></thead>
+        <tbody id="memoCalcRows"></tbody>
+      </table>
+    </div>
+
+    <div class="memo-actions">
+      <button class="primary" onclick="saveMemoHtml(MEMO_CFG.Calc)">⬇ Enregistrer en HTML</button>
+      <span class="info-tip" tabindex="0" data-tip="Crée un fichier autonome et modifiable que vous pourrez rouvrir plus tard pour continuer à le compléter.">i</span>
+      <button class="primary" onclick="exportMemoPDF(MEMO_CFG.Calc)">▣ Exporter en PDF</button>
+      <span class="info-tip" tabindex="0" data-tip="2 pages prêtes à imprimer en recto-verso : les réponses s'alignent automatiquement avec les questions, et seul le recto affiche le numéro de série.">i</span>
+      <button class="secondary" onclick="clearMemo(MEMO_CFG.Calc)">Effacer la série</button>
+      <span class="memo-hint" id="memoCalcStatus">Enregistrement automatique activé</span>
+    </div>
+
+    <div class="chrono-box" id="memoCalcChronoBox"></div>
+  </section>
+
+  <section id="page5" class="page">
+    <div class="program-head head-num">
+      <div>
+        <h2><span class="page-icon">🔢</span>Numération<span class="page-cycle-badge cycle-c2">CP → CE2</span></h2>
+        <div class="small">Générez ou écrivez 9 cartes questions-réponses, puis exportez-les.</div>
+      </div>
+    </div>
+
+    <div class="memo-intro explanations">
+      <p>Choisissez un <strong>niveau</strong> et une <strong>compétence</strong>, générez vos 9 questions-réponses en un clic (ou tapez-les vous-même), puis exportez en PDF ou en HTML modifiable.</p>
+    </div>
+
+    <div class="memo-meta">
+      <div class="memo-field"><label>Niveau</label><select id="memoNumNiveau"></select></div>
+      <div class="memo-field"><label>N° de série</label><input id="memoNumSeries" type="number" min="1" step="1" placeholder="Ex. 1"></div>
+    </div>
+    <div class="memo-meta memo-meta-full">
+      <div class="memo-field"><label>Compétence</label><select id="memoNumCompetence"></select></div>
+      <div class="memo-field"><label>Compétences associées<span class="info-tip" tabindex="0" data-tip="Liste indicative des compétences précises couvertes par ce choix, à titre de référence.">i</span></label><select id="memoNumSousCompetence"></select></div>
+    </div>
+    <div class="memo-generate-row">
+      <button type="button" class="primary" id="memoNumGenerateBtn" disabled>🎲 Générer la série (9 exercices)</button>
+      <span class="info-tip" tabindex="0" data-tip="Remplit les 9 cartes avec des exercices adaptés à la compétence choisie. La flèche ↻ sur une carte régénère seulement celle-ci. Vous pouvez toujours écrire ou corriger une case à la main.">i</span>
+      <span class="memo-hint" id="memoNumGenHint">Choisissez un niveau, une compétence puis une compétence associée pour activer la génération automatique.</span>
+    </div>
+
+    <div class="memo-table-wrap">
+      <table class="memo-table">
+        <thead><tr><th>Questions</th><th class="memo-reload-col"></th><th>Réponses</th></tr></thead>
+        <tbody id="memoNumRows"></tbody>
+      </table>
+    </div>
+
+    <div class="memo-actions">
+      <button class="primary" onclick="saveMemoHtml(MEMO_CFG.Num)">⬇ Enregistrer en HTML</button>
+      <span class="info-tip" tabindex="0" data-tip="Crée un fichier autonome et modifiable que vous pourrez rouvrir plus tard pour continuer à le compléter.">i</span>
+      <button class="primary" onclick="exportMemoPDF(MEMO_CFG.Num)">▣ Exporter en PDF</button>
+      <span class="info-tip" tabindex="0" data-tip="2 pages prêtes à imprimer en recto-verso : les réponses s'alignent automatiquement avec les questions, et seul le recto affiche le numéro de série.">i</span>
+      <button class="secondary" onclick="clearMemo(MEMO_CFG.Num)">Effacer la série</button>
+      <span class="memo-hint" id="memoNumStatus">Enregistrement automatique activé</span>
+    </div>
+  </section>
+
+  <section id="page6" class="page">
+    <div class="program-head head-calc">
+      <div>
+        <h2><span class="page-icon">🧮</span>Calcul mental<span class="page-cycle-badge cycle-c3">CM1 → CM2</span></h2>
+        <div class="small">Générez ou écrivez 9 cartes questions-réponses, puis exportez-les.</div>
+      </div>
+    </div>
+
+    <div class="memo-intro explanations">
+      <p>Choisissez un <strong>niveau</strong> et une <strong>compétence</strong>, générez vos 9 questions-réponses en un clic (ou tapez-les vous-même), puis exportez en PDF ou en HTML modifiable. Nouveauté cycle 3 : certains calculs portent sur les nombres décimaux.</p>
+    </div>
+
+    <div class="memo-meta">
+      <div class="memo-field"><label>Niveau</label><select id="memoCalcC3Niveau"></select></div>
+      <div class="memo-field"><label>N° de série</label><input id="memoCalcC3Series" type="number" min="1" step="1" placeholder="Ex. 1"></div>
+    </div>
+    <div class="memo-meta memo-meta-full">
+      <div class="memo-field"><label>Compétence</label><select id="memoCalcC3Competence"></select></div>
+      <div class="memo-field"><label>Compétences associées<span class="info-tip" tabindex="0" data-tip="Liste indicative des compétences précises couvertes par ce choix, à titre de référence.">i</span></label><select id="memoCalcC3SousCompetence"></select></div>
+    </div>
+    <div class="memo-generate-row">
+      <button type="button" class="primary" id="memoCalcC3GenerateBtn" disabled>🎲 Générer la série (9 calculs)</button>
+      <span class="info-tip" tabindex="0" data-tip="Remplit les 9 cartes avec des calculs adaptés à la compétence choisie. La flèche ↻ sur une carte régénère seulement celle-ci. Vous pouvez toujours écrire ou corriger une case à la main.">i</span>
+      <span class="memo-hint" id="memoCalcC3GenHint">Choisissez un niveau, une compétence puis une compétence associée pour activer la génération automatique.</span>
+    </div>
+
+    <div class="memo-table-wrap">
+      <table class="memo-table">
+        <thead><tr><th>Questions</th><th class="memo-reload-col"></th><th>Réponses</th></tr></thead>
+        <tbody id="memoCalcC3Rows"></tbody>
+      </table>
+    </div>
+
+    <div class="memo-actions">
+      <button class="primary" onclick="saveMemoHtml(MEMO_CFG.CalcC3)">⬇ Enregistrer en HTML</button>
+      <span class="info-tip" tabindex="0" data-tip="Crée un fichier autonome et modifiable que vous pourrez rouvrir plus tard pour continuer à le compléter.">i</span>
+      <button class="primary" onclick="exportMemoPDF(MEMO_CFG.CalcC3)">▣ Exporter en PDF</button>
+      <span class="info-tip" tabindex="0" data-tip="2 pages prêtes à imprimer en recto-verso : les réponses s'alignent automatiquement avec les questions, et seul le recto affiche le numéro de série.">i</span>
+      <button class="secondary" onclick="clearMemo(MEMO_CFG.CalcC3)">Effacer la série</button>
+      <span class="memo-hint" id="memoCalcC3Status">Enregistrement automatique activé</span>
+    </div>
+
+    <div class="chrono-box" id="memoCalcC3ChronoBox"></div>
+  </section>
+
+  <section id="page7" class="page">
+    <div class="program-head head-num">
+      <div>
+        <h2><span class="page-icon">🔢</span>Numération<span class="page-cycle-badge cycle-c3">CM1 → CM2</span></h2>
+        <div class="small">Générez ou écrivez 9 cartes questions-réponses, puis exportez-les.</div>
+      </div>
+    </div>
+
+    <div class="memo-intro explanations">
+      <p>Choisissez un <strong>niveau</strong> et une <strong>compétence</strong> (Nombres entiers, Fractions ou Nombres décimaux), générez vos 9 questions-réponses en un clic (ou tapez-les vous-même), puis exportez.</p>
+    </div>
+
+    <div class="memo-meta">
+      <div class="memo-field"><label>Niveau</label><select id="memoNumC3Niveau"></select></div>
+      <div class="memo-field"><label>N° de série</label><input id="memoNumC3Series" type="number" min="1" step="1" placeholder="Ex. 1"></div>
+    </div>
+    <div class="memo-meta memo-meta-full">
+      <div class="memo-field"><label>Compétence</label><select id="memoNumC3Competence"></select></div>
+      <div class="memo-field"><label>Compétences associées<span class="info-tip" tabindex="0" data-tip="Liste indicative des compétences précises couvertes par ce choix, à titre de référence.">i</span></label><select id="memoNumC3SousCompetence"></select></div>
+    </div>
+    <div class="memo-generate-row">
+      <button type="button" class="primary" id="memoNumC3GenerateBtn" disabled>🎲 Générer la série (9 exercices)</button>
+      <span class="info-tip" tabindex="0" data-tip="Remplit les 9 cartes avec des exercices adaptés à la compétence choisie. La flèche ↻ sur une carte régénère seulement celle-ci. Vous pouvez toujours écrire ou corriger une case à la main.">i</span>
+      <span class="memo-hint" id="memoNumC3GenHint">Choisissez un niveau, une compétence puis une compétence associée pour activer la génération automatique.</span>
+    </div>
+
+    <div class="memo-table-wrap">
+      <table class="memo-table">
+        <thead><tr><th>Questions</th><th class="memo-reload-col"></th><th>Réponses</th></tr></thead>
+        <tbody id="memoNumC3Rows"></tbody>
+      </table>
+    </div>
+
+    <div class="memo-actions">
+      <button class="primary" onclick="saveMemoHtml(MEMO_CFG.NumC3)">⬇ Enregistrer en HTML</button>
+      <span class="info-tip" tabindex="0" data-tip="Crée un fichier autonome et modifiable que vous pourrez rouvrir plus tard pour continuer à le compléter.">i</span>
+      <button class="primary" onclick="exportMemoPDF(MEMO_CFG.NumC3)">▣ Exporter en PDF</button>
+      <span class="info-tip" tabindex="0" data-tip="2 pages prêtes à imprimer en recto-verso : les réponses s'alignent automatiquement avec les questions, et seul le recto affiche le numéro de série.">i</span>
+      <button class="secondary" onclick="clearMemo(MEMO_CFG.NumC3)">Effacer la série</button>
+      <span class="memo-hint" id="memoNumC3Status">Enregistrement automatique activé</span>
+    </div>
+  </section>
+
+  <section id="page8" class="page">
+    <div class="program-head head-gram">
+      <div>
+        <h2><span class="page-icon">✏️</span>Grammaire<span class="page-cycle-badge cycle-c2">CP → CE2</span></h2>
+        <div class="small">Générez ou écrivez 9 cartes questions-réponses, puis exportez-les.</div>
+      </div>
+    </div>
+
+    <div class="memo-intro explanations">
+      <p>Choisissez un <strong>niveau</strong> et une <strong>compétence</strong> (Phrase simple ou Orthographe grammaticale), générez vos 9 questions-réponses en un clic (ou tapez-les vous-même), puis exportez. Chaque carte porte une consigne claire (« Quel est… », « Mets à la forme… », « Conjugue… »).</p>
+    </div>
+
+    <div class="memo-meta">
+      <div class="memo-field"><label>Niveau</label><select id="memoGramNiveau"></select></div>
+      <div class="memo-field"><label>N° de série</label><input id="memoGramSeries" type="number" min="1" step="1" placeholder="Ex. 1"></div>
+    </div>
+    <div class="memo-meta memo-meta-full">
+      <div class="memo-field"><label>Compétence</label><select id="memoGramCompetence"></select></div>
+      <div class="memo-field"><label>Compétences associées<span class="info-tip" tabindex="0" data-tip="Liste indicative des compétences précises couvertes par ce choix, à titre de référence.">i</span></label><select id="memoGramSousCompetence"></select></div>
+    </div>
+    <div class="memo-generate-row">
+      <button type="button" class="primary" id="memoGramGenerateBtn" disabled>🎲 Générer la série (9 exercices)</button>
+      <span class="info-tip" tabindex="0" data-tip="Remplit les 9 cartes avec des exercices adaptés à la compétence choisie. La flèche ↻ sur une carte régénère seulement celle-ci. Vous pouvez toujours écrire ou corriger une case à la main.">i</span>
+      <span class="memo-hint" id="memoGramGenHint">Choisissez un niveau, une compétence puis une compétence associée pour activer la génération automatique.</span>
+    </div>
+
+    <div class="memo-table-wrap">
+      <table class="memo-table">
+        <thead><tr><th>Questions</th><th class="memo-reload-col"></th><th>Réponses</th></tr></thead>
+        <tbody id="memoGramRows"></tbody>
+      </table>
+    </div>
+
+    <div class="memo-actions">
+      <button class="primary" onclick="saveMemoHtml(MEMO_CFG.Gram)">⬇ Enregistrer en HTML</button>
+      <span class="info-tip" tabindex="0" data-tip="Crée un fichier autonome et modifiable que vous pourrez rouvrir plus tard pour continuer à le compléter.">i</span>
+      <button class="primary" onclick="exportMemoPDF(MEMO_CFG.Gram)">▣ Exporter en PDF</button>
+      <span class="info-tip" tabindex="0" data-tip="2 pages prêtes à imprimer en recto-verso : les réponses s'alignent automatiquement avec les questions, et seul le recto affiche le numéro de série.">i</span>
+      <button class="secondary" onclick="clearMemo(MEMO_CFG.Gram)">Effacer la série</button>
+      <span class="memo-hint" id="memoGramStatus">Enregistrement automatique activé</span>
+    </div>
+  </section>
+</div>
+
+<nav class="nav nav-hidden">
+  <button class="active" onclick="showPage(1)"><span class="nav-icon">🏠</span>Accueil</button>
+  <button onclick="showPage(2)"><span class="nav-icon">📅</span>Programmation</button>
+  <button onclick="showPage(3)"><span class="nav-icon">☀️</span>Aujourd'hui</button>
+  <div class="nav-sep"></div>
+  <button class="tab-calc tab-c2" onclick="showPage(4)"><span class="nav-icon">🧮</span>Calcul mental<span class="nav-cycle">CP–CE2</span></button>
+  <button class="tab-num tab-c2" onclick="showPage(5)"><span class="nav-icon">🔢</span>Numération<span class="nav-cycle">CP–CE2</span></button>
+  <button class="tab-calc tab-c3" onclick="showPage(6)"><span class="nav-icon">🧮</span>Calcul mental<span class="nav-cycle">CM1–CM2</span></button>
+  <button class="tab-num tab-c3" onclick="showPage(7)"><span class="nav-icon">🔢</span>Numération<span class="nav-cycle">CM1–CM2</span></button>
+  <div class="nav-sep"></div>
+  <button class="tab-gram tab-c2" onclick="showPage(8)"><span class="nav-icon">✏️</span>Grammaire<span class="nav-cycle">CP–CE2</span></button>
+</nav>
+
+
+<script>
+const HOLIDAYS_DEFAULT = [
+  '2026-11-11','2026-12-25','2027-01-01','2027-04-05',
+  '2027-05-01','2027-05-08','2027-05-13','2027-05-24'
+];
+
+/* Référentiel des compétences MEMO : Niveau -> Domaine -> Compétence -> [ {label, gen} ] */
+const MEMO_NIVEAUX = ['CP','CE1','CE2'];
+const MEMO_NIVEAUX_C3 = ['CM1','CM2'];
+
+function rnd(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function pick(arr){return arr[rnd(0,arr.length-1)];}
+function calc(q,a){return {q:q,a:String(a)};}
+
+/* --- Générateurs : tables et doubles/moitiés (réutilisés sur plusieurs niveaux) --- */
+function genTablesAddition(){
+  const x=rnd(0,9), y=rnd(0,9);
+  const r=Math.random();
+  if(r<0.5) return calc(`${x} + ${y} = ?`, x+y);
+  const s=x+y;
+  return r<0.75 ? calc(`${x} + ? = ${s}`, y) : calc(`? + ${y} = ${s}`, x);
+}
+function genTablesMultiplication(){
+  const x=rnd(1,9), y=rnd(1,9);
+  const r=Math.random();
+  if(r<0.5) return calc(`${x} × ${y} = ?`, x*y);
+  const p=x*y;
+  return r<0.75 ? calc(`${x} × ? = ${p}`, y) : calc(`? × ${y} = ${p}`, x);
+}
+function genDouble(list){ const n=pick(list); return calc(`Double de ${n} = ?`, n*2); }
+function genMoitie(list){ const n=pick(list); return calc(`Moitié de ${n} = ?`, n/2); }
+
+const MEMO_CALC_COMPETENCES = {
+  'CP': {
+    'Mémoriser des faits numériques': [
+      { label:"Connaitre dans les deux sens les tables d'addition.", gen:genTablesAddition },
+      { label:"Connaitre les doubles et les moitiés de nombres usuels", gen:()=>Math.random()<0.5?genDouble([1,2,3,4,5,6,7,8,9,10]):genMoitie([2,4,6,8,10,12,14,16,18,20]) },
+      { label:"Ajouter ou soustraire 1 ou 2 à un nombre.", gen:()=>{ const d=pick([1,2]); if(Math.random()<0.5){ const n=rnd(0,97); return calc(`${n} + ${d} = ?`, n+d);} const n=rnd(d,99); return calc(`${n} - ${d} = ?`, n-d); } },
+      { label:"Ajouter ou soustraire 10 à un nombre.", gen:()=>{ if(Math.random()<0.5){ const n=rnd(0,89); return calc(`${n} + 10 = ?`, n+10);} const n=rnd(10,99); return calc(`${n} - 10 = ?`, n-10); } },
+      { label:"Ajouter ou soustraire 20, 30, 40, 50, 60, 70, 80 ou 90 à un nombre.", gen:()=>{ const d=pick([20,30,40,50,60,70,80,90]); if(Math.random()<0.5){ const n=rnd(0,99-d); return calc(`${n} + ${d} = ?`, n+d);} const n=rnd(d,99); return calc(`${n} - ${d} = ?`, n-d); } }
+    ],
+    'Apprendre des procédures de calcul mental': [
+      { label:"Trouver le complément d'un nombre à la dizaine supérieure.", gen:()=>{ const base=rnd(0,8)*10, unit=rnd(1,9), n=base+unit; return calc(`${n} + ? = ${base+10}`, base+10-n); } },
+      { label:"Ajouter un nombre inférieur à 9 à un nombre.", gen:()=>{ const add=rnd(1,8), n=rnd(0,90); return calc(`${n} + ${add} = ?`, n+add); } },
+      { label:"Ajouter 9 à un nombre", gen:()=>{ const n=rnd(0,90); return calc(`${n} + 9 = ?`, n+9); } },
+      { label:"Ajouter deux nombres inférieurs à 100.", gen:()=>{ const x=rnd(10,99), y=rnd(10,99); return calc(`${x} + ${y} = ?`, x+y); } },
+      { label:"Déterminer la moitié d'un nombre pair.", gen:()=>genMoitie(Array.from({length:10},(_,i)=>(i+1)*2)) },
+      { label:"Soustraire un nombre inférieur à 10 à un nombre entier de dizaines.", gen:()=>{ const d=pick([10,20,30,40,50,60,70,80,90,100]), s=rnd(1,9); return calc(`${d} - ${s} = ?`, d-s); } }
+    ]
+  },
+  'CE1': {
+    'Mémoriser des faits numériques': [
+      { label:"Connaitre dans les deux sens les tables d'addition.", gen:genTablesAddition },
+      { label:"Connaitre les doubles des nombres de 1 à 15", gen:()=>genDouble(Array.from({length:15},(_,i)=>i+1)) },
+      { label:"Connaitre les doubles de 20, 25, 30, 35, 40, 45, 50", gen:()=>genDouble([20,25,30,35,40,45,50]) },
+      { label:"Connaitre les doubles de 100, 150, 200, 250, 300, 500", gen:()=>genDouble([100,150,200,250,300,500]) },
+      { label:"Connaitre les moitiés des nombres pairs de 2 à 30 ; moitiés de 40, 50, 60, 70, 80, 90, 100", gen:()=>genMoitie([...Array.from({length:15},(_,i)=>(i+1)*2),40,50,60,70,80,90,100]) },
+      { label:"Connaitre les moitiés des centaines entières 200, 300, 400, 500, 600, 1 000", gen:()=>genMoitie([200,300,400,500,600,1000]) },
+      { label:"Connaitre les multiples de 25", gen:()=>{ const n=rnd(1,8); return calc(`${n} × 25 = ?`, n*25); } }
+    ],
+    'Utiliser ses connaissances en numération pour calculer mentalement': [
+      { label:"Ajouter ou soustraire un nombre entier de dizaines à un nombre", gen:()=>{ const d=rnd(1,9)*10; if(Math.random()<0.5){ const n=rnd(0,900); return calc(`${n} + ${d} = ?`, n+d);} const n=rnd(d,999); return calc(`${n} - ${d} = ?`, n-d); } },
+      { label:"Ajouter ou soustraire un nombre entier de centaines à un nombre.", gen:()=>{ const c=rnd(1,9)*100; if(Math.random()<0.5){ const n=rnd(0,900); return calc(`${n} + ${c} = ?`, n+c);} const n=rnd(c,999); return calc(`${n} - ${c} = ?`, n-c); } },
+      { label:"Multiplier par 10 un nombre inférieur à 100.", gen:()=>{ const n=rnd(1,99); return calc(`${n} × 10 = ?`, n*10); } }
+    ],
+    'Apprendre des procédures de calcul mental': [
+      { label:"Ajouter 9, 19 ou 29 à un nombre", gen:()=>{ const add=pick([9,19,29]), n=rnd(0,70); return calc(`${n} + ${add} = ?`, n+add); } },
+      { label:"Soustraire 9 à un nombre", gen:()=>{ const n=rnd(9,99); return calc(`${n} - 9 = ?`, n-9); } },
+      { label:"Soustraire un nombre inférieur à 9 à un nombre", gen:()=>{ const s=rnd(1,8), n=rnd(s,99); return calc(`${n} - ${s} = ?`, n-s); } },
+      { label:"Déterminer la moitié d'un nombre pair", gen:()=>genMoitie(Array.from({length:50},(_,i)=>(i+1)*2)) },
+      { label:"Calculer le produit d'un nombre compris entre 11 et 19 par un nombre inférieur à 10", gen:()=>{ const n1=rnd(11,19), n2=rnd(2,9); return calc(`${n1} × ${n2} = ?`, n1*n2); } }
+    ]
+  },
+  'CE2': {
+    'Mémoriser des faits numériques': [
+      { label:"Connaitre dans les deux sens les tables d'addition.", gen:genTablesAddition },
+      { label:"Connaitre dans les deux sens les tables de multiplication.", gen:genTablesMultiplication },
+      { label:"Connaitre les doubles des nombres de 1 à 20", gen:()=>genDouble(Array.from({length:20},(_,i)=>i+1)) },
+      { label:"Connaitre les doubles de 20, 25, 30, 35, 40, 45, 50, 60, 75", gen:()=>genDouble([20,25,30,35,40,45,50,60,75]) },
+      { label:"Connaitre les doubles de 100, 150, 200, 250, 300, 400, 500, 600", gen:()=>genDouble([100,150,200,250,300,400,500,600]) },
+      { label:"Connaitre les moitiés des nombres pairs de 2 à 40", gen:()=>genMoitie(Array.from({length:20},(_,i)=>(i+1)*2)) },
+      { label:"Connaitre les moitiés de 40 à 150 (dizaines)", gen:()=>genMoitie([40,50,60,70,80,90,100,110,120,130,140,150]) },
+      { label:"Connaitre les moitiés des centaines entières 200 à 1 200", gen:()=>genMoitie([200,300,400,500,600,700,800,900,1000,1100,1200]) },
+      { label:"Connaitre les multiples de 25 (jusqu'à 4×25)", gen:()=>{ const n=rnd(1,4); return calc(`${n} × 25 = ?`, n*25); } },
+      { label:"Connaitre les décompositions multiplicatives de 60", gen:()=>{ const [x,y]=pick([[1,60],[2,30],[3,20],[4,15],[5,12],[6,10]]); return Math.random()<0.5?calc(`${x} × ? = 60`, y):calc(`? × ${y} = 60`, x); } }
+    ],
+    'Utiliser ses connaissances en numération pour calculer mentalement': [
+      { label:"Multiplier un nombre entier par 10 ou 100.", gen:()=>{ const n=rnd(2,99), m=pick([10,100]); return calc(`${n} × ${m} = ?`, n*m); } }
+    ],
+    'Apprendre des procédures de calcul mental': [
+      { label:"Ajouter 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre.", gen:()=>{ const add=pick([8,9,18,19,28,29,38,39]), n=rnd(0,60); return calc(`${n} + ${add} = ?`, n+add); } },
+      { label:"Soustraire 9, 19, 29 ou 39 à un nombre.", gen:()=>{ const s=pick([9,19,29,39]), n=rnd(s,99); return calc(`${n} - ${s} = ?`, n-s); } },
+      { label:"Multiplier un nombre entier par 4 ou par 8", gen:()=>{ const n=rnd(2,25), m=pick([4,8]); return calc(`${n} × ${m} = ?`, n*m); } },
+      { label:"Multiplier un nombre inférieur à 10 par un nombre entier de dizaines", gen:()=>{ const n=rnd(2,9), d=rnd(1,9)*10; return calc(`${n} × ${d} = ?`, n*d); } },
+      { label:"Calculer le produit d'un nombre compris entre 11 et 99 par un nombre inférieur à 10, en décomposant par distributivité (ex. 23 × 7 = 20×7 + 3×7).", gen:()=>{ const n1=rnd(11,99), n2=rnd(2,9); return calc(`${n1} × ${n2} = ?`, n1*n2); } }
+    ]
+  }
+};
+
+/* --- Générateurs additionnels : numération --- */
+function nombreEnLettres(n){
+  if(n===0) return 'zéro';
+  if(n===10000) return 'dix mille';
+  const unites=['','un','deux','trois','quatre','cinq','six','sept','huit','neuf'];
+  const teens=['dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+  const dizaines=['','','vingt','trente','quarante','cinquante','soixante','soixante-dix','quatre-vingt','quatre-vingt-dix'];
+  function deuxChiffres(n){
+    if(n<10) return unites[n];
+    if(n<20) return teens[n-10];
+    const d=Math.floor(n/10), u=n%10;
+    if(d===7||d===9){
+      const base=(d===7)?'soixante':'quatre-vingt';
+      if(d===7&&u===1) return 'soixante et onze';
+      return base+'-'+teens[u];
+    }
+    if(u===0) return dizaines[d]+(d===8?'s':'');
+    if(u===1 && d!==8) return dizaines[d]+' et un';
+    return dizaines[d]+'-'+unites[u];
+  }
+  function troisChiffres(n){
+    const c=Math.floor(n/100), r=n%100;
+    let s='';
+    if(c>0){ s+=(c===1?'cent':unites[c]+' cent'); if(c>1&&r===0) s+='s'; if(r>0) s+=' '; }
+    if(r>0) s+=deuxChiffres(r);
+    return s;
+  }
+  const mille=Math.floor(n/1000), reste=n%1000;
+  let s='';
+  if(mille>0){ s+=(mille===1?'mille':troisChiffres(mille)+' mille'); if(reste>0) s+=' '; }
+  if(reste>0) s+=troisChiffres(reste);
+  return s;
+}
+function cmpSymbol(a,b){ return a<b?'<':a>b?'>':'='; }
+function shuffleArr(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=rnd(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function distinctNums(k,max,min){ min=min||0; const s=new Set(); while(s.size<k) s.add(rnd(min,max)); return [...s]; }
+function genSuccessorPred(max){ return ()=>{ if(Math.random()<0.5){ const n=rnd(0,max-1); return calc(`Quel nombre vient juste après ${n} ?`, n+1);} const n=rnd(1,max); return calc(`Quel nombre vient juste avant ${n} ?`, n-1); }; }
+function genCompare(max){ return ()=>{ const a=rnd(0,max), b=rnd(0,max); return calc(`Compare : ${a} … ${b}  (<, > ou =)`, cmpSymbol(a,b)); }; }
+function genOrder(max, asc, count){ count=count||4; return ()=>{ const nums=distinctNums(count,max); const shuffled=shuffleArr(nums); const sorted=[...nums].sort((x,y)=>asc?x-y:y-x); return calc(`Range dans l'ordre ${asc?'croissant':'décroissant'} : ${shuffled.join(' ; ')}`, sorted.join(' ; ')); }; }
+function genDigitPosition(positions,minN,maxN){ return ()=>{ const n=rnd(minN,maxN); const pos=pick(positions); const digit=Math.floor(n/Math.pow(10,pos.exp))%10; return calc(`Dans ${n}, quel est le chiffre des ${pos.label} ?`, digit); }; }
+function genUnitsDecomp(places){ return ()=>{ const maxExp=places[0].exp; const minN=Math.pow(10,maxExp), maxN=Math.pow(10,maxExp+1)-1; const n=rnd(minN,maxN); const parts=places.map(p=>`${Math.floor(n/Math.pow(10,p.exp))%10} ${p.label}`); return calc(`Décompose ${n} en unités de numération.`, parts.join(' ')); }; }
+function genAdditiveDecomp(exps){ return ()=>{ const maxExp=exps[0]; const minN=Math.pow(10,maxExp), maxN=Math.pow(10,maxExp+1)-1; const n=rnd(minN,maxN); const parts=exps.map(e=>Math.floor(n/Math.pow(10,e))%10*Math.pow(10,e)).filter(v=>v>0); return calc(`${n} = ...`, parts.join(' + ')); }; }
+function genLireEcrire(minN,maxN,mode){ return ()=>{ const n=rnd(minN,maxN); const useWord = mode==='lettres' ? true : mode==='chiffres' ? false : Math.random()<0.5; if(useWord) return calc(`Écris en lettres : ${n}`, nombreEnLettres(n)); return calc(`Écris en chiffres : ${nombreEnLettres(n)}`, String(n)); }; }
+function fracWord(d){ const words={2:'un demi',3:'un tiers',4:'un quart',5:'un cinquième',6:'un sixième',7:'un septième',8:'un huitième',9:'un neuvième',10:'un dixième',11:'un onzième',12:'un douzième'}; return words[d]||('1/'+d); }
+function genFracRead(denoms){ return ()=>{ const d=pick(denoms); return calc(`Comment se lit 1/${d} ?`, fracWord(d)); }; }
+function genFracCompareSameDenom(denoms){ return ()=>{ const d=pick(denoms); const a=rnd(1,d-1), b=rnd(1,d-1); return calc(`Compare : ${a}/${d} … ${b}/${d}  (<, > ou =)`, cmpSymbol(a,b)); }; }
+function genFracCompareUnitNumerator(denoms){ return ()=>{ let d1=pick(denoms), d2=pick(denoms); while(d2===d1) d2=pick(denoms); return calc(`Compare : 1/${d1} … 1/${d2}  (<, > ou =)`, cmpSymbol(1/d1,1/d2)); }; }
+function genFracAddSub(denoms){ return ()=>{ const d=pick(denoms); const op=pick(['+','-']); let a,b; if(op==='+'){ a=rnd(1,d-1); b=rnd(1,d-a); } else { a=rnd(1,d-1); b=rnd(1,a); } const res=op==='+'?a+b:a-b; const ansTxt=res===0?'0':(res===d?'1':`${res}/${d}`); return calc(`${a}/${d} ${op} ${b}/${d} = ?`, ansTxt); }; }
+function genFracEquiv(){ return ()=>{ const d=pick([2,3,4,6]); const maxK=Math.floor(12/d); const k=rnd(2,Math.max(2,maxK)); const n=rnd(1,d-1); return calc(`${n}/${d} = ?/${d*k}`, String(n*k)); }; }
+function genFracCompareGeneral(maxDenom){ maxDenom=maxDenom||12; return ()=>{ const d1=rnd(2,maxDenom), d2=rnd(2,maxDenom); const n1=rnd(1,d1), n2=rnd(1,d2); return calc(`Compare : ${n1}/${d1} … ${n2}/${d2}  (<, > ou =)`, cmpSymbol(n1/d1,n2/d2)); }; }
+
+/* ================= Cycle 3 (CM1/CM2) : utilitaires supplémentaires ================= */
+function ordinalFr(n){
+  let s=nombreEnLettres(n);
+  if(/neuf$/.test(s)) return s.replace(/neuf$/,'neuvième');
+  if(s==='cinq') return 'cinquième';
+  if(/e$/.test(s)) return s.slice(0,-1)+'ième';
+  return s+'ième';
+}
+function fracWordGeneral(n,d){
+  const unit = d===2?'demi':d===3?'tiers':ordinalFr(d);
+  const unitPlural = unit.endsWith('s')?unit:unit+'s';
+  if(n===1) return 'un '+unit;
+  return nombreEnLettres(n)+' '+unitPlural;
+}
+function genFracReadGeneral(denoms){ return ()=>{ const d=pick(denoms); const n=rnd(1,2*d); return calc(`Comment se lit ${n}/${d} ?`, fracWordGeneral(n,d)); }; }
+function genFracToMixed(denoms){ return ()=>{ const d=pick(denoms); const w=rnd(1,4), r=rnd(1,d-1); const n=w*d+r; return calc(`Écris ${n}/${d} comme la somme d'un entier et d'une fraction inférieure à 1.`, `${w} + ${r}/${d}`); }; }
+function genMixedToFrac(denoms){ return ()=>{ const d=pick(denoms); const w=rnd(1,4), r=rnd(1,d-1); const n=w*d+r; return calc(`Écris ${w} + ${r}/${d} comme une unique fraction.`, `${n}/${d}`); }; }
+function genFracEncadrement(denoms){ return ()=>{ const d=pick(denoms); const w=rnd(1,4), r=rnd(1,d-1); const n=w*d+r; return calc(`Encadre ${n}/${d} entre deux nombres entiers consécutifs : … < ${n}/${d} < …`, `${w} < ${n}/${d} < ${w+1}`); }; }
+function genFracDemiDroite(denoms){ return ()=>{ const d=pick(denoms); const w=rnd(1,4), r=rnd(1,d-1); const n=w*d+r; return calc(`Entre quels deux nombres entiers consécutifs se trouve le point représentant ${n}/${d} sur une demi-droite graduée ?`, `${w} et ${w+1}`); }; }
+function genFracAdd(denoms){ return ()=>{ const d=pick(denoms); const a=rnd(1,2*d), b=rnd(1,2*d); const res=a+b; const ansTxt=res===d?'1':`${res}/${d}`; return calc(`${a}/${d} + ${b}/${d} = ?`, ansTxt); }; }
+function genFracSub(denoms){ return ()=>{ const d=pick(denoms); const a=rnd(2,3*d), b=rnd(1,a-1); const res=a-b; const ansTxt=res===d?'1':`${res}/${d}`; return calc(`${a}/${d} - ${b}/${d} = ?`, ansTxt); }; }
+function genFracTimesInt(){ return ()=>{ const d=rnd(2,20), n=rnd(1,d-1), entier=rnd(2,12); const swap=Math.random()<0.5; const prod=n*entier; const ansTxt = prod%d===0? String(prod/d) : `${prod}/${d}`; return swap? calc(`${entier} × ${n}/${d} = ?`, ansTxt) : calc(`${n}/${d} × ${entier} = ?`, ansTxt); }; }
+
+function divisorsOf(n){ const out=[]; for(let i=1;i<=n;i++) if(n%i===0) out.push(i); return out; }
+function gcdInt(a,b){ return b===0?a:gcdInt(b,a%b); }
+function lcmInt(a,b){ return a*b/gcdInt(a,b); }
+function genAllDivisors(maxN){ return ()=>{ const n=rnd(2,maxN); return calc(`Détermine tous les diviseurs de ${n}.`, divisorsOf(n).join(', ')); }; }
+function genCommonDivisors(maxN){ return ()=>{ const n1=rnd(4,maxN), n2=rnd(4,maxN); const common=divisorsOf(n1).filter(d=>n2%d===0); return calc(`Détermine les diviseurs communs à ${n1} et ${n2}.`, common.join(', ')); }; }
+function genCommonMultiples(maxN){ return ()=>{ const n1=rnd(2,maxN), n2=rnd(2,maxN); const l=lcmInt(n1,n2); return calc(`Donne 3 multiples communs à ${n1} et ${n2}.`, `${l}, ${2*l}, ${3*l}`); }; }
+function genMultipleCheck(maxN, divisors){ return ()=>{ const d=pick(divisors); let n; if(Math.random()<0.5){ n=rnd(1,Math.floor(maxN/d))*d; } else { n=rnd(1,maxN); while(n%d===0) n=rnd(1,maxN); } return calc(`${n} est-il un multiple de ${d} ?`, n%d===0?'Oui':'Non'); }; }
+function genEncadrementInt(maxN, units){ return ()=>{ const unit=pick(units); const labels={10:'dizaines',100:'centaines',1000:'milliers',10000:'dizaines de mille',100000:'centaines de mille',1000000:'millions'}; const n=rnd(unit,maxN-unit); const low=Math.floor(n/unit)*unit; if(low===n) return genEncadrementInt(maxN,units)(); return calc(`Encadre ${n} entre deux ${labels[unit]} consécutives : … < ${n} < …`, `${low} < ${n} < ${low+unit}`); }; }
+function genIntercalerInt(maxN){ return ()=>{ const a=rnd(0,maxN-2); const b=Math.min(maxN,a+rnd(2,20)); const ans=rnd(a+1,b-1); return calc(`Intercale un nombre entier entre ${a} et ${b} : ${a} < … < ${b}`, `${ans} (exemple)`); }; }
+
+/* --- Nombres décimaux --- */
+function fmtFr(value, decimals){ return value.toFixed(decimals).replace('.',','); }
+function fmtShift(unitsInt, decimals, k){
+  let nd=decimals-k;
+  if(nd<=0) return String(unitsInt*Math.pow(10,-nd));
+  const neg=unitsInt<0; unitsInt=Math.abs(unitsInt);
+  const s=String(unitsInt).padStart(nd+1,'0');
+  return (neg?'-':'')+s.slice(0,-nd)+','+s.slice(-nd);
+}
+function trimDec(str){ if(!str.includes(','))return str; let [i,d]=str.split(','); d=d.replace(/0+$/,''); return d? i+','+d : i; }
+function decimalPartWords(digitsStr){ if(digitsStr.length===1) return nombreEnLettres(+digitsStr); if(digitsStr[0]==='0') return 'zéro '+nombreEnLettres(+digitsStr.slice(1)); return nombreEnLettres(+digitsStr); }
+function readDecimalFr(unitsInt, decimals){ const s=String(unitsInt).padStart(decimals+1,'0'); const intPart=s.slice(0,-decimals)||'0', decPart=s.slice(-decimals); return nombreEnLettres(+intPart)+' virgule '+decimalPartWords(decPart); }
+function fracDecWord(n,denom){ const unit=denom===10?'dixième':denom===100?'centième':'millième'; if(n===1) return 'un '+unit; return nombreEnLettres(n)+' '+unit+'s'; }
+const USUELLES_FRAC_DEC=[[1,2,'0,5'],[1,4,'0,25'],[3,4,'0,75'],[1,5,'0,2'],[2,5,'0,4'],[3,5,'0,6'],[4,5,'0,8'],[1,10,'0,1'],[3,10,'0,3'],[7,10,'0,7'],[1,20,'0,05'],[1,50,'0,02'],[1,100,'0,01']];
+function genFracDecUsuelleEcriture(){ return ()=>{ const [n,d,v]=pick(USUELLES_FRAC_DEC); return calc(`Écris ${n}/${d} sous forme décimale.`, v); }; }
+function genFracDecRead(denoms){ return ()=>{ const denom=pick(denoms); const n=rnd(1,3*denom); return calc(`Comment se lit ${n}/${denom} ?`, fracDecWord(n,denom)); }; }
+function genFracDecToMixed(){ return ()=>{ const denom=pick([10,100]); const w=rnd(1,9), r=rnd(1,denom-1); const n=w*denom+r; return calc(`Écris ${n}/${denom} comme la somme d'un nombre entier et d'une fraction décimale inférieure à 1.`, `${w} + ${r}/${denom}`); }; }
+function genFracDecToDigits(){ return ()=>{ const w=rnd(1,9), dg1=rnd(1,9), dg2=rnd(1,9); const n=w*100+dg1*10+dg2; return calc(`Écris ${n}/100 comme la somme d'un nombre entier et de fractions décimales ayant un numérateur inférieur à 10.`, `${w} + ${dg1}/10 + ${dg2}/100`); }; }
+function genFracDecCompare(){ return ()=>{ const d1=pick([10,100]), d2=pick([10,100]); const n1=rnd(1,3*d1), n2=rnd(1,3*d2); return calc(`Compare : ${n1}/${d1} … ${n2}/${d2}  (<, > ou =)`, cmpSymbol(n1/d1,n2/d2)); }; }
+function genFracDecEncadrement(){ return ()=>{ const denom=pick([10,100]); const w=rnd(1,9), r=rnd(1,denom-1); const n=w*denom+r; return calc(`Encadre ${n}/${denom} entre deux nombres entiers consécutifs : … < ${n}/${denom} < …`, `${w} < ${n}/${denom} < ${w+1}`); }; }
+function genFracDecIntercaler(){ return ()=>{ const a=rnd(1,90); const b=a+rnd(2,10); const ans=rnd(a+1,b-1); return calc(`Intercale une fraction décimale entre ${a}/100 et ${b}/100 : ${a}/100 < … < ${b}/100`, `${ans}/100 (exemple)`); }; }
+function genFracDecOrder(asc){ return ()=>{ const d=pick([10,100]); const nums=distinctNums(5,3*d,1); const items=nums.map(n=>({val:n/d,text:`${n}/${d}`})); const shuffled=shuffleArr(items); const sorted=[...items].sort((x,y)=>asc?x.val-y.val:y.val-x.val); return calc(`Range dans l'ordre ${asc?'croissant':'décroissant'} : ${shuffled.map(i=>i.text).join(' ; ')}`, sorted.map(i=>i.text).join(' ; ')); }; }
+function genFracDecToVirgule(){ return ()=>{
+  const denom=pick([10,100]); const w=rnd(0,9), r=rnd(1,denom-1); const n=w*denom+r;
+  const virgule=fmtFr(w+r/denom, denom===10?1:2);
+  const mode=pick(['fracToVirg','virgToFrac','sumToVirg']);
+  if(mode==='fracToVirg') return calc(`Écris ${n}/${denom} en écriture à virgule.`, virgule);
+  if(mode==='virgToFrac') return calc(`Écris ${virgule} sous forme de fraction décimale.`, `${n}/${denom}`);
+  const d1=Math.floor(r/(denom/10)), d2=denom===100?r%10:null;
+  const sumTxt = denom===10? `${w} + ${r}/10` : `${w} + ${d1}/10 + ${d2}/100`;
+  return calc(`Écris ${sumTxt} en écriture à virgule.`, virgule);
+}; }
+function genLireNombreDecimal(intMax, decimalsOpt){ return ()=>{ const dec=Array.isArray(decimalsOpt)?pick(decimalsOpt):(decimalsOpt||pick([1,2])); const unitsInt=rnd(0,intMax*Math.pow(10,dec)); return calc(`Écris en lettres : ${fmtShift(unitsInt,dec,0)}`, readDecimalFr(unitsInt,dec)); }; }
+function genPartieEntiereArrondi(){ return ()=>{ const n=rnd(0,9999); const intPart=Math.floor(n/100), hund=n%100; const rounded=hund>=50?intPart+1:intPart; return calc(`Donne la partie entière puis l'arrondi à l'entier de ${fmtShift(n,2,0)}.`, `Partie entière : ${intPart} ; Arrondi à l'entier : ${rounded}`); }; }
+function genCompareDec(intMax,decimals){ return ()=>{ const scale=Math.pow(10,decimals); const a=rnd(0,intMax*scale), b=rnd(0,intMax*scale); return calc(`Compare : ${fmtShift(a,decimals,0)} … ${fmtShift(b,decimals,0)}  (<, > ou =)`, cmpSymbol(a,b)); }; }
+function genEncadrementDec(intMax,decimals){ return ()=>{ const scale=Math.pow(10,decimals); let n=rnd(1,intMax*scale-1); if(n%scale===0) n++; const intPart=Math.floor(n/scale); return calc(`Encadre ${fmtShift(n,decimals,0)} entre deux nombres entiers consécutifs : … < ${fmtShift(n,decimals,0)} < …`, `${intPart} < ${fmtShift(n,decimals,0)} < ${intPart+1}`); }; }
+function genIntercalerDec(intMax,decimals){ return ()=>{ const scale=Math.pow(10,decimals); const a=rnd(0,intMax*scale-2); const b=Math.min(intMax*scale,a+rnd(2,10)); const ans=rnd(a+1,b-1); return calc(`Intercale un nombre décimal entre ${fmtShift(a,decimals,0)} et ${fmtShift(b,decimals,0)} : ${fmtShift(a,decimals,0)} < … < ${fmtShift(b,decimals,0)}`, `${fmtShift(ans,decimals,0)} (exemple)`); }; }
+function genOrderDec(intMax,decimals,asc){ return ()=>{ const scale=Math.pow(10,decimals); const nums=distinctNums(5,intMax*scale,0); const items=nums.map(n=>({val:n,text:fmtShift(n,decimals,0)})); const shuffled=shuffleArr(items); const sorted=[...items].sort((x,y)=>asc?x.val-y.val:y.val-x.val); return calc(`Range dans l'ordre ${asc?'croissant':'décroissant'} : ${shuffled.map(i=>i.text).join(' ; ')}`, sorted.map(i=>i.text).join(' ; ')); }; }
+function genOrderDecMix(intMax,decimals){ return ()=>{ const asc=Math.random()<0.5; return genOrderDec(intMax,decimals,asc)(); }; }
+function genUnitesDixCentMil(){ return ()=>{ const pairs=[['unité','dixième',10],['dixième','centième',10],['centième','millième',10],['unité','centième',100],['unité','millième',1000],['dixième','millième',100]]; const [a,b,f]=pick(pairs); return calc(`Combien y a-t-il de ${b}s dans une ${a} ?`, String(f)); }; }
+
+/* --- Ajout/soustraction sur décimaux (calcul mental) --- */
+function genAddSubDecUnit(){
+  return ()=>{
+    const unitTypes=[{label:'unités',scale:100},{label:'dizaines',scale:1000},{label:'centaines',scale:10000},{label:'dixièmes',scale:10},{label:'centièmes',scale:1}];
+    const ut=pick(unitTypes);
+    const op=pick(['+','-']);
+    const amount=rnd(1,9);
+    let c=rnd(0,9), t=rnd(0,9), u=rnd(0,9), d1=rnd(0,9), d2=rnd(1,9);
+    const digitScale=ut.scale;
+    let digit = op==='+' ? rnd(0,9-amount) : rnd(amount,9);
+    if(digitScale===100) u=digit; else if(digitScale===1000) t=digit; else if(digitScale===10000) c=digit; else if(digitScale===10) d1=digit; else d2=Math.max(digit,1);
+    const H = c*10000+t*1000+u*100+d1*10+d2;
+    const AH = amount*digitScale;
+    const resultH = op==='+' ? H+AH : H-AH;
+    const addendStr = AH%100===0 ? String(AH/100) : fmtFr(AH/100,2);
+    return calc(`${fmtFr(H/100,2)} ${op} ${addendStr} = ?`, fmtFr(resultH/100,2));
+  };
+}
+function genAddSubIntToDec(carry){
+  return ()=>{
+    const amount=rnd(1,9);
+    const op=carry? '+' : pick(['+','-']);
+    let t=rnd(0,8), u;
+    if(carry){ u=rnd(10-amount,9); } else { u = op==='+'? rnd(0,9-amount) : rnd(amount,9); }
+    const d1=rnd(0,9), d2=rnd(1,9);
+    const H=t*1000+u*100+d1*10+d2;
+    const resultH = op==='+'? H+amount*100 : H-amount*100;
+    return calc(`${fmtFr(H/100,2)} ${op} ${amount} = ?`, fmtFr(resultH/100,2));
+  };
+}
+function genMultDecBy10100(){ return ()=>{ const dec=2; const unitsInt=rnd(100,9999); return calc(`${fmtShift(unitsInt,dec,0)} × 10 = ?`, fmtShift(unitsInt,dec,1)); }; }
+function genDivDecBy10(){ return ()=>{ const dec=1; const unitsInt=rnd(10,9999); return calc(`${fmtShift(unitsInt,dec,0)} ÷ 10 = ?`, fmtShift(unitsInt,dec,-1)); }; }
+function genMultDecByPow10(){ return ()=>{ const dec=3; const unitsInt=rnd(1,999999); const k=pick([1,2,3]); return calc(`${fmtShift(unitsInt,dec,0)} × ${Math.pow(10,k)} = ?`, fmtShift(unitsInt,dec,k)); }; }
+function genDivDecByPow10(){ return ()=>{ const k=pick([1,2,3]); const maxDec=3-k; const dec=maxDec>=1?rnd(1,maxDec):0; const unitsInt=rnd(10,999999); return calc(`${fmtShift(unitsInt,dec,0)} ÷ ${Math.pow(10,k)} = ?`, fmtShift(unitsInt,dec,-k)); }; }
+function genDoubleDecSimple(){ return ()=>{ const T=rnd(1,50); return calc(`Double de ${fmtShift(T,1,0)} = ?`, trimDec(fmtShift(2*T,1,0))); }; }
+function genMoitieDecSimple(){ return ()=>{ const T=2*rnd(1,49); const half=T/2; return calc(`Moitié de ${fmtShift(T,1,0)} = ?`, trimDec(fmtShift(half,1,0))); }; }
+function genAddTwoDecTenths(){ return ()=>{ const a=rnd(1,90), b=rnd(1,98-a); return calc(`${fmtShift(a,1,0)} + ${fmtShift(b,1,0)} = ?`, fmtShift(a+b,1,0)); }; }
+function genMultDec5(){ return ()=>{ const dec=pick([1,2]); let unitsInt=rnd(1,dec===1?999:99); if(unitsInt%10===0) unitsInt++; return calc(`${trimDec(fmtShift(unitsInt,dec,0))} × 5 = ?`, trimDec(fmtShift(unitsInt*5,dec,0))); }; }
+function genMultDec50(){ return ()=>{ const dec=pick([1,2]); let unitsInt=rnd(1,dec===1?999:99); if(unitsInt%10===0) unitsInt++; return calc(`${trimDec(fmtShift(unitsInt,dec,0))} × 50 = ?`, trimDec(fmtShift(unitsInt*50,dec,0))); }; }
+function genDivBy4ou8(){ return ()=>{ const m=pick([4,8]); const n=rnd(2,300); const dec=m===4?2:3; const q=n/m; return calc(`${n} ÷ ${m} = ?`, trimDec(fmtFr(q,dec))); }; }
+function genMoitieImpairs(){ return ()=>{ const n=pick([1,3,5,7,9,11,13,15]); return calc(`Moitié de ${n} = ?`, fmtFr(n/2,1)); }; }
+function genAddSub8918etc(){ return ()=>{ const list=[8,9,18,19,28,29,38,39,48,49,58,59,68,69,78,79,88,89,98,99]; const c=pick(list); const op=pick(['+','-']); const n = op==='+'? rnd(0,999) : rnd(c,999+c); return calc(`${n} ${op} ${c} = ?`, String(op==='+'?n+c:n-c)); }; }
+function genMultIntDizainesCentaines(){ return ()=>{ const n=rnd(2,9); const m=pick([10,20,30,40,50,60,70,80,90,100,200,300,400,500,600,700,800,900]); return calc(`${n} × ${m} = ?`, String(n*m)); }; }
+function genMultParTable(list){ return ()=>{ const n=rnd(2,50); const m=pick(list); return calc(`${n} × ${m} = ?`, String(n*m)); }; }
+function genMultPar5(){ return ()=>{ const n=rnd(2,200); return calc(`${n} × 5 = ?`, String(n*5)); }; }
+function genDistributivite(){ return ()=>{ let n1=rnd(11,99), n2=rnd(2,9); let tens=Math.floor(n1/10)*10, units=n1%10; if(units===0){ n1++; tens=Math.floor(n1/10)*10; units=n1%10; } return calc(`${n1} × ${n2} = (${tens} × ${n2}) + (${units} × ${n2}) = ?`, String(n1*n2)); }; }
+
+const MEMO_NUM_COMPETENCES = {
+  'CP': {
+    "Connaître les nombres jusqu'à 100": [
+      { label:"Connaitre la suite orale et écrite des nombres jusqu'à 100.", gen:genSuccessorPred(100) },
+      { label:"Compter de 1 en 1", gen:()=>{ const s=rnd(0,95); return calc(`${s}, ${s+1}, ${s+2}, ... ?`, s+3); } },
+      { label:"Compter de 2 en 2 ;", gen:()=>{ const s=rnd(0,90); return calc(`${s}, ${s+2}, ${s+4}, ... ?`, s+6); } },
+      { label:"Compter de 10 en 10 ;", gen:()=>{ const s=rnd(0,60); return calc(`${s}, ${s+10}, ${s+20}, ... ?`, s+30); } },
+      { label:"Compter à rebours de 1 en 1.", gen:()=>{ const s=rnd(5,100); return calc(`${s}, ${s-1}, ${s-2}, ... ?`, s-3); } }
+    ],
+    "Représenter un nombre de différentes façons": [
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; nom oral ;", gen:genLireEcrire(0,100,'both') },
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; unités de numération ;", gen:genUnitsDecomp([{label:'dizaines',exp:1},{label:'unités',exp:0}]) },
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; décomposition additive ;", gen:genAdditiveDecomp([1,0]) }
+    ],
+    "Comparer et ordonner": [
+      { label:"Comparer des nombres.", gen:genCompare(100) },
+      { label:"Ordonner des nombres dans l'ordre croissant", gen:genOrder(100,true) },
+      { label:"Ordonner des nombres dans l'ordre décroissant", gen:genOrder(100,false) }
+    ]
+  },
+  'CE1': {
+    "Connaître les nombres jusqu'à 1 000": [
+      { label:"Connaitre la suite orale et écrite des nombres jusqu'à 1 000.", gen:genSuccessorPred(1000) },
+      { label:"Lire les nombres.", gen:genLireEcrire(0,999,'lettres') }
+    ],
+    "Comprendre la valeur positionnelle": [
+      { label:'Identifier la valeur d\'un chiffre selon sa position. "Dans ce nombre, quel est le chiffre des unités..."', gen:genDigitPosition([{label:'unités',exp:0},{label:'dizaines',exp:1},{label:'centaines',exp:2}],100,999) },
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; unités de numération ;", gen:genUnitsDecomp([{label:'centaines',exp:2},{label:'dizaines',exp:1},{label:'unités',exp:0}]) },
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; décomposition additive ;", gen:genAdditiveDecomp([2,1,0]) }
+    ],
+    "Comparer et ordonner (nombres jusqu'à 1000)": [
+      { label:"Comparer des nombres.", gen:genCompare(999) },
+      { label:"Ordonner des nombres dans l'ordre croissant", gen:genOrder(999,true) },
+      { label:"Ordonner des nombres dans l'ordre décroissant", gen:genOrder(999,false) }
+    ],
+    "Fractions": [
+      { label:"lire :1/2, 1/3, 1/4, 1/5, 1/6, 1/8 et 1/10 ;", gen:genFracRead([2,3,4,5,6,8,10]) },
+      { label:"comparer des fractions ayant le même dénominateur ;", gen:genFracCompareSameDenom([2,3,4,5,6,8,10]) },
+      { label:"comparer des fractions dont le numérateur est 1 ;", gen:genFracCompareUnitNumerator([2,3,4,5,6,8,10]) },
+      { label:"additionner et soustraire des fractions de même dénominateur.", gen:genFracAddSub([2,3,4,5,6,8,10]) }
+    ]
+  },
+  'CE2': {
+    "Connaître les nombres jusqu'à 10 000": [
+      { label:"Lire et écrire les nombres en chiffres.", gen:genLireEcrire(0,9999,'chiffres') },
+      { label:"Lire et écrire les nombres en lettres.", gen:genLireEcrire(0,9999,'lettres') }
+    ],
+    "Comprendre la valeur positionnelle (nombres jusqu'à 10 000)": [
+      { label:'Identifier la valeur d\'un chiffre selon sa position. "Dans ce nombre, quel est le chiffre des unités..."', gen:genDigitPosition([{label:'unités',exp:0},{label:'dizaines',exp:1},{label:'centaines',exp:2},{label:'milliers',exp:3}],1000,9999) },
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; unités de numération ;", gen:genUnitsDecomp([{label:'milliers',exp:3},{label:'centaines',exp:2},{label:'dizaines',exp:1},{label:'unités',exp:0}]) },
+      { label:"Passer d'une représentation à l'autre : écriture chiffrée ; décomposition additive ;", gen:genAdditiveDecomp([3,2,1,0]) }
+    ],
+    "Comparer et ordonner (nombres jusqu'à 10000)": [
+      { label:"Comparer des nombres.", gen:genCompare(9999) },
+      { label:"Ordonner des nombres dans l'ordre croissant", gen:genOrder(9999,true) },
+      { label:"Ordonner des nombres dans l'ordre décroissant", gen:genOrder(9999,false) }
+    ],
+    "Fractions (dénominateur inférieur ou égal à 12, fractions inférieures ou égales à 1)": [
+      { label:"Etablir des égalités entre fractions ;", gen:genFracEquiv() },
+      { label:"Comparer des fractions ;", gen:genFracCompareGeneral() },
+      { label:"additionner et soustraire des fractions", gen:genFracAddSub([2,3,4,5,6,7,8,9,10,11,12]) }
+    ]
+  }
+};
+
+const MEMO_NUM_C3_COMPETENCES = {
+  'CM1': {
+    'Nombres entiers': [
+      { label:"Connaître et utiliser les relations entre les unités de numération", gen:genUnitsDecomp([{label:'centaines de mille',exp:5},{label:'dizaines de mille',exp:4},{label:'milliers',exp:3},{label:'centaines',exp:2},{label:'dizaines',exp:1},{label:'unités',exp:0}]) },
+      { label:"Connaître la valeur des chiffres en fonction de leur position dans un nombre", gen:genDigitPosition([{label:'unités',exp:0},{label:'dizaines',exp:1},{label:'centaines',exp:2},{label:'milliers',exp:3},{label:'dizaines de mille',exp:4},{label:'centaines de mille',exp:5}],100000,999999) },
+      { label:"Comparer des nombres entiers", gen:genCompare(999999) },
+      { label:"Encadrer des nombres entiers", gen:genEncadrementInt(999999,[10,100,1000,10000]) },
+      { label:"Ordonner des nombres dans l'ordre croissant (5 nombres)", gen:genOrder(999999,true,5) },
+      { label:"Ordonner des nombres dans l'ordre décroissant (5 nombres)", gen:genOrder(999999,false,5) },
+      { label:"Savoir reconnaître les multiples de 2, de 5 et de 10", gen:genMultipleCheck(999999,[2,5,10]) }
+    ],
+    'Fractions': [
+      { label:"Lire des fractions", gen:genFracReadGeneral([2,3,4,5,6,8,10,12,20]) },
+      { label:"Savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1", gen:genFracToMixed([2,3,4,5,6,8,10,12,20]) },
+      { label:"Savoir écrire la somme d'un entier et d'une fraction inférieure à 1 comme une unique fraction", gen:genMixedToFrac([2,3,4,5,6,8,10,12,20]) },
+      { label:"Savoir encadrer une fraction par deux nombres entiers consécutifs", gen:genFracEncadrement([2,3,4,5,6,8,10,12,20]) },
+      { label:"Savoir placer une fraction ou la somme d'un nombre entier et d'une fraction inférieure à un sur une demi-droite graduée", gen:genFracDemiDroite([2,3,4,5,6,8,10,12,20]) },
+      { label:"Comparer des fractions", gen:genFracCompareGeneral(20) },
+      { label:"Additionner des fractions", gen:genFracAdd([2,3,4,5,6,8,10,12,20]) },
+      { label:"Soustraire des fractions", gen:genFracSub([2,3,4,5,6,8,10,12,20]) }
+    ],
+    'Nombres décimaux': [
+      { label:"Lire des fractions décimales", gen:genFracDecRead([10,100]) },
+      { label:"Écrire une fraction décimale supérieure à 1 comme la somme d'un nombre entier et d'une fraction décimale inférieure à 1", gen:genFracDecToMixed() },
+      { label:"Écrire une fraction décimale supérieure à 1 comme la somme d'un nombre entier et de fractions décimales de numérateur < 10", gen:genFracDecToDigits() },
+      { label:"Comparer des fractions décimales", gen:genFracDecCompare() },
+      { label:"Encadrer des fractions décimales", gen:genFracDecEncadrement() },
+      { label:"Intercaler des fractions décimales", gen:genFracDecIntercaler() },
+      { label:"Ordonner des fractions décimales (croissant)", gen:genFracDecOrder(true) },
+      { label:"Ordonner des fractions décimales (décroissant)", gen:genFracDecOrder(false) },
+      { label:"Passer d'une écriture en fraction décimale (ou somme) à une écriture à virgule et réciproquement", gen:genFracDecToVirgule() },
+      { label:"Lire des nombres décimaux", gen:genLireNombreDecimal(99,null) },
+      { label:"Donner la partie entière et l'arrondi à l'entier d'un nombre décimal", gen:genPartieEntiereArrondi() },
+      { label:"Comparer des nombres décimaux", gen:genCompareDec(99,2) },
+      { label:"Encadrer des nombres décimaux", gen:genEncadrementDec(99,2) },
+      { label:"Intercaler des nombres décimaux", gen:genIntercalerDec(99,2) },
+      { label:"Ordonner des nombres décimaux (croissant)", gen:genOrderDec(99,2,true) },
+      { label:"Ordonner des nombres décimaux (décroissant)", gen:genOrderDec(99,2,false) }
+    ]
+  },
+  'CM2': {
+    'Nombres entiers': [
+      { label:"Connaître et utiliser les relations entre les unités de numération", gen:genUnitsDecomp([{label:'centaines de mille',exp:5},{label:'dizaines de mille',exp:4},{label:'milliers',exp:3},{label:'centaines',exp:2},{label:'dizaines',exp:1},{label:'unités',exp:0}]) },
+      { label:"Connaître la valeur des chiffres en fonction de leur position dans un nombre", gen:genDigitPosition([{label:'unités',exp:0},{label:'dizaines',exp:1},{label:'centaines',exp:2},{label:'milliers',exp:3},{label:'dizaines de mille',exp:4},{label:'centaines de mille',exp:5}],100000,999999) },
+      { label:"Comparer des nombres entiers", gen:genCompare(999999999) },
+      { label:"Encadrer des nombres entiers", gen:genEncadrementInt(999999999,[10,100,1000,10000,100000,1000000]) },
+      { label:"Intercaler des nombres entiers", gen:genIntercalerInt(999999999) },
+      { label:"Ordonner des nombres dans l'ordre croissant (5 nombres)", gen:genOrder(999999999,true,5) },
+      { label:"Ordonner des nombres dans l'ordre décroissant (5 nombres)", gen:genOrder(999999999,false,5) },
+      { label:"Déterminer tous les diviseurs d'un nombre entier inférieur ou égal à 30", gen:genAllDivisors(30) },
+      { label:"Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30", gen:genCommonDivisors(30) },
+      { label:"Déterminer des multiples communs à deux nombres entiers inférieurs à 15", gen:genCommonMultiples(14) }
+    ],
+    'Fractions': [
+      { label:"Lire des fractions", gen:genFracReadGeneral([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60]) },
+      { label:"Écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1", gen:genFracToMixed([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60]) },
+      { label:"Écrire la somme d'un entier et d'une fraction inférieure à 1 comme une unique fraction", gen:genMixedToFrac([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60]) },
+      { label:"Encadrer une fraction entre deux nombres entiers consécutifs", gen:genFracEncadrement([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60]) },
+      { label:"Comparer des fractions", gen:genFracCompareGeneral(60) },
+      { label:"Additionner des fractions", gen:genFracAdd([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60]) },
+      { label:"Soustraire des fractions", gen:genFracSub([2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60]) },
+      { label:"Calculer le produit d'un entier et d'une fraction", gen:genFracTimesInt() }
+    ],
+    'Nombres décimaux': [
+      { label:"Lire des fractions décimales", gen:genFracDecRead([10,100,1000]) },
+      { label:"Connaître et utiliser les relations entre unités simples, dixièmes, centièmes et millièmes", gen:genUnitesDixCentMil() },
+      { label:"Écrire une fraction décimale supérieure à 1 comme la somme d'un nombre entier et d'une fraction décimale inférieure à 1", gen:genFracDecToMixed() },
+      { label:"Écrire une fraction décimale supérieure à 1 comme la somme d'un nombre entier et de fractions décimales de numérateur < 10", gen:genFracDecToDigits() },
+      { label:"Comparer des fractions décimales", gen:genFracDecCompare() },
+      { label:"Encadrer des fractions décimales", gen:genFracDecEncadrement() },
+      { label:"Intercaler des fractions décimales", gen:genFracDecIntercaler() },
+      { label:"Ordonner des fractions décimales (croissant)", gen:genFracDecOrder(true) },
+      { label:"Ordonner des fractions décimales (décroissant)", gen:genFracDecOrder(false) },
+      { label:"Passer d'une écriture en fraction décimale (ou somme) à une écriture à virgule et réciproquement", gen:genFracDecToVirgule() },
+      { label:"Lire des nombres décimaux (écriture à virgule)", gen:genLireNombreDecimal(99,[1,2,3]) },
+      { label:"Comparer des nombres décimaux", gen:genCompareDec(99,3) },
+      { label:"Encadrer des nombres décimaux", gen:genEncadrementDec(99,3) },
+      { label:"Intercaler des nombres décimaux", gen:genIntercalerDec(99,3) },
+      { label:"Ordonner des nombres décimaux", gen:genOrderDecMix(99,3) }
+    ]
+  }
+};
+
+const MEMO_CALC_C3_COMPETENCES = {
+  'CM1': {
+    'Mémoriser des faits numériques': [
+      { label:"Connaître quelques relations entre des fractions usuelles", gen:genFracEquiv() },
+      { label:"Connaître l'écriture décimale de fractions usuelles", gen:genFracDecUsuelleEcriture() }
+    ],
+    'Utiliser ses connaissances en numération pour calculer mentalement': [
+      { label:"Ajouter ou soustraire un nombre entier inférieur à 10, d'unités, de dizaines, de centaines, de dixièmes ou de centièmes à un nombre décimal", gen:genAddSubDecUnit() },
+      { label:"Multiplier un nombre entier par 10, 100 ou 1 000", gen:()=>{ const n=rnd(2,9999), m=pick([10,100,1000]); return calc(`${n} × ${m} = ?`, String(n*m)); } },
+      { label:"Multiplier un nombre décimal par 10", gen:genMultDecBy10100() },
+      { label:"Diviser un nombre décimal par 10", gen:genDivDecBy10() }
+    ],
+    'Apprendre des procédures de calcul mental': [
+      { label:"Ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39, à un nombre", gen:()=>{ const c=pick([8,9,18,19,28,29,38,39]); const op=pick(['+','-']); const n=op==='+'?rnd(0,999):rnd(c,999+c); return calc(`${n} ${op} ${c} = ?`, String(op==='+'?n+c:n-c)); } },
+      { label:"Multiplier un nombre entier inférieur à 10 par un nombre entier de dizaines ou de centaines", gen:genMultIntDizainesCentaines() },
+      { label:"Multiplier un nombre entier par 4 ou par 8", gen:genMultParTable([4,8]) },
+      { label:"Multiplier un nombre entier par 5", gen:genMultPar5() },
+      { label:"Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples", gen:genDistributivite() }
+    ]
+  },
+  'CM2': {
+    'Mémoriser des faits numériques': [
+      { label:"Connaître la moitié des nombres impairs jusqu'à 15", gen:genMoitieImpairs() },
+      { label:"Connaître l'écriture décimale de fractions usuelles", gen:genFracDecUsuelleEcriture() }
+    ],
+    'Utiliser ses connaissances en numération pour calculer mentalement': [
+      { label:"Ajouter ou soustraire un nombre entier à un nombre décimal (sans retenue)", gen:genAddSubIntToDec(false) },
+      { label:"Ajouter un nombre entier à un nombre décimal (avec retenue)", gen:genAddSubIntToDec(true) },
+      { label:"Multiplier un nombre décimal par 10, 100 ou 1 000", gen:genMultDecByPow10() },
+      { label:"Diviser un nombre décimal par 10, 100 ou 1 000", gen:genDivDecByPow10() }
+    ],
+    'Apprendre des procédures de calcul mental': [
+      { label:"Ajouter deux nombres décimaux inférieurs à 10 (dixièmes)", gen:genAddTwoDecTenths() },
+      { label:"Ajouter ou soustraire 8, 9, 18, 19, 28, 29, …, 98 ou 99 à un nombre", gen:genAddSub8918etc() },
+      { label:"Calculer le double d'un nombre décimal (cas simples)", gen:genDoubleDecSimple() },
+      { label:"Calculer la moitié d'un nombre décimal (cas simples)", gen:genMoitieDecSimple() },
+      { label:"Diviser un nombre entier par 4 ou par 8", gen:genDivBy4ou8() },
+      { label:"Multiplier un nombre décimal par 5", gen:genMultDec5() },
+      { label:"Multiplier un nombre décimal par 50", gen:genMultDec50() }
+    ]
+  }
+};
+
+/* ================= Grammaire (Phrase simple / Orthographe grammaticale) — CP, CE1, CE2 ================= */
+const SENT_DECLARATIVE = ["Le chat dort.","Les enfants jouent dans la cour.","Ma mère prépare le repas.","Il fait beau aujourd'hui.","Les oiseaux chantent dans les arbres.","Nous allons à l'école.","Le soleil brille.","Elle lit un livre.","Mon frère fait du vélo.","La neige tombe doucement."];
+const SENT_INTERROGATIVE = ["Où vas-tu ?","Quel âge as-tu ?","Aimes-tu le chocolat ?","Que fais-tu ce soir ?","Pourquoi pleures-tu ?","Comment t'appelles-tu ?","Est-ce que tu viens ?","Qui a mangé le gâteau ?","Quelle heure est-il ?","Veux-tu jouer avec moi ?"];
+const SENT_IMPERATIVE = ["Ferme la porte.","Range ta chambre.","Mange ta soupe.","Viens ici.","Écoute bien.","Assieds-toi.","Prends ton cahier.","Regarde ce dessin.","Sois sage.","Ouvre la fenêtre."];
+function genSentenceType(){ return ()=>{ const type=pick(['déclarative','interrogative','impérative']); const bank=type==='déclarative'?SENT_DECLARATIVE:type==='interrogative'?SENT_INTERROGATIVE:SENT_IMPERATIVE; const s=pick(bank); return calc(`Quel est le type de cette phrase ? « ${s} »`, type.charAt(0).toUpperCase()+type.slice(1)); }; }
+
+const SENT_NEGATIVE = ["Je n'aime pas les épinards.","Il ne veut pas dormir.","Nous n'avons pas de crayon.","Elle ne joue pas dehors.","Tu ne dois pas courir.","Ils ne sont pas prêts.","Vous ne mangez pas assez.","Il n'écoute pas la maîtresse."];
+const SENT_EXCLAMATIVE = ["Quelle belle journée !","Comme il fait chaud !","Bravo, c'est réussi !","Quel beau dessin !","Attention, ça brûle !","Comme c'est drôle !","Quelle bonne idée !","Comme tu as grandi !"];
+const SENT_NEUTRAL = ["Le chat dort sur le tapis.","Nous mangeons à midi.","Elle range ses jouets.","Le ciel est bleu.","Mon frère fait ses devoirs.","Les fleurs poussent au printemps."];
+function genFormRecognition(){ return ()=>{ const type=pick(['négative','exclamative','aucune des deux']); const bank=type==='négative'?SENT_NEGATIVE:type==='exclamative'?SENT_EXCLAMATIVE:SENT_NEUTRAL; const s=pick(bank); return calc(`Cette phrase est-elle à la forme négative, à la forme exclamative, ou ni l'une ni l'autre ? « ${s} »`, type.charAt(0).toUpperCase()+type.slice(1)); }; }
+
+const TRANSFORM_SENTENCES = [
+  {sujet:"Il",verbe:"mange",reste:"une pomme"},{sujet:"Elle",verbe:"joue",reste:"dans le jardin"},
+  {sujet:"Nous",verbe:"aimons",reste:"le chocolat"},{sujet:"Ils",verbe:"regardent",reste:"la télévision"},
+  {sujet:"Tu",verbe:"écoutes",reste:"la musique"},{sujet:"Vous",verbe:"chantez",reste:"une chanson"},
+  {sujet:"Le chat",verbe:"dort",reste:"sur le canapé"},{sujet:"Les enfants",verbe:"courent",reste:"dans la cour"}
+];
+function genNegativeTransform(){ return ()=>{ const {sujet,verbe,reste}=pick(TRANSFORM_SENTENCES); const neg=/^[aeiouhéèêîôàâ]/i.test(verbe)?"n'":"ne "; return calc(`Mets cette phrase à la forme négative : « ${sujet} ${verbe} ${reste}. »`, `${sujet} ${neg}${verbe} pas ${reste}.`); }; }
+function genFormRecognitionOrTransform(){ return ()=>Math.random()<0.5?genFormRecognition()():genNegativeTransform()(); }
+
+const GS_SENTENCES = [
+  {gs:"Le petit chien noir",verbe:"court",complement:"dans le jardin"},
+  {gs:"Ma sœur",verbe:"lit",complement:"un livre passionnant"},
+  {gs:"Les élèves",verbe:"écoutent",complement:"la maîtresse"},
+  {gs:"Le vent",verbe:"souffle",complement:"fort ce soir"},
+  {gs:"Mon père",verbe:"répare",complement:"la voiture"},
+  {gs:"Les oiseaux",verbe:"chantent",complement:"dans les arbres"},
+  {gs:"La maîtresse",verbe:"explique",complement:"la leçon"},
+  {gs:"Nous",verbe:"mangeons",complement:"à la cantine"},
+  {gs:"Ce grand chat gris",verbe:"dort",complement:"sur le canapé"},
+  {gs:"Les enfants",verbe:"construisent",complement:"un château de sable"},
+  {gs:"Ma grand-mère",verbe:"prépare",complement:"une tarte aux pommes"},
+  {gs:"Le facteur",verbe:"distribue",complement:"le courrier"},
+  {gs:"Les nuages gris",verbe:"annoncent",complement:"la pluie"},
+  {gs:"Cette petite fille",verbe:"dessine",complement:"un beau paysage"},
+  {gs:"Le fermier",verbe:"nourrit",complement:"ses vaches"},
+  {gs:"Les poissons rouges",verbe:"nagent",complement:"dans le bocal"},
+  {gs:"Mon voisin",verbe:"tond",complement:"sa pelouse"},
+  {gs:"Les pompiers",verbe:"éteignent",complement:"l'incendie"}
+];
+function genIdentifyGS(){ return ()=>{ const s=pick(GS_SENTENCES); return calc(`Indique le groupe sujet (GS) de cette phrase : « ${s.gs} ${s.verbe} ${s.complement}. »`, s.gs); }; }
+function genIdentifyVerbe(){ return ()=>{ const s=pick(GS_SENTENCES); return calc(`Quel est le verbe de cette phrase ? « ${s.gs} ${s.verbe} ${s.complement}. »`, s.verbe); }; }
+function genIdentifyComplement(){ return ()=>{ const s=pick(GS_SENTENCES); return calc(`Quel est le complément de cette phrase ? « ${s.gs} ${s.verbe} ${s.complement}. »`, s.complement); }; }
+
+const WORD_CLASSES_BASE = [
+  {mot:"le",classe:"déterminant"},{mot:"une",classe:"déterminant"},{mot:"des",classe:"déterminant"},{mot:"mon",classe:"déterminant"},{mot:"cette",classe:"déterminant"},
+  {mot:"chat",classe:"nom commun"},{mot:"maison",classe:"nom commun"},{mot:"enfant",classe:"nom commun"},{mot:"voiture",classe:"nom commun"},{mot:"fleur",classe:"nom commun"},
+  {mot:"Paris",classe:"nom propre"},{mot:"Léa",classe:"nom propre"},{mot:"Marseille",classe:"nom propre"},{mot:"Théo",classe:"nom propre"},
+  {mot:"petit",classe:"adjectif"},{mot:"grand",classe:"adjectif"},{mot:"joli",classe:"adjectif"},{mot:"rapide",classe:"adjectif"},{mot:"rouge",classe:"adjectif"},
+  {mot:"manger",classe:"verbe"},{mot:"court",classe:"verbe"},{mot:"joue",classe:"verbe"},{mot:"chante",classe:"verbe"},{mot:"dort",classe:"verbe"},
+  {mot:"il",classe:"pronom personnel sujet"},{mot:"elle",classe:"pronom personnel sujet"},{mot:"nous",classe:"pronom personnel sujet"},{mot:"ils",classe:"pronom personnel sujet"}
+];
+const WORD_CLASSES_ADVERBES = [{mot:"vite",classe:"adverbe"},{mot:"bien",classe:"adverbe"},{mot:"très",classe:"adverbe"},{mot:"aujourd'hui",classe:"adverbe"},{mot:"demain",classe:"adverbe"},{mot:"lentement",classe:"adverbe"}];
+function genWordClass(withAdverbe){ const bank=withAdverbe?WORD_CLASSES_BASE.concat(WORD_CLASSES_ADVERBES):WORD_CLASSES_BASE; return ()=>{ const w=pick(bank); return calc(`Quelle est la classe grammaticale du mot « ${w.mot} » ?`, w.classe); }; }
+
+const GENDER_WORDS = [
+  {mot:"chat",genre:"masculin"},{mot:"chatte",genre:"féminin"},{mot:"garçon",genre:"masculin"},{mot:"fille",genre:"féminin"},
+  {mot:"chien",genre:"masculin"},{mot:"chienne",genre:"féminin"},{mot:"maître",genre:"masculin"},{mot:"maîtresse",genre:"féminin"},
+  {mot:"boulanger",genre:"masculin"},{mot:"boulangère",genre:"féminin"},{mot:"ami",genre:"masculin"},{mot:"amie",genre:"féminin"},
+  {mot:"petit",genre:"masculin"},{mot:"petite",genre:"féminin"},{mot:"grand",genre:"masculin"},{mot:"grande",genre:"féminin"}
+];
+function genGender(){ return ()=>{ const w=pick(GENDER_WORDS); return calc(`Le mot « ${w.mot} » est-il masculin ou féminin ?`, w.genre.charAt(0).toUpperCase()+w.genre.slice(1)); }; }
+
+const NUMBER_PHRASES = [
+  {gn:"un vélo",nombre:"singulier"},{gn:"des vélos",nombre:"pluriel"},{gn:"la fleur",nombre:"singulier"},{gn:"les fleurs",nombre:"pluriel"},
+  {gn:"mon ami",nombre:"singulier"},{gn:"mes amis",nombre:"pluriel"},{gn:"le cheval",nombre:"singulier"},{gn:"les chevaux",nombre:"pluriel"},
+  {gn:"une maison",nombre:"singulier"},{gn:"des maisons",nombre:"pluriel"},{gn:"un enfant",nombre:"singulier"},{gn:"deux enfants",nombre:"pluriel"}
+];
+function genNumber(){ return ()=>{ const w=pick(NUMBER_PHRASES); return calc(`« ${w.gn} » est-il au singulier ou au pluriel ?`, w.nombre.charAt(0).toUpperCase()+w.nombre.slice(1)); }; }
+
+const GN_TRIPLES = [
+  {det:"les",adj:"petites",nom:"fleurs"},{det:"un",adj:"grand",nom:"jardin"},{det:"la",adj:"jolie",nom:"maison"},
+  {det:"des",adj:"beaux",nom:"chevaux"},{det:"ce",adj:"vieux",nom:"livre"},{det:"une",adj:"petite",nom:"souris"},
+  {det:"mon",adj:"nouveau",nom:"vélo"},{det:"les",adj:"grands",nom:"arbres"},{det:"une",adj:"longue",nom:"route"},
+  {det:"le",adj:"gentil",nom:"facteur"},{det:"des",adj:"jolies",nom:"robes"},{det:"cette",adj:"drôle",nom:"histoire"}
+];
+function genGNDecompose(){ return ()=>{ const g=pick(GN_TRIPLES); return calc(`Dans le groupe nominal « ${g.det} ${g.adj} ${g.nom} », indique le déterminant, le nom et l'adjectif.`, `déterminant : ${g.det} ; nom : ${g.nom} ; adjectif : ${g.adj}`); }; }
+
+/* --- Conjugaison --- */
+const REGULAR_ER_VERBS = ['jouer','chanter','parler','regarder','aimer','danser','écouter','dessiner','marcher','sauter','laver','montrer','trouver','donner','porter','fermer','couper','tourner','chercher','gagner'];
+const CONJ = {
+  'être': { 'présent':['suis','es','est','sommes','êtes','sont'], 'imparfait':['étais','étais','était','étions','étiez','étaient'], 'futur':['serai','seras','sera','serons','serez','seront'], 'passé composé':['ai été','as été','a été','avons été','avez été','ont été'] },
+  'avoir': { 'présent':['ai','as','a','avons','avez','ont'], 'imparfait':['avais','avais','avait','avions','aviez','avaient'], 'futur':['aurai','auras','aura','aurons','aurez','auront'], 'passé composé':['ai eu','as eu','a eu','avons eu','avez eu','ont eu'] },
+  'faire': { 'présent':['fais','fais','fait','faisons','faites','font'], 'imparfait':['faisais','faisais','faisait','faisions','faisiez','faisaient'], 'futur':['ferai','feras','fera','ferons','ferez','feront'], 'passé composé':['ai fait','as fait','a fait','avons fait','avez fait','ont fait'] },
+  'aller': { 'présent':['vais','vas','va','allons','allez','vont'], 'imparfait':['allais','allais','allait','allions','alliez','allaient'], 'futur':['irai','iras','ira','irons','irez','iront'], 'passé composé':['suis allé','es allé','est allé','sommes allés','êtes allés','sont allés'] },
+  'dire': { 'présent':['dis','dis','dit','disons','dites','disent'], 'imparfait':['disais','disais','disait','disions','disiez','disaient'], 'futur':['dirai','diras','dira','dirons','direz','diront'], 'passé composé':['ai dit','as dit','a dit','avons dit','avez dit','ont dit'] },
+  'venir': { 'présent':['viens','viens','vient','venons','venez','viennent'], 'imparfait':['venais','venais','venait','venions','veniez','venaient'], 'futur':['viendrai','viendras','viendra','viendrons','viendrez','viendront'], 'passé composé':['suis venu','es venu','est venu','sommes venus','êtes venus','sont venus'] },
+  'pouvoir': { 'présent':['peux','peux','peut','pouvons','pouvez','peuvent'], 'imparfait':['pouvais','pouvais','pouvait','pouvions','pouviez','pouvaient'], 'futur':['pourrai','pourras','pourra','pourrons','pourrez','pourront'], 'passé composé':['ai pu','as pu','a pu','avons pu','avez pu','ont pu'] },
+  'voir': { 'présent':['vois','vois','voit','voyons','voyez','voient'], 'imparfait':['voyais','voyais','voyait','voyions','voyiez','voyaient'], 'futur':['verrai','verras','verra','verrons','verrez','verront'], 'passé composé':['ai vu','as vu','a vu','avons vu','avez vu','ont vu'] },
+  'vouloir': { 'présent':['veux','veux','veut','voulons','voulez','veulent'], 'imparfait':['voulais','voulais','voulait','voulions','vouliez','voulaient'], 'futur':['voudrai','voudras','voudra','voudrons','voudrez','voudront'], 'passé composé':['ai voulu','as voulu','a voulu','avons voulu','avez voulu','ont voulu'] },
+  'prendre': { 'présent':['prends','prends','prend','prenons','prenez','prennent'], 'imparfait':['prenais','prenais','prenait','prenions','preniez','prenaient'], 'futur':['prendrai','prendras','prendra','prendrons','prendrez','prendront'], 'passé composé':['ai pris','as pris','a pris','avons pris','avez pris','ont pris'] }
+};
+const IRREGULAR_3E = ['faire','aller','dire','venir','pouvoir','voir','vouloir','prendre'];
+const PRONOUNS = ['je','tu','il','nous','vous','ils'];
+const PRONOUNS_LABELS = ['1re personne du singulier (je)','2e personne du singulier (tu)','3e personne du singulier (il/elle)','1re personne du pluriel (nous)','2e personne du pluriel (vous)','3e personne du pluriel (ils/elles)'];
+const TENSE_LABEL = {'présent':'au présent','imparfait':"à l'imparfait",'futur':'au futur','passé composé':'au passé composé'};
+function applyPronoun(idx, form){ const p=PRONOUNS[idx]; if(p==='je' && /^[aeiouhéèêîôàâ]/i.test(form)) return "j'"+form; return p+' '+form; }
+function conjRegPresent(v){ const r=v.slice(0,-2); return [r+'e',r+'es',r+'e',r+'ons',r+'ez',r+'ent']; }
+function conjRegImparfait(v){ const r=v.slice(0,-2); return [r+'ais',r+'ais',r+'ait',r+'ions',r+'iez',r+'aient']; }
+function conjRegFutur(v){ return [v+'ai',v+'as',v+'a',v+'ons',v+'ez',v+'ont']; }
+function conjRegPasseCompose(v){ const r=v.slice(0,-2),pp=r+'é'; return ['ai '+pp,'as '+pp,'a '+pp,'avons '+pp,'avez '+pp,'ont '+pp]; }
+function formsFor(verbe,tense){ if(CONJ[verbe]) return CONJ[verbe][tense]; if(tense==='présent')return conjRegPresent(verbe); if(tense==='imparfait')return conjRegImparfait(verbe); if(tense==='futur')return conjRegFutur(verbe); return conjRegPasseCompose(verbe); }
+function genConjugateFrom(verbList, tenseList){ return ()=>{ const verbe=pick(verbList); const tense=pick(tenseList); const forms=formsFor(verbe,tense); const idx=rnd(0,5); return calc(`Conjugue ${verbe} à la ${PRONOUNS_LABELS[idx]}, ${TENSE_LABEL[tense]}.`, applyPronoun(idx,forms[idx])); }; }
+function genRadicalTerminaisonOrInfinitif(){ return ()=>{ const verbe=pick(REGULAR_ER_VERBS); const tense=pick(['présent','imparfait']); const idx=rnd(0,5); const forms=formsFor(verbe,tense); const conj=applyPronoun(idx,forms[idx]); if(Math.random()<0.5){ return calc(`Dans « ${conj} », quel est l'infinitif du verbe ?`, verbe); } const radical=verbe.slice(0,-2); const term=forms[idx].slice(radical.length); return calc(`Dans « ${conj} », quel est le radical du verbe, et quelle est sa terminaison ?`, `radical : ${radical} ; terminaison : ${term}`); }; }
+function genFindInfinitif(verbList){ return ()=>{ const verbe=pick(verbList); const tense=pick(['présent','imparfait','futur','passé composé']); const idx=rnd(0,5); const forms=formsFor(verbe,tense); const conj=applyPronoun(idx,forms[idx]); return calc(`« ${conj} » — quel est l'infinitif de ce verbe ?`, verbe); }; }
+
+const ALL_VERBS_CE2 = ['être','avoir',...REGULAR_ER_VERBS,...IRREGULAR_3E];
+
+const MEMO_GRAM_COMPETENCES = {
+  'CP': {
+    'Se repérer dans la phrase simple': [
+      { label:"Types de phrases (déclarative, interrogative et impérative).", gen:genSentenceType() },
+      { label:"Reconnaître les formes négative et exclamative.", gen:genFormRecognition() }
+    ],
+    "Découvrir, comprendre et mettre en œuvre l'orthographe grammaticale": [
+      { label:"Comprendre les notions de masculin et de féminin.", gen:genGender() },
+      { label:"Comprendre les notions de singulier et de pluriel.", gen:genNumber() },
+      { label:"Apprendre à conjuguer être et avoir au présent de l'indicatif.", gen:genConjugateFrom(['être','avoir'],['présent']) }
+    ]
+  },
+  'CE1': {
+    'Se repérer dans la phrase simple': [
+      { label:"Identifier le groupe sujet (GS)", gen:genIdentifyGS() },
+      { label:"Identifier le verbe", gen:genIdentifyVerbe() },
+      { label:"Identifier les compléments sans distinguer ces derniers entre eux.", gen:genIdentifyComplement() },
+      { label:"Reconnaître les trois types de phrases : déclarative, interrogative et impérative.", gen:genSentenceType() },
+      { label:"Reconnaître les formes négatives et exclamatives et savoir effectuer des transformations.", gen:genFormRecognitionOrTransform() },
+      { label:"Différencier et nommer les principales classes de mots : le déterminant, le nom commun, le nom propre, l'adjectif, le verbe, le pronom personnel sujet.", gen:genWordClass(false) }
+    ],
+    "Découvrir, comprendre et mettre en œuvre l'orthographe grammaticale": [
+      { label:"Reconnaître le GN (déterminant/nom/adjectif).", gen:genGNDecompose() },
+      { label:"Identifier le radical et la terminaison d'un verbe du premier groupe conjugué et trouver son infinitif.", gen:genRadicalTerminaisonOrInfinitif() },
+      { label:"Conjuguer au présent être et avoir et les verbes du premier groupe.", gen:genConjugateFrom(['être','avoir',...REGULAR_ER_VERBS],['présent']) },
+      { label:"Conjuguer à l'imparfait être et avoir et les verbes du premier groupe.", gen:genConjugateFrom(['être','avoir',...REGULAR_ER_VERBS],['imparfait']) },
+      { label:"Conjuguer au passé composé être et avoir et les verbes du premier groupe.", gen:genConjugateFrom(['être','avoir',...REGULAR_ER_VERBS],['passé composé']) }
+    ]
+  },
+  'CE2': {
+    'Se repérer dans la phrase simple': [
+      { label:"Identifier le groupe sujet (GS)", gen:genIdentifyGS() },
+      { label:"Identifier le verbe", gen:genIdentifyVerbe() },
+      { label:"Identifier les compléments sans distinguer ces derniers entre eux.", gen:genIdentifyComplement() },
+      { label:"Reconnaître les trois types de phrases : déclarative, interrogative et impérative.", gen:genSentenceType() },
+      { label:"Reconnaître les formes négative et exclamative.", gen:genFormRecognition() },
+      { label:"Différencier et nommer les principales classes de mots : le déterminant, le nom commun, le nom propre, l'adjectif, le verbe, le pronom personnel sujet et l'adverbe.", gen:genWordClass(true) }
+    ],
+    "Découvrir, comprendre et mettre en œuvre l'orthographe grammaticale": [
+      { label:"Apprendre à conjuguer au présent être et avoir, les verbes du premier groupe et les verbes irréguliers du 3e groupe (faire, aller, dire, venir, pouvoir, voir, vouloir, prendre).", gen:genConjugateFrom(ALL_VERBS_CE2,['présent']) },
+      { label:"Apprendre à conjuguer à l'imparfait être et avoir, les verbes du premier groupe et les verbes irréguliers du 3e groupe (faire, aller, dire, venir, pouvoir, voir, vouloir, prendre).", gen:genConjugateFrom(ALL_VERBS_CE2,['imparfait']) },
+      { label:"Apprendre à conjuguer au futur être et avoir, les verbes du premier groupe et les verbes irréguliers du 3e groupe (faire, aller, dire, venir, pouvoir, voir, vouloir, prendre).", gen:genConjugateFrom(ALL_VERBS_CE2,['futur']) },
+      { label:"Apprendre à conjuguer au passé composé de l'indicatif être et avoir, les verbes du premier groupe et les verbes irréguliers du 3e groupe (faire, aller, dire, venir, pouvoir, voir, vouloir, prendre).", gen:genConjugateFrom(ALL_VERBS_CE2,['passé composé']) },
+      { label:"Identifier le radical et la terminaison d'un verbe conjugué au programme et trouver son infinitif.", gen:genFindInfinitif(ALL_VERBS_CE2) }
+    ]
+  }
+};
+
+const MEMO_CFG = {
+  Calc: { prefix:'memoCalc', label:'Calcul mental', data: MEMO_CALC_COMPETENCES, niveaux: MEMO_NIVEAUX, chrono:true },
+  Num:  { prefix:'memoNum',  label:'Numération',    data: MEMO_NUM_COMPETENCES, niveaux: MEMO_NIVEAUX },
+  CalcC3: { prefix:'memoCalcC3', label:'Calcul mental C3', data: MEMO_CALC_C3_COMPETENCES, niveaux: MEMO_NIVEAUX_C3, chrono:true },
+  NumC3:  { prefix:'memoNumC3',  label:'Numération C3',    data: MEMO_NUM_C3_COMPETENCES, niveaux: MEMO_NIVEAUX_C3 },
+  Gram: { prefix:'memoGram', label:'Grammaire', data: MEMO_GRAM_COMPETENCES, niveaux: MEMO_NIVEAUX }
+};
+
+function memoCompetencesList(cfg,niveau){
+  return (cfg.data[niveau]) ? Object.keys(cfg.data[niveau]) : [];
+}
+function memoSousCompetencesList(cfg,niveau,competence){
+  return (cfg.data[niveau] && cfg.data[niveau][competence]) || [];
+}
+function memoCurrentGenerator(cfg){
+  const items=memoSousCompetencesList(cfg, state[cfg.prefix+'Niveau'], state[cfg.prefix+'Competence']);
+  const item=items.find(it=>it.label===state[cfg.prefix+'SousCompetence']);
+  return item?item.gen:null;
+}
+
+let state = {
+  columns: ['Leçon du jour'],
+  lessons: {},
+  otherDates: [],
+  holidays: [...HOLIDAYS_DEFAULT],
+  answers: {},
+  memoCalcSeries: '', memoCalcNiveau: '', memoCalcCompetence: '', memoCalcSousCompetence: '',
+  memoCalcQuestions: Array(9).fill(''), memoCalcAnswers: Array(9).fill(''),
+  memoNumSeries: '', memoNumNiveau: '', memoNumCompetence: '', memoNumSousCompetence: '',
+  memoNumQuestions: Array(9).fill(''), memoNumAnswers: Array(9).fill(''),
+  memoCalcC3Series: '', memoCalcC3Niveau: '', memoCalcC3Competence: '', memoCalcC3SousCompetence: '',
+  memoCalcC3Questions: Array(9).fill(''), memoCalcC3Answers: Array(9).fill(''),
+  memoNumC3Series: '', memoNumC3Niveau: '', memoNumC3Competence: '', memoNumC3SousCompetence: '',
+  memoNumC3Questions: Array(9).fill(''), memoNumC3Answers: Array(9).fill(''),
+  memoGramSeries: '', memoGramNiveau: '', memoGramCompetence: '', memoGramSousCompetence: '',
+  memoGramQuestions: Array(9).fill(''), memoGramAnswers: Array(9).fill('')
+};
+
+
+const ids = ['school','className','yearStart','yearEnd','schoolStart','schoolEnd',
+'vac1start','vac1end','vac2start','vac2end','vac3start','vac3end','vac4start','vac4end',
+'freq1','freq2','freq3','freq4'];
+
+function loadState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('programemo-v4'));
+    if(saved) state = {...state,...saved};
+  }catch(e){}
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && localStorage.getItem('pm-'+id)!==null) el.value=localStorage.getItem('pm-'+id);
+    if(el) el.addEventListener('input', saveAll);
+    if(el) el.addEventListener('change', ()=>{saveAll(); generateDates();});
+  });
+  renderHolidays(); renderOtherDates(); generateDates(); renderProgramTable(); renderMemo(MEMO_CFG.Calc); renderMemo(MEMO_CFG.Num); renderMemo(MEMO_CFG.CalcC3); renderMemo(MEMO_CFG.NumC3); renderMemo(MEMO_CFG.Gram); refreshToday();
+}
+function saveAll(){
+  ids.forEach(id=>{const el=document.getElementById(id); if(el)localStorage.setItem('pm-'+id,el.value)});
+  localStorage.setItem('programemo-v4',JSON.stringify(state));
+  document.getElementById('saveStatus').textContent='Enregistré automatiquement à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+}
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page'+n));
+  document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',i===n-1));
+  document.querySelector('.nav').classList.remove('nav-hidden');
+  if(n===2){generateDates();renderProgramTable()}
+  if(n===3)refreshToday();
+  if(n===4)renderMemo(MEMO_CFG.Calc);
+  if(n===5)renderMemo(MEMO_CFG.Num);
+  if(n===6)renderMemo(MEMO_CFG.CalcC3);
+  if(n===7)renderMemo(MEMO_CFG.NumC3);
+  if(n===8)renderMemo(MEMO_CFG.Gram);
+}
+function showLanding(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page0'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.nav').classList.add('nav-hidden');
+}
+function fmtDate(iso){
+  if(!iso)return '';
+  const d=new Date(iso+'T12:00:00');
+  return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'});
+}
+function longDate(iso){
+  const d=new Date(iso+'T12:00:00');
+  return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function allSchoolExcluded(){
+  const out=new Set(state.holidays);
+  ['vac1','vac2','vac3','vac4'].forEach(x=>{
+    const a=document.getElementById(x+'start').value,b=document.getElementById(x+'end').value;
+    if(a&&b){
+      let d=new Date(a+'T12:00:00'), end=new Date(b+'T12:00:00');
+      while(d<=end){out.add(d.toISOString().slice(0,10)); d.setDate(d.getDate()+1);}
+    }
+  });
+  state.otherDates.forEach(x=>out.add(x));
+  return out;
+}
+function schoolDates(){
+  const start=document.getElementById('schoolStart').value,end=document.getElementById('schoolEnd').value;
+  if(!start||!end)return [];
+  const excluded=allSchoolExcluded(), dates=[];
+  let d=new Date(start+'T12:00:00'), e=new Date(end+'T12:00:00');
+  while(d<=e){
+    const day=d.getDay(); const iso=d.toISOString().slice(0,10);
+    if(day!==0&&day!==6&&day!==3&&!excluded.has(iso)) dates.push(iso);
+    d.setDate(d.getDate()+1);
+  }
+  return dates;
+}
+function renderHolidays(){
+  const box=document.getElementById('holidays'); box.innerHTML='';
+  for(let i=0;i<8;i++){
+    const div=document.createElement('div'); div.className='holiday';
+    div.innerHTML='<div class="num">Jour férié '+(i+1)+'</div><input type="date">';
+    const inp=div.querySelector('input'); inp.value=state.holidays[i]||'';
+    inp.addEventListener('change',()=>{state.holidays[i]=inp.value;saveAll();generateDates();});
+    box.appendChild(div);
+  }
+}
+function renderOtherDates(){
+  const box=document.getElementById('otherDates');box.innerHTML='';
+  state.otherDates.forEach((date,i)=>{
+    const chip=document.createElement('div');chip.className='date-chip';
+    chip.innerHTML='<input type="date" value="'+date+'"><button title="Supprimer">×</button>';
+    chip.querySelector('input').addEventListener('change',e=>{state.otherDates[i]=e.target.value;saveAll();generateDates()});
+    chip.querySelector('button').onclick=()=>{state.otherDates.splice(i,1);saveAll();renderOtherDates();generateDates()};
+    box.appendChild(chip);
+  });
+}
+function addOtherDate(){
+  state.otherDates.push('');
+  renderOtherDates();saveAll();
+}
+function addColumn(){
+  state.columns.push('Leçon '+(state.columns.length+1));
+  saveAll();renderProgramTable();
+}
+function removeColumn(i){
+  if(state.columns.length<=1)return;
+  const old=state.columns[i];
+  Object.keys(state.lessons).forEach(k=>{if(state.lessons[k]) delete state.lessons[k][i]});
+  state.columns.splice(i,1);saveAll();renderProgramTable();
+}
+function generateDates(){renderProgramTable();saveAll()}
+function renderProgramTable(){
+  const table=document.getElementById('programTable'), dates=schoolDates();
+  let html='<thead><tr><th class="datecol">Date</th>';
+  state.columns.forEach((c,i)=>{
+    html+='<th class="lessoncol"><div class="coltitle"><span>'+escapeHtml(c)+'</span>'+(i===0?'<button class="addcol" onclick="addColumn()" title="Ajouter une colonne">+</button>':'<button class="deletecol" onclick="removeColumn('+i+')" title="Supprimer">Supprimer</button>')+'</div></th>';
+  });
+  html+='</tr></thead><tbody>';
+  dates.forEach(date=>{
+    html+='<tr><td class="date">'+capitalize(longDate(date))+'</td>';
+    state.columns.forEach((c,i)=>{
+      const val=(state.lessons[date]&&state.lessons[date][i])||'';
+      html+='<td><input data-date="'+date+'" data-col="'+i+'" value="'+escapeAttr(val)+'" placeholder="'+(i===0?'Leçon travaillée…':'')+'"></td>';
+    });
+    html+='</tr>';
+  });
+  html+='</tbody>';
+  table.innerHTML=html;
+  table.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const d=inp.dataset.date,i=+inp.dataset.col;
+      if(!state.lessons[d])state.lessons[d]=[];
+      state.lessons[d][i]=inp.value;
+      saveAll();
+    });
+  });
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function escapeAttr(s){return escapeHtml(s)}
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function getFrequencies(){
+  return [1,2,3,4].map(i=>Math.max(0,parseInt(document.getElementById('freq'+i).value)||0));
+}
+function buildReviews(target){
+  // Les reprises ne sont PAS calculées en jours calendaires.
+  // On se repère dans la liste des seuls jours de classe affichés page 2.
+  // Exemple : lundi 28/09 -> J-1 = vendredi 25/09.
+  const freqs=getFrequencies(), results=[];
+  const dates=schoolDates();
+  const targetIndex=dates.indexOf(target);
+  if(targetIndex===-1) return results;
+
+  freqs.forEach((days,idx)=>{
+    if(days<=0) return;
+    const sourceIndex=targetIndex-days;
+    if(sourceIndex<0) return;
+    const sourceDate=dates[sourceIndex];
+    const arr=state.lessons[sourceDate]||[];
+    arr.forEach((lesson,col)=>{
+      if(!lesson||!lesson.trim())return;
+      results.push({lesson:lesson.trim(),source:sourceDate,col,idx:idx+1,days});
+    });
+  });
+  return results;
+}
+function todayISO(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+let filter=0;
+function refreshToday(){
+  const picker=document.getElementById('todayPicker');
+  let target=picker.value || todayISO();
+  document.getElementById('todayDate').textContent=longDate(target);
+  const reviews=buildReviews(target);
+  const box=document.getElementById('reviewCards');
+
+  // Une seule case par type de reprise : toutes les leçons concernées
+  // sont regroupées dans la même case.
+  const groups=[1,2,3,4].map(idx=>({
+    idx,
+    days:getFrequencies()[idx-1],
+    lessons:reviews.filter(r=>r.idx===idx)
+  }));
+
+  box.innerHTML=groups.map(g=>{
+    const body=g.lessons.length
+      ? '<ul class="lesson-list">'+g.lessons.map(r=>'<li>'+escapeHtml(r.lesson)+'</li>').join('')+'</ul>'
+      : '<div class="empty mini-empty">Aucune leçon à revoir.</div>';
+    return `
+      <article class="review-card r${g.idx}">
+        <div class="card-head"><span>Reprise à J-${g.days}</span></div>
+        <div class="card-body">${body}</div>
+      </article>`;
+  }).join('');
+}
+
+function fillSelect(sel,options,placeholder,disabled){
+  sel.innerHTML='<option value="">'+escapeHtml(placeholder)+'</option>'+options.map(o=>'<option value="'+escapeAttr(o)+'">'+escapeHtml(o)+'</option>').join('');
+  sel.disabled=!!disabled;
+}
+function memoRefreshCompetence(cfg){
+  const niveau=document.getElementById(cfg.prefix+'Niveau').value;
+  const compSel=document.getElementById(cfg.prefix+'Competence');
+  const list=memoCompetencesList(cfg,niveau);
+  if(niveau && list.length){
+    fillSelect(compSel,list,'Choisir une compétence',false);
+  }else{
+    fillSelect(compSel,[],'Choisir un niveau',true);
+  }
+  compSel.value=state[cfg.prefix+'Competence']||'';
+}
+function memoRefreshSousCompetence(cfg){
+  const niveau=document.getElementById(cfg.prefix+'Niveau').value;
+  const competence=document.getElementById(cfg.prefix+'Competence').value;
+  const sousSel=document.getElementById(cfg.prefix+'SousCompetence');
+  const items=memoSousCompetencesList(cfg,niveau,competence);
+  if(items.length){
+    fillSelect(sousSel,items.map(it=>it.label),'Choisir une compétence associée',false);
+  }else{
+    fillSelect(sousSel,[],'—',true);
+  }
+  sousSel.value=state[cfg.prefix+'SousCompetence']||'';
+  memoRefreshGenerateAvailability(cfg);
+}
+function memoRefreshGenerateAvailability(cfg){
+  const ready=!!memoCurrentGenerator(cfg);
+  const btn=document.getElementById(cfg.prefix+'GenerateBtn');
+  if(btn)btn.disabled=!ready;
+  document.querySelectorAll('#'+cfg.prefix+'Rows .memo-reload').forEach(b=>b.disabled=!ready);
+  const hint=document.getElementById(cfg.prefix+'GenHint');
+  if(hint)hint.textContent=ready?'Prêt à générer des calculs pour : '+state[cfg.prefix+'SousCompetence']:'Choisissez un niveau, une compétence puis une compétence associée pour activer la génération automatique.';
+  if(cfg.chrono) chronoRefreshAvailability(cfg);
+}
+function memoGenerateCard(cfg,i){
+  const gen=memoCurrentGenerator(cfg);
+  if(!gen){ alert('Choisissez d’abord un niveau, une compétence et une compétence associée.'); return; }
+  const {q,a}=gen();
+  state[cfg.prefix+'Questions'][i]=q; state[cfg.prefix+'Answers'][i]=a;
+  const rows=document.getElementById(cfg.prefix+'Rows');
+  const qEl=rows.querySelector(`[data-memo="q"][data-i="${i}"]`), aEl=rows.querySelector(`[data-memo="a"][data-i="${i}"]`);
+  if(qEl){ qEl.value=q; autoSizeMemo.call(qEl); }
+  if(aEl){ aEl.value=a; autoSizeMemo.call(aEl); }
+  saveMemoState(cfg);
+}
+function memoGenerateSeries(cfg){
+  const gen=memoCurrentGenerator(cfg);
+  if(!gen){ alert('Choisissez d’abord un niveau, une compétence et une compétence associée.'); return; }
+  for(let i=0;i<9;i++) memoGenerateCard(cfg,i);
+}
+function renderMemo(cfg){
+  const series=document.getElementById(cfg.prefix+'Series'), niveau=document.getElementById(cfg.prefix+'Niveau'),
+    competence=document.getElementById(cfg.prefix+'Competence'), sousCompetence=document.getElementById(cfg.prefix+'SousCompetence'), rows=document.getElementById(cfg.prefix+'Rows');
+  if(!series||!niveau||!competence||!sousCompetence||!rows)return;
+  series.value=state[cfg.prefix+'Series']||'';
+  fillSelect(niveau,cfg.niveaux,'Choisir un niveau',false); niveau.value=state[cfg.prefix+'Niveau']||'';
+  memoRefreshCompetence(cfg);
+  memoRefreshSousCompetence(cfg);
+  rows.innerHTML='';
+  for(let i=0;i<9;i++){
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><div class="memo-number">Carte ${i+1}</div><textarea class="memo-cell" data-memo="q" data-i="${i}" placeholder="Question ${i+1}…"></textarea></td><td class="memo-reload-cell"><button type="button" class="memo-reload" data-i="${i}" title="Générer un nouveau calcul de ce type">↻</button></td><td><div class="memo-number">Carte ${i+1}</div><textarea class="memo-cell" data-memo="a" data-i="${i}" placeholder="Réponse ${i+1}…"></textarea></td>`;
+    rows.appendChild(tr);
+    tr.querySelector('[data-memo="q"]').value=state[cfg.prefix+'Questions'][i]||'';
+    tr.querySelector('[data-memo="a"]').value=state[cfg.prefix+'Answers'][i]||'';
+  }
+  rows.querySelectorAll('.memo-cell').forEach(el=>autoSizeMemo.call(el));
+  rows.querySelectorAll('.memo-cell').forEach(el=>el.addEventListener('input',()=>{
+    const i=+el.dataset.i;
+    if(el.dataset.memo==='q') state[cfg.prefix+'Questions'][i]=el.value; else state[cfg.prefix+'Answers'][i]=el.value;
+    saveMemoState(cfg); autoSizeMemo.call(el);
+  }));
+  rows.querySelectorAll('.memo-reload').forEach(btn=>btn.addEventListener('click',()=>memoGenerateCard(cfg,+btn.dataset.i)));
+  series.oninput=()=>{state[cfg.prefix+'Series']=series.value;saveMemoState(cfg)};
+  niveau.onchange=()=>{
+    state[cfg.prefix+'Niveau']=niveau.value; state[cfg.prefix+'Competence']=''; state[cfg.prefix+'SousCompetence']='';
+    memoRefreshCompetence(cfg); memoRefreshSousCompetence(cfg); saveMemoState(cfg);
+  };
+  competence.onchange=()=>{
+    state[cfg.prefix+'Competence']=competence.value; state[cfg.prefix+'SousCompetence']='';
+    memoRefreshSousCompetence(cfg); saveMemoState(cfg);
+  };
+  sousCompetence.onchange=()=>{ state[cfg.prefix+'SousCompetence']=sousCompetence.value; memoRefreshGenerateAvailability(cfg); saveMemoState(cfg); };
+  const genBtn=document.getElementById(cfg.prefix+'GenerateBtn');
+  if(genBtn) genBtn.onclick=()=>memoGenerateSeries(cfg);
+  memoRefreshGenerateAvailability(cfg);
+  if(cfg.chrono) renderChrono(cfg);
+}
+function autoSizeMemo(){
+  const min=10, max=18;
+  this.style.fontSize=max+'px';
+  let size=max;
+  while(size>min && (this.scrollHeight>this.clientHeight+2 || this.scrollWidth>this.clientWidth+2)){
+    size-=0.5; this.style.fontSize=size+'px';
+  }
+}
+function saveMemoState(cfg){
+  localStorage.setItem('programemo-v4',JSON.stringify(state));
+  if(cfg){ const s=document.getElementById(cfg.prefix+'Status'); if(s)s.textContent='Série enregistrée automatiquement à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
+  const global=document.getElementById('saveStatus'); if(global)global.textContent='Enregistré automatiquement à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+}
+function clearMemo(cfg){
+  if(!confirm('Effacer les 9 questions et les 9 réponses de cette série ?'))return;
+  state[cfg.prefix+'Series']='';state[cfg.prefix+'Niveau']='';state[cfg.prefix+'Competence']='';state[cfg.prefix+'SousCompetence']='';
+  state[cfg.prefix+'Questions']=Array(9).fill('');state[cfg.prefix+'Answers']=Array(9).fill('');saveMemoState(cfg);renderMemo(cfg);
+}
+function safeFileNamePart(s){return (s||'').trim().replace(/[^a-zA-Z0-9À-ÿ _-]+/g,'').replace(/\s+/g,' ').trim()}
+function memoFileName(cfg){
+  const niveau=safeFileNamePart(state[cfg.prefix+'Niveau']);
+  const series=safeFileNamePart(state[cfg.prefix+'Series'])||'sans numéro';
+  return (niveau?niveau+' – ':'')+cfg.label+' – '+series;
+}
+function memoHeaderLine(cfg){
+  return [state[cfg.prefix+'Niveau'],state[cfg.prefix+'Competence']].filter(Boolean).join(' · ');
+}
+function exportMemoPDF(cfg){
+  saveMemoState(cfg);
+  const data={series:state[cfg.prefix+'Series']||'',label:cfg.label,questions:[...(state[cfg.prefix+'Questions']||Array(9).fill(''))],answers:[...(state[cfg.prefix+'Answers']||Array(9).fill(''))]};
+  const win=window.open('', '_blank');
+  if(!win){ alert('Le navigateur bloque la fenêtre d’impression. Autorisez les fenêtres surgissantes pour Programemo.'); return; }
+  const escPrint=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const fracPrint=s=>escPrint(s).replace(/(\?|\d+)\/(\?|\d+)/g,(m,n,d)=>`<span class="frac"><span class="fnum">${n}</span><span class="fden">${d}</span></span>`);
+  const title=cfg.label+' – '+(data.series||'sans numéro');
+  const card=(kind,i)=>{
+    const txt=kind==='q'?data.questions[i]:data.answers[i];
+    const badge=kind==='q' ? `<div class="badge">${escPrint(data.series||'')}</div>` : '';
+    return `<div class="card">
+      ${badge}
+      <div class="card-text">${fracPrint(txt||'')}</div>
+    </div>`;
+  };
+  const mirrorIndex=i=>{const row=Math.floor(i/3),col=i%3;return row*3+(2-col);};
+  const game=(kind,set)=>{
+    let cards='';
+    for(let i=0;i<9;i++){
+      const idx=kind==='a'?mirrorIndex(i):i;
+      cards+=card(kind,idx);
+    }
+    return `<section class="game"><div class="game-title">${kind==='q'?'QUESTIONS':'RÉPONSES'} · Jeu ${set} · Série ${escPrint(data.series||'')}</div><div class="grid">${cards}</div></section>`;
+  };
+  const html=`<!doctype html><html lang="fr"><head><meta charset="UTF-8"><title>${escPrint(title)}</title><style>
+    @page{size:A4 portrait;margin:8mm}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Calibri,"Segoe UI",Arial,sans-serif}
+    body{width:100%;}
+    .page{width:194mm;height:281mm;margin:0 auto;display:flex;flex-direction:column;gap:4mm;page-break-after:always;break-after:page;overflow:hidden}
+    .page:last-child{page-break-after:auto;break-after:auto}
+    .game{height:138.5mm;display:flex;flex-direction:column;gap:1.5mm;overflow:hidden}
+    .game-title{height:5mm;line-height:5mm;font-size:8pt;font-weight:700;color:#555;padding-left:1mm}
+    .grid{height:132mm;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0}
+    .card{position:relative;min-width:0;min-height:0;border:1px solid #222;background:#fff;display:flex;align-items:center;justify-content:center;padding:8mm;overflow:hidden}
+    .badge{position:absolute;left:2mm;top:2mm;width:8mm;height:8mm;border:1px solid #222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9pt;font-weight:400;line-height:1;background:#fff;z-index:2}
+    .card-text{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20pt;font-weight:700;line-height:1.08;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
+    .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .1em;line-height:1.15}
+    .frac .fnum{padding:0 .12em .04em;border-bottom:.075em solid currentColor}
+    .frac .fden{padding:.04em .12em 0}
+    .blank{background:#fff}
+    @media print{html,body{width:auto}.page{margin:0;width:194mm;height:281mm}}
+  </style></head><body>
+    <div class="page">${game('q',1)}${game('q',2)}</div>
+    <div class="page">${game('a',1)}${game('a',2)}</div>
+    <script>
+      function fit(){document.querySelectorAll('.card-text').forEach(el=>{let z=20;el.style.fontSize=z+'pt';while(z>8 && (el.scrollHeight>el.clientHeight+1 || el.scrollWidth>el.clientWidth+1)){z-=.5;el.style.fontSize=z+'pt';}});}
+      window.addEventListener('load',()=>{fit();setTimeout(()=>{fit();window.focus();window.print();},350);});
+    <\/script>
+  </body></html>`;
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+}
+function saveMemoHtml(cfg){
+  saveMemoState(cfg);
+  const header=memoHeaderLine(cfg);
+  const niveau=safeFileNamePart(state[cfg.prefix+'Niveau']);
+  const series=safeFileNamePart(state[cfg.prefix+'Series'])||'sans numéro';
+  const filename=(niveau?niveau+' – ':'')+cfg.label+' – '+series+'.html';
+  const data={memoSeries:state[cfg.prefix+'Series']||'',memoHeader:header,memoQuestions:[...(state[cfg.prefix+'Questions']||Array(9).fill(''))],memoAnswers:[...(state[cfg.prefix+'Answers']||Array(9).fill(''))]};
+  const DATA=JSON.stringify(data).replace(/</g,'\\u003c');
+  const html=`<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(cfg.label+' – '+series)}</title><style>
+    *{box-sizing:border-box}body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#f5f8fb;color:#243447}.wrap{max-width:1100px;margin:0 auto;padding:28px}.head{background:#fff;border:1px solid #d9e2ec;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(45,72,99,.09)}h1{margin:0 0 6px;color:#29445d}.intro{color:#5f7082;line-height:1.5}.meta{display:grid;grid-template-columns:1fr 160px;gap:14px;margin:18px 0}.field{background:#fff;border:1px solid #d9e2ec;border-radius:11px;display:flex;align-items:center;overflow:hidden}.field label{font-weight:800;color:#506275;background:#f5f8fb;padding:11px 14px;border-right:1px solid #d9e2ec;white-space:nowrap}.field input{border:0;outline:0;padding:11px 13px;font-size:16px;width:100%;font-weight:700;background:#fff}.field .info-text{padding:11px 13px;font-size:15px;font-weight:700;color:#29445d}.field .info-text.empty{color:#93a3b3;font-weight:600;font-style:italic}.table{background:#fff;border:1px solid #d9e2ec;border-radius:14px;overflow:hidden}.table table{width:100%;border-collapse:collapse;table-layout:fixed}.table th{background:#8aa9d9;color:#fff;padding:12px;text-align:left}.table td{border-bottom:1px solid #d9e2ec;border-right:1px solid #d9e2ec;height:90px;padding:0}.table td:last-child{border-right:0}.table tr:last-child td{border-bottom:0}.ta{width:100%;height:100%;min-height:90px;border:0;resize:none;outline:0;padding:12px;font:600 17px/1.25 Calibri,"Segoe UI",Arial,sans-serif;overflow:hidden}.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 16px;font:700 14px Calibri,"Segoe UI",Arial,sans-serif;cursor:pointer;background:#8aa9d9;color:#fff}button.alt{background:#edf3f8;color:#34536b}.status{margin-left:auto;padding:10px;color:#64809a;font-size:12px}@media(max-width:700px){.meta{grid-template-columns:1fr}.wrap{padding:14px}}
+  </style></head><body><div class="wrap"><div class="head"><h1>Cartes MEMO — ${escapeHtml(cfg.label)}</h1><div class="intro">Fichier autonome modifiable. Le niveau et la compétence ont été fixés lors de l'export depuis Programemo (à titre indicatif, non imprimés sur les cartes) ; seules les questions, les réponses et le n° de série restent modifiables ici.</div></div><div class="meta"><div class="field"><label>Niveau · Compétence</label><div class="info-text" id="headerInfo"></div></div><div class="field"><label>N° de série</label><input id="series" type="number" min="1"></div></div><div class="table"><table><thead><tr><th>Questions</th><th>Réponses</th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button onclick="downloadHtml()">⬇ Enregistrer en HTML</button><button onclick="printPdf()">▣ Exporter en PDF</button><button class="alt" onclick="clearAll()">Effacer</button><span class="status" id="status">Données de la série chargées</span></div></div><script>
+const DATA=${DATA}; let S={...DATA}; const q=Array.isArray(S.memoQuestions)?S.memoQuestions:Array(9).fill(''), a=Array.isArray(S.memoAnswers)?S.memoAnswers:Array(9).fill('');
+function fit(el){let z=18;el.style.fontSize=z+'px';while(z>10&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)){z-=.5;el.style.fontSize=z+'px';}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function filePart(s){return String(s||'').replace(/[^a-zA-Z0-9À-ÿ _-]+/g,'').replace(/\\s+/g,' ').trim()||'MEMO';}
+function render(){headerInfo.textContent=S.memoHeader||'(niveau · compétence non définis)';headerInfo.className='info-text'+(S.memoHeader?'':' empty');series.value=S.memoSeries||'';rows.innerHTML='';for(let i=0;i<9;i++){let tr=document.createElement('tr');tr.innerHTML='<td><textarea class="ta" data-k="q" data-i="'+i+'" placeholder="Question '+(i+1)+'…"></textarea></td><td><textarea class="ta" data-k="a" data-i="'+i+'" placeholder="Réponse '+(i+1)+'…"></textarea></td>';rows.appendChild(tr);tr.querySelector('[data-k="q"]').value=q[i]||'';tr.querySelector('[data-k="a"]').value=a[i]||'';}document.querySelectorAll('.ta').forEach(el=>{fit(el);el.addEventListener('input',()=>{let i=+el.dataset.i;(el.dataset.k==='q'?q:a)[i]=el.value;save();fit(el);});});}
+function save(){S.memoSeries=series.value;S.memoQuestions=q;S.memoAnswers=a;localStorage.setItem('programemo-memo-standalone',JSON.stringify(S));status.textContent='Enregistré automatiquement à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+series.addEventListener('input',save);
+function clearAll(){if(confirm('Effacer cette série ?')){S.memoSeries='';q.fill('');a.fill('');save();render();}}
+function downloadHtml(){save();const payload={memoSeries:S.memoSeries||'',memoHeader:S.memoHeader||'',memoQuestions:[...q],memoAnswers:[...a]};const serialized=JSON.stringify(payload).replace(/</g,'\\u003c');let html=document.documentElement.outerHTML;html=html.replace(/const DATA=.*?; let S=/,'const DATA='+serialized+'; let S=');let b=new Blob(['<!doctype html>\\n',html],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(b),x=document.createElement('a');x.href=u;x.download=filePart((S.memoHeader||'').split(' · ')[0]||'MEMO')+' – '+(filePart(S.memoSeries)||'sans numéro')+'.html';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);status.textContent='Fichier HTML enregistré : '+x.download;}
+function printPdf(){save();const esc2=esc;const frac2=s=>esc(s).replace(/(\?|\d+)\/(\?|\d+)/g,(m,n,d)=>'<span class="frac"><span class="fnum">'+n+'</span><span class="fden">'+d+'</span></span>');const w=open('','_blank');if(!w){alert('Autorisez les fenêtres surgissantes pour exporter le PDF.');return;}let css='@page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111}.page{width:194mm;height:281mm;margin:0 auto;display:flex;flex-direction:column;gap:4mm;page-break-after:always}.page:last-child{page-break-after:auto}.game{height:138.5mm;display:flex;flex-direction:column;gap:1.5mm}.gt{height:5mm;font-size:8pt;font-weight:700;color:#555}.grid{height:132mm;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}.card{position:relative;border:1px solid #222;display:flex;align-items:center;justify-content:center;padding:8mm;overflow:hidden;min-width:0;min-height:0}.badge{position:absolute;top:2mm;left:2mm;width:8mm;height:8mm;border:1px solid #222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9pt}.ct{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20pt;line-height:1.08;font-weight:700;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .1em;line-height:1.15}.frac .fnum{padding:0 .12em .04em;border-bottom:.075em solid currentColor}.frac .fden{padding:.04em .12em 0}.blank{background:#fff}';const mirrorIdx=i=>{const row=Math.floor(i/3),col=i%3;return row*3+(2-col);};let body='';for(const kind of ['q','a']){body+='<div class="page">';for(let set=1;set<=2;set++){body+='<div class="game"><div class="gt">'+(kind==='q'?'QUESTIONS':'RÉPONSES')+' · Jeu '+set+' · Série '+esc2(S.memoSeries)+'</div><div class="grid">';for(let i=0;i<9;i++){const idx=kind==='a'?mirrorIdx(i):i;const badge=kind==='q'?'<div class="badge">'+esc2(S.memoSeries)+'</div>':'';body+='<div class="card">'+badge+'<div class="ct">'+frac2(kind==='q'?q[idx]:a[idx])+'</div></div>';}body+='</div></div>';}body+='</div>';}w.document.open();w.document.write('<!doctype html><html lang="fr"><head><meta charset="UTF-8"><title>'+esc2((S.memoHeader||'MEMO')+' – '+(S.memoSeries||''))+'</title><style>'+css+'</style></head><body>'+body+'<script>function fit(){document.querySelectorAll(".ct").forEach(el=>{let z=20;el.style.fontSize=z+"pt";while(z>8&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){z-=.5;el.style.fontSize=z+"pt";}})}window.addEventListener("load",()=>{fit();setTimeout(()=>{fit();window.focus();window.print()},350)});<\\/script></body></html>');w.document.close();}
+render();
+<\/script></body></html>`;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  const st=document.getElementById(cfg.prefix+'Status'); if(st)st.textContent='Fichier HTML enregistré : '+filename;
+}
+
+/* ================= Fiche calcul chrono (20 calculs, 4 exemplaires + correction) ================= */
+const CHRONO_N=20;
+function chronoKey(cfg,k){return cfg.prefix+'Chrono'+k;}
+function chronoEnsure(cfg){
+  ['Q','A'].forEach(k=>{ const key=chronoKey(cfg,k); if(!Array.isArray(state[key])||state[key].length!==CHRONO_N) state[key]=Array(CHRONO_N).fill(''); });
+  if(typeof state[chronoKey(cfg,'Comp')]!=='string') state[chronoKey(cfg,'Comp')]='';
+}
+
+/* Calcule automatiquement la réponse d'un calcul tapé à la main (ex. « 46 - 27 = ? », « 7 + ? = 12 », « Double de 15 = ? »).
+   Renvoie null si le calcul n'est pas reconnu (la réponse reste alors à saisir). */
+function chronoEval(q){
+  let s=String(q||'').trim();
+  if(!s||s.includes('/')) return null;
+  const fmt=v=>{ if(!isFinite(v)) return null; const r=Math.round(v*1e6)/1e6; return String(r).replace('.',','); };
+  s=s.replace(/(\d)\s+(?=\d{3}\b)/g,'$1');
+  const m=s.match(/^(double|triple|moitié|moitie|quart)\s+de\s+([\d.,]+)\s*(=\s*\??)?$/i);
+  if(m){ const n=parseFloat(m[2].replace(',','.')); const k={double:2,triple:3,'moitié':.5,moitie:.5,quart:.25}[m[1].toLowerCase()]; return isNaN(n)?null:fmt(n*k); }
+  s=s.replace(/,/g,'.').replace(/[×xX*]/g,'*').replace(/[÷:]/g,'/').replace(/[−–]/g,'-');
+  if(!s.includes('=')) s+='=?';
+  const parts=s.split('=').map(x=>x.trim());
+  if(parts[parts.length-1]==='') parts[parts.length-1]='?';
+  if((parts.join('=').match(/\?/g)||[]).length!==1) return null;
+  if(!parts.every(e=>/^[\d.+\-*/()\s?]+$/.test(e))) return null;
+  const ev=e=>{ try{ const v=Function('"use strict";return ('+e+')')(); return (typeof v==='number'&&isFinite(v))?v:NaN; }catch(_){ return NaN; } };
+  const qi=parts.findIndex(x=>x.includes('?'));
+  if(parts[qi]==='?'){
+    const other=parts.find((x,i)=>i!==qi); if(other===undefined) return null;
+    const v=ev(other); return isNaN(v)?null:fmt(v);
+  }
+  if(parts.length!==2) return null;
+  const target=ev(parts[1-qi]); if(isNaN(target)) return null;
+  const f=x=>ev(parts[qi].replace('?','('+x+')'))-target;
+  const f0=f(0), f1=f(1); if(isNaN(f0)||isNaN(f1)||f1===f0) return null;
+  const x=-f0/(f1-f0); if(Math.abs(f(x))>1e-6) return null;
+  return fmt(x);
+}
+
+/* Construit la page à imprimer : page 1 = 4 exemplaires identiques, page 2 = correction. */
+function chronoBuildPrintHtml(d){
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const TOK='\u0001';
+  const fracRe=new RegExp('('+TOK+'|\\d+)\\/('+TOK+'|\\d+)','g');
+  const cellHtml=(q,a,corr)=>{
+    let s=String(q||'').trim(); if(!s) return '';
+    if(!s.includes('?')) s=/=\s*$/.test(s)? s+' ?' : s+' = ?';
+    s=esc(s).replace(/\?/g,TOK).replace(fracRe,(m,n,dd)=>'<span class="frac"><span class="fn">'+n+'</span><span class="fd">'+dd+'</span></span>');
+    const fill=corr?'<b class="ans">'+esc(a||'…')+'</b>':'<span class="blank"></span>';
+    return s.split(TOK).join(fill);
+  };
+  const qs=d.q||[], as=d.a||[];
+  const nb=qs.filter(x=>String(x||'').trim()).length||20;
+  const sheet=corr=>{
+    let cells='';
+    for(let i=0;i<20;i++) cells+='<div class="cell"><span class="ct">'+cellHtml(qs[i],as[i],corr)+'</span></div>';
+    return '<section class="sheet'+(corr?' corr':'')+'">'
+      +'<div class="top"><div class="title">'+(corr?'CORRECTION – ':'')+'TEST CHRONO !</div>'
+      +(corr?'':'<div class="ident">Prénom : <span class="line"></span>&nbsp;&nbsp;Date : <span class="line short"></span></div>')+'</div>'
+      +'<div class="comp"><b>Compétence :</b> '+esc(d.comp||'')+'</div>'
+      +'<div class="grid">'+cells+'</div>'
+      +(corr?'':'<div class="foot"><span>Score au bout de 1 minute : <span class="line short"></span> / '+nb+'</span><span>Temps total pour terminer les calculs : <span class="line short"></span></span></div>')
+      +'</section>';
+  };
+  const css='@page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Calibri,"Segoe UI",Arial,sans-serif}'
+    +'.page{width:194mm;height:281mm;margin:0 auto;display:flex;flex-direction:column;page-break-after:always;break-after:page;overflow:hidden}.page:last-child{page-break-after:auto;break-after:auto}'
+    +'.sheet{height:70.25mm;padding:2.5mm 2mm 2mm;border-bottom:.3mm dashed #888;display:flex;flex-direction:column;overflow:hidden}.page .sheet:last-child{border-bottom:0}'
+    +'.sheet.corr{border-bottom:0;height:auto;min-height:70mm}'
+    +'.top{display:flex;justify-content:space-between;align-items:baseline;gap:6mm}.title{font-size:14pt;font-weight:800}.ident{font-size:10pt;white-space:nowrap}'
+    +'.line{display:inline-block;width:38mm;border-bottom:.3mm solid #111;height:1em;vertical-align:baseline}.line.short{width:20mm}'
+    +'.comp{font-size:9.5pt;margin:1mm 0 1.5mm;max-height:9mm;overflow:hidden;line-height:1.2}'
+    +'.grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);border-left:.3mm dashed #999;padding-left:2mm;min-height:0}'
+    +'.sheet.corr .grid{height:46mm;flex:none}'
+    +'.cell{display:flex;align-items:center;min-width:0;overflow:hidden;padding-right:2mm}.ct{display:inline-block;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:12pt}'
+    +'.blank{display:inline-block;width:15mm;border-bottom:.3mm solid #111;height:1em;vertical-align:baseline;margin-left:1mm}'
+    +'.ans{color:#c0392b;font-weight:800}'
+    +'.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .1em;line-height:1.1;font-size:.85em}.frac .fn{padding:0 .1em;border-bottom:.07em solid currentColor}.frac .fd{padding:0 .1em}.frac .blank{width:6mm;margin:0}'
+    +'.foot{display:flex;gap:10mm;font-size:10.5pt;font-weight:800;margin-top:1.5mm}'
+    +'@media print{.page{margin:0}}';
+  const fit='function fit(){document.querySelectorAll(".cell").forEach(function(c){var t=c.querySelector(".ct");var z=12;t.style.fontSize=z+"pt";while(z>7&&t.scrollWidth>c.clientWidth-4){z-=.5;t.style.fontSize=z+"pt";}});}'
+    +'window.addEventListener("load",function(){fit();setTimeout(function(){fit();window.focus();window.print();},350);});';
+  return '<!doctype html><html lang="fr"><head><meta charset="UTF-8"><title>'+esc(d.title||'Test chrono')+'</title><style>'+css+'</style></head><body>'
+    +'<div class="page">'+sheet(false)+sheet(false)+sheet(false)+sheet(false)+'</div>'
+    +'<div class="page">'+sheet(true)+'</div>'
+    +'<script>'+fit+'<\/script></body></html>';
+}
+function chronoOpenPrint(d){
+  const w=window.open('','_blank');
+  if(!w){ alert('Le navigateur bloque la fenêtre d’impression. Autorisez les fenêtres surgissantes.'); return; }
+  w.document.open(); w.document.write(chronoBuildPrintHtml(d)); w.document.close();
+}
+
+function chronoData(cfg){
+  chronoEnsure(cfg);
+  const niveau=state[cfg.prefix+'Niveau']||'';
+  return { niveau:niveau, comp:state[chronoKey(cfg,'Comp')]||'', q:[...state[chronoKey(cfg,'Q')]], a:[...state[chronoKey(cfg,'A')]], title:(niveau?niveau+' – ':'')+'Test chrono' };
+}
+function chronoSave(cfg){
+  localStorage.setItem('programemo-v4',JSON.stringify(state));
+  const t=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const s=document.getElementById(cfg.prefix+'ChronoStatus'); if(s) s.textContent='Fiche enregistrée automatiquement à '+t;
+  const g=document.getElementById('saveStatus'); if(g) g.textContent='Enregistré automatiquement à '+t;
+}
+function chronoRefreshAvailability(cfg){
+  const ready=!!memoCurrentGenerator(cfg);
+  const btn=document.getElementById(cfg.prefix+'ChronoGen'); if(btn) btn.disabled=!ready;
+  document.querySelectorAll('#'+cfg.prefix+'ChronoGrid .memo-reload').forEach(b=>b.disabled=!ready);
+  const hint=document.getElementById(cfg.prefix+'ChronoHint');
+  if(hint) hint.textContent=ready?'Compétence : '+state[cfg.prefix+'SousCompetence']:'Choisissez d’abord un niveau, une compétence et une compétence associée dans les menus en haut de la page.';
+}
+function chronoGenerateOne(cfg,i,seen){
+  const gen=memoCurrentGenerator(cfg); if(!gen) return false;
+  const Q=state[chronoKey(cfg,'Q')], A=state[chronoKey(cfg,'A')];
+  const used=seen||new Set(Q.filter((x,j)=>j!==i&&x));
+  let r, tries=0; do{ r=gen(); tries++; }while(used.has(r.q)&&tries<40);
+  used.add(r.q); Q[i]=r.q; A[i]=String(r.a);
+  return true;
+}
+function chronoGenerateAll(cfg){
+  chronoEnsure(cfg);
+  if(!memoCurrentGenerator(cfg)){ alert('Choisissez d’abord un niveau, une compétence et une compétence associée.'); return; }
+  const filled=state[chronoKey(cfg,'Q')].some(x=>String(x||'').trim());
+  if(filled && !confirm('Remplacer les 20 calculs actuels par une nouvelle fiche ?')) return;
+  const seen=new Set();
+  for(let i=0;i<CHRONO_N;i++) chronoGenerateOne(cfg,i,seen);
+  state[chronoKey(cfg,'Comp')]=state[cfg.prefix+'SousCompetence']||'';
+  chronoSave(cfg); renderChrono(cfg);
+}
+function chronoClear(cfg){
+  if(!confirm('Effacer les 20 calculs de la fiche chrono ?')) return;
+  state[chronoKey(cfg,'Q')]=Array(CHRONO_N).fill(''); state[chronoKey(cfg,'A')]=Array(CHRONO_N).fill(''); state[chronoKey(cfg,'Comp')]='';
+  chronoSave(cfg); renderChrono(cfg);
+}
+function renderChrono(cfg){
+  const box=document.getElementById(cfg.prefix+'ChronoBox'); if(!box) return;
+  chronoEnsure(cfg);
+  const p=cfg.prefix, Q=state[chronoKey(cfg,'Q')], A=state[chronoKey(cfg,'A')];
+  let cells='';
+  for(let i=0;i<CHRONO_N;i++){
+    cells+=`<div class="chrono-item"><div class="chrono-item-head"><span>${i+1}</span><button type="button" class="memo-reload" data-i="${i}" title="Remplacer ce calcul par un autre du même type">↻</button></div>`
+      +`<input class="chrono-q" data-i="${i}" placeholder="Calcul ${i+1}…" value="${escapeAttr(Q[i]||'')}">`
+      +`<div class="chrono-ans"><span>Réponse</span><input class="chrono-a" data-i="${i}" value="${escapeAttr(A[i]||'')}"></div></div>`;
+  }
+  box.innerHTML=`<div class="section-title">⏱️ Fiche calcul chrono</div>
+    <div class="small" style="margin-bottom:12px">20 calculs sur la compétence associée choisie en haut de la page. Cliquez sur un calcul pour le modifier (la réponse se recalcule quand c'est possible), ou sur ↻ pour en tirer un autre. À l'export : 4 exemplaires identiques sur la page 1, la correction sur la page 2.</div>
+    <div class="memo-generate-row"><button type="button" class="primary" id="${p}ChronoGen">🎲 Générer la fiche chrono (20 calculs)</button><span class="memo-hint" id="${p}ChronoHint"></span></div>
+    <div class="chrono-sheet">
+      <div class="chrono-sheet-title">TEST CHRONO !</div>
+      <div class="chrono-comp-row"><label>Compétence :</label><input id="${p}ChronoComp" value="${escapeAttr(state[chronoKey(cfg,'Comp')]||'')}" placeholder="Compétence travaillée (modifiable)"></div>
+      <div class="chrono-grid" id="${p}ChronoGrid">${cells}</div>
+      <div class="chrono-foot"><span>Score au bout de 1 minute :</span><span>Temps total pour terminer les calculs :</span></div>
+    </div>
+    <div class="memo-actions">
+      <button class="primary" id="${p}ChronoHtml">⬇ Enregistrer en HTML</button>
+      <span class="info-tip" tabindex="0" data-tip="Crée un fichier autonome de la fiche, que vous pourrez rouvrir, modifier et imprimer plus tard.">i</span>
+      <button class="primary" id="${p}ChronoPdf">▣ Exporter en PDF</button>
+      <span class="info-tip" tabindex="0" data-tip="Page 1 : 4 exemplaires identiques à découper (prénom, date, score à 1 minute, temps total). Page 2 : la correction.">i</span>
+      <button class="secondary" id="${p}ChronoClear">Effacer la fiche</button>
+      <span class="memo-hint" id="${p}ChronoStatus">Enregistrement automatique activé</span>
+    </div>`;
+  const grid=document.getElementById(p+'ChronoGrid');
+  grid.querySelectorAll('.chrono-q').forEach(el=>el.addEventListener('input',()=>{
+    const i=+el.dataset.i; Q[i]=el.value;
+    const r=chronoEval(el.value);
+    if(r!==null){ A[i]=r; grid.querySelector(`.chrono-a[data-i="${i}"]`).value=r; }
+    chronoSave(cfg);
+  }));
+  grid.querySelectorAll('.chrono-a').forEach(el=>el.addEventListener('input',()=>{ A[+el.dataset.i]=el.value; chronoSave(cfg); }));
+  grid.querySelectorAll('.memo-reload').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;
+    if(!chronoGenerateOne(cfg,i)){ alert('Choisissez d’abord un niveau, une compétence et une compétence associée.'); return; }
+    if(!state[chronoKey(cfg,'Comp')]){ state[chronoKey(cfg,'Comp')]=state[cfg.prefix+'SousCompetence']||''; document.getElementById(p+'ChronoComp').value=state[chronoKey(cfg,'Comp')]; }
+    grid.querySelector(`.chrono-q[data-i="${i}"]`).value=Q[i];
+    grid.querySelector(`.chrono-a[data-i="${i}"]`).value=A[i];
+    chronoSave(cfg);
+  }));
+  document.getElementById(p+'ChronoComp').addEventListener('input',e=>{ state[chronoKey(cfg,'Comp')]=e.target.value; chronoSave(cfg); });
+  document.getElementById(p+'ChronoGen').onclick=()=>chronoGenerateAll(cfg);
+  document.getElementById(p+'ChronoPdf').onclick=()=>{ chronoSave(cfg); chronoOpenPrint(chronoData(cfg)); };
+  document.getElementById(p+'ChronoHtml').onclick=()=>chronoSaveHtml(cfg);
+  document.getElementById(p+'ChronoClear').onclick=()=>chronoClear(cfg);
+  chronoRefreshAvailability(cfg);
+}
+
+/* --- Fichier HTML autonome de la fiche chrono --- */
+function chronoStandaloneApp(){
+  const el=document.getElementById('chrono-data');
+  let D={}; try{ D=JSON.parse(el.textContent); }catch(e){}
+  if(!Array.isArray(D.q)) D.q=Array(20).fill(''); if(!Array.isArray(D.a)) D.a=Array(20).fill('');
+  D.comp=D.comp||''; D.title=D.title||'Test chrono';
+  const grid=document.getElementById('grid'), comp=document.getElementById('comp'), status=document.getElementById('status');
+  const escA=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  function persist(){ el.textContent=JSON.stringify(D).replace(/</g,'\\u003c'); status.textContent='Modifié à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' — pensez à enregistrer.'; }
+  function render(){
+    comp.value=D.comp; let h='';
+    for(let i=0;i<20;i++) h+='<div class="item"><div class="num">'+(i+1)+'</div><input class="q" data-i="'+i+'" value="'+escA(D.q[i])+'" placeholder="Calcul '+(i+1)+'…"><div class="ans"><span>Réponse</span><input class="a" data-i="'+i+'" value="'+escA(D.a[i])+'"></div></div>';
+    grid.innerHTML=h;
+    grid.querySelectorAll('.q').forEach(x=>x.addEventListener('input',()=>{ const i=+x.dataset.i; D.q[i]=x.value; const r=chronoEval(x.value); if(r!==null){ D.a[i]=r; grid.querySelector('.a[data-i="'+i+'"]').value=r; } persist(); }));
+    grid.querySelectorAll('.a').forEach(x=>x.addEventListener('input',()=>{ D.a[+x.dataset.i]=x.value; persist(); }));
+  }
+  comp.addEventListener('input',()=>{ D.comp=comp.value; persist(); });
+  document.getElementById('bPdf').onclick=()=>chronoOpenPrint(D);
+  document.getElementById('bHtml').onclick=()=>{
+    persist();
+    const html='<!doctype html>\n'+document.documentElement.outerHTML;
+    const b=new Blob([html],{type:'text/html;charset=utf-8'}), u=URL.createObjectURL(b), a=document.createElement('a');
+    a.href=u; a.download=(D.fname||'Test chrono')+'.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000);
+    status.textContent='Fichier HTML enregistré : '+a.download;
+  };
+  render();
+}
+function chronoSaveHtml(cfg){
+  chronoSave(cfg);
+  const d=chronoData(cfg);
+  const compPart=safeFileNamePart(d.comp).slice(0,50).trim();
+  d.fname=(d.niveau?safeFileNamePart(d.niveau)+' – ':'')+'Test chrono'+(compPart?' – '+compPart:'');
+  const DATA=JSON.stringify(d).replace(/</g,'\\u003c');
+  const css='*{box-sizing:border-box}body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#fcf0ec;color:#3d4a5e}.wrap{max-width:1150px;margin:0 auto;padding:26px}'
+    +'.head{background:#fff;border:1px solid #e3e9f1;border-radius:16px;padding:18px 20px;box-shadow:0 4px 16px rgba(70,90,130,.08);margin-bottom:16px}h1{margin:0 0 6px;color:#29445d;font-size:24px}.intro{color:#7c8a9c;line-height:1.5;font-size:14px}'
+    +'.sheet{background:#fff;border:1px solid #e3e9f1;border-radius:14px;padding:16px 18px;box-shadow:0 4px 16px rgba(70,90,130,.08)}.t{font-size:20px;font-weight:900;color:#29445d}'
+    +'.cr{display:flex;gap:8px;align-items:center;margin:10px 0 14px;border-bottom:1px solid #e3e9f1;padding-bottom:10px}.cr label{font-weight:800;color:#506275}.cr input{flex:1;border:1px solid #e3e9f1;border-radius:7px;padding:7px 9px;font-size:14px;outline:0}'
+    +'.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.item{border:1px solid #e3e9f1;border-radius:10px;padding:7px 8px 8px;min-width:0}.num{font-size:11px;color:#7c8a9c;font-weight:800}'
+    +'.q{width:100%;border:0;outline:0;font-size:16px;font-weight:700;color:#29445d;padding:3px 2px;min-width:0}.ans{display:flex;gap:6px;align-items:center;font-size:11px;color:#7c8a9c;font-weight:700}.a{flex:1;min-width:0;border:0;border-bottom:1px dashed #d3dee8;outline:0;font-size:14px;font-weight:800;color:#d97e6c}'
+    +'.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:9px;padding:10px 15px;font:800 14px Calibri,"Segoe UI",Arial,sans-serif;cursor:pointer;background:#8aa9d9;color:#fff}.status{margin-left:auto;color:#7c8a9c;font-size:12px}'
+    +'@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}';
+  const body='<div class="wrap"><div class="head"><h1>⏱️ Test chrono'+(d.niveau?' — '+escapeHtml(d.niveau):'')+'</h1><div class="intro">Fiche autonome créée avec Programemo. Modifiez la compétence ou les calculs (la réponse se recalcule quand c\'est possible), puis exportez en PDF : 4 exemplaires sur la page 1, la correction sur la page 2.</div></div>'
+    +'<div class="sheet"><div class="t">TEST CHRONO !</div><div class="cr"><label>Compétence :</label><input id="comp"></div><div class="grid" id="grid"></div></div>'
+    +'<div class="actions"><button id="bHtml">⬇ Enregistrer en HTML</button><button id="bPdf">▣ Exporter en PDF</button><span class="status" id="status">Fiche chargée</span></div></div>';
+  const scripts=[chronoEval,chronoBuildPrintHtml,chronoOpenPrint,chronoStandaloneApp].map(f=>f.toString()).join('\n');
+  const html='<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(d.fname)+'</title><style>'+css+'</style></head><body>'+body
+    +'<script type="application/json" id="chrono-data">'+DATA+'<\/script><script>'+scripts+'\nchronoStandaloneApp();<\/script></body></html>';
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=d.fname+'.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  const st=document.getElementById(cfg.prefix+'ChronoStatus'); if(st) st.textContent='Fichier HTML enregistré : '+d.fname+'.html';
+}
+
+function toggleAnswer(n){document.getElementById('answer-'+n).classList.toggle('show')}
+function saveAnswer(target,source,col,idx,n){
+  const ta=document.querySelector('#answer-'+n+' textarea');
+  state.answers[target+'|'+source+'|'+col+'|'+idx]=ta.value;saveAll();
+}
+function resetToday(){document.getElementById('todayPicker').value='';filter=0;refreshToday()}
+document.getElementById('todayPicker').addEventListener('change',()=>{filter=0;refreshToday()});
+
+window.addEventListener('beforeunload',saveAll);
+loadState();
+</script>
+</body>
+</html>
