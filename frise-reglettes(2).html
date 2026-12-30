@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les réglettes, de la PS au CP</title>
+<style>
+:root{
+  --ink:#1b2a3a; --muted:#5a6b7b; --paper:#f3f6f9; --card:#fff; --line:#c6d1db;
+  --ok:#1d7a46; --ok-bg:#e3f4ea; --ko:#b3261e; --ko-bg:#fbe8e6; --focus:#2f6fd0;
+  --rowA:#7fcf6b; --rowB:#d9468f; --rowC:#f28c28;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#e8eef4; --muted:#9fb0c0; --paper:#141c24; --card:#1e2833; --line:#3a4857;
+    --ok:#6fd49a; --ok-bg:#16382a; --ko:#ff9a90; --ko-bg:#40201d; --focus:#7fb0ff;}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.35 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  display:flex;flex-direction:column;height:100dvh;min-height:520px;overflow:hidden}
+header{padding:10px 16px 6px;flex:none}
+h1{font-size:1.3rem;margin:0;letter-spacing:-.01em}
+.lead{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+main{flex:1;min-height:0;display:flex;gap:14px;padding:6px 16px 14px}
+.grid{flex:1;min-width:0;display:grid;grid-template-columns:118px repeat(4,minmax(0,1fr));
+  grid-template-rows:auto repeat(3,minmax(0,1fr));gap:6px}
+.head{background:var(--ink);color:var(--paper);font-weight:700;font-size:1.05rem;text-align:center;padding:6px;border-radius:6px}
+.rowlab{padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);
+  font-weight:700;font-size:.82rem;overflow:hidden}
+.rowlab small{display:block;font-weight:400;color:var(--muted);font-size:.7rem;margin-top:2px;line-height:1.25}
+.cell{min-height:0;overflow:auto;background:var(--card);border:2px dashed var(--line);border-radius:6px;padding:4px;
+  display:flex;flex-direction:column;gap:4px}
+.ready .cell{border-color:var(--focus);cursor:pointer}
+.cell.over,.pile.over{background:var(--ok-bg)}
+.cell:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.card{--c:#cfd6dc;font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-left:9px solid var(--c);border-radius:5px;cursor:grab;display:block;width:100%}
+.cell .card{padding:3px 6px;font-size:.74rem;font-weight:700;line-height:1.2;flex:none}
+.card.sel{outline:3px solid var(--focus);outline-offset:1px}
+.card.ok{background:var(--ok-bg);border-color:var(--ok)}
+.card.ko{background:var(--ko-bg);border-color:var(--ko)}
+.card.ok .mk{color:var(--ok)} .card.ko .mk{color:var(--ko)}
+
+aside{width:290px;flex:none;display:flex;flex-direction:column;gap:10px;min-height:0}
+.pile{flex:1;min-height:0;border:2px dashed var(--line);border-radius:8px;padding:12px 14px 14px 10px;display:flex;flex-direction:column;justify-content:center}
+.pile h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px 4px}
+.stack{position:relative}
+.stack.more .card{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--line),10px 10px 0 -1px var(--card),10px 10px 0 0 var(--line)}
+.stack .card{padding:12px 14px;cursor:grab;max-height:100%;overflow:auto}
+.stack .card b{display:block;font-size:1rem;margin-bottom:4px}
+.stack .card span{display:block;font-size:.85rem;color:var(--muted)}
+.empty{color:var(--muted);font-size:.9rem;text-align:center;padding:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.act{font:inherit;font-weight:700;padding:9px 14px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.act.sec{background:transparent;color:var(--ink)}
+button.act:disabled{opacity:.4;cursor:default}
+#check{flex:1}
+#msg{font-weight:600;font-size:.88rem;min-height:2.6em}
+#msg.good{color:var(--ok)} #msg.bad{color:var(--ko)}
+
+dialog{border:none;border-radius:10px;max-width:620px;width:calc(100% - 32px);padding:24px;background:var(--card);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,30,.6)}
+dialog h2{font-size:1.4rem;margin:0 0 6px}
+dialog ul{padding-left:20px;margin:12px 0 18px}
+dialog li{margin-bottom:10px}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}}}
+@media (max-width:760px){aside{width:220px}.grid{grid-template-columns:84px repeat(4,minmax(0,1fr))}.rowlab small{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les réglettes, de la PS au CP</h1>
+  <p class="lead">Placez chaque carte de la pile dans la case qui convient : niveau où vous la proposeriez en premier, et type d’approche. Glissez la carte, ou touchez la carte puis une case.</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <aside>
+    <div class="pile" id="pile"></div>
+    <div class="btns">
+      <button class="act sec" id="skip">Passer cette carte</button>
+      <button class="act" id="check">Vérifier</button>
+      <button class="act sec" id="reset">Recommencer</button>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </aside>
+</main>
+
+<dialog id="fin" aria-labelledby="fin-t">
+  <h2 id="fin-t">Bravo, tout est bien placé !</h2>
+  <p>Quelques remarques à retenir :</p>
+  <ul>
+    <li>La progression est spiralaire : à chaque niveau, on reprend l’approche qualitative et les longueurs avant d’aborder le nombre.</li>
+    <li>Plusieurs cartes peuvent légitimement être placées à deux niveaux. On s’appuie sur ce que l’élève sait déjà faire.</li>
+    <li>Les réglettes ne portent pas de valeur : c’est la longueur qui la donne. La valeur numérique n’est introduite qu’en milieu ou fin de GS.</li>
+    <li>La verbalisation intervient à trois moments : reformulation de la consigne, recherche et vérification, mise en commun.</li>
+  </ul>
+  <button class="act" id="close">Fermer</button>
+</dialog>
+
+<script>
+const LEVELS = ['PS','MS','GS','CP'];
+const ROWS = [
+  ['Approche qualitative','Parler des réglettes, jouer, construire','--rowA'],
+  ['Approche quantitative relative','Longueurs : pareil, plus grand, plus petit','--rowB'],
+  ['Approche quantitative','Lien avec le nombre : décomposition, recomposition','--rowC']
+];
+/* s = titre court ; rows = lignes acceptées (0,1,2) ; lv = niveaux acceptés (0=PS … 3=CP) */
+const CARDS = [
+  {t:'Exploration libre', s:'Exploration libre', d:'Les enfants jouent avec les réglettes et d’autres objets : animaux, personnages, petites voitures. Ils construisent, racontent, parlent des couleurs et des longueurs.', rows:[0], lv:[0]},
+  {t:'Remplissage de formes et encastrements', s:'Formes et encastrements', d:'Chaque réglette est placée dans son empreinte, sur une forme à remplir. On vérifie en décalant la réglette le long de la trace.', rows:[1], lv:[0]},
+  {t:'Jeux de bataille, de kim et sac à toucher', s:'Bataille, kim, sac à toucher', d:'Trouver la plus grande, la plus petite ou la réglette pareille, par le regard ou par le toucher. Retrouver la réglette qui a disparu.', rows:[1], lv:[0,1]},
+  {t:'Les trains', s:'Les trains', d:'Construire des trains de toutes longueurs, comparer deux trains, trouver les réglettes de même longueur.', rows:[1], lv:[0,1]},
+  {t:'Les tapis', s:'Les tapis', d:'À partir d’une longueur donnée, trouver d’autres réglettes (une ou plusieurs) qui reproduisent exactement la même longueur.', rows:[1], lv:[1,2]},
+  {t:'Les escaliers', s:'Les escaliers', d:'Ranger 5 puis 10 réglettes de la plus petite à la plus grande. Nommer la marche qui vient avant ou après.', rows:[1], lv:[1,2]},
+  {t:'Anticiper et estimer', s:'Anticiper, estimer', d:'Choisir à l’avance la réglette à poser pour obtenir la même longueur, puis vérifier en la posant.', rows:[1], lv:[1,2]},
+  {t:'Collections avec les réglettes blanches', s:'Collections blanches', d:'Construire des collections de 1, 2, 3, 4, 5 réglettes blanches. Trouver la réglette de même longueur qu’un tapis blanc.', rows:[2], lv:[0,1]},
+  {t:'Escaliers doubles, cachés, à corriger', s:'Escaliers doubles, cachés', d:'Construire un escalier qui monte puis descend, avec certaines réglettes cachées. Corriger un escalier dont les marches sont inégales.', rows:[1], lv:[2]},
+  {t:'Valeur numérique et premiers calculs', s:'Valeur et premiers calculs', d:'La réglette blanche vaut 1. Une réglette plus une autre : laquelle obtient-on ? Quelle réglette manque pour atteindre la même longueur ?', rows:[2], lv:[2,3]},
+  {t:'Écritures additives et décompositions', s:'Écritures, décompositions', d:'Verbaliser « 4, c’est 1 + 3 », puis l’écrire : « 1 + 1 = 2 ». Chercher toutes les décompositions d’un nombre.', rows:[2], lv:[2,3]},
+  {t:'Comparaison et symboles < et >', s:'Comparaison, < et >', d:'Comparer deux réglettes, vérifier en superposant, puis écrire le résultat avec le symbole. Ensuite, comparer de mémoire.', rows:[1,2], lv:[3]}
+];
+const RODS = ['#cfd6dc','#d9342b','#7fcf6b','#d9468f','#f2d544','#1f7a3f','#222222','#7a4a2a','#2f6fd0','#f28c28'];
+
+let place, order, sel, marks;   // place[i] : null (pile) ou "r,c"
+const $ = s => document.querySelector(s);
+const grid = $('#grid'), pile = $('#pile'), msg = $('#msg');
+function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; return e; }
+
+function init(){
+  place = CARDS.map(() => null); order = CARDS.map((_,i) => i); sel = null; marks = {};
+  msg.textContent = ''; msg.className = '';
+  render();
+}
+function build(){
+  grid.append(el('div'));
+  LEVELS.forEach(l => grid.append(el('div','head',l)));
+  ROWS.forEach((r,ri) => {
+    const lab = el('div','rowlab'); lab.style.setProperty('--c',`var(${r[2]})`);
+    lab.innerHTML = `${r[0]}<small>${r[1]}</small>`; grid.append(lab);
+    LEVELS.forEach((l,ci) => {
+      const c = el('div','cell'); c.dataset.pos = ri+','+ci; c.tabIndex = 0;
+      c.setAttribute('aria-label',`${r[0]}, ${l}`);
+      c.addEventListener('click', e => { if(!e.target.closest('.card')) drop(c.dataset.pos); });
+      c.addEventListener('keydown', e => { if((e.key==='Enter'||e.key===' ') && e.target===c){ e.preventDefault(); drop(c.dataset.pos);} });
+      dnd(c, c.dataset.pos); grid.append(c);
+    });
+  });
+  dnd(pile, null);
+  pile.addEventListener('click', e => { if(!e.target.closest('.card')) drop(null); });
+}
+function dnd(node, pos){
+  node.addEventListener('dragover', e => { e.preventDefault(); node.classList.add('over'); });
+  node.addEventListener('dragleave', () => node.classList.remove('over'));
+  node.addEventListener('drop', e => {
+    e.preventDefault(); node.classList.remove('over');
+    const i = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    if(!isNaN(i)){ sel = i; drop(pos); }
+  });
+}
+function drop(pos){
+  if(sel === null) return;
+  place[sel] = pos;
+  if(pos === null){ order = [sel, ...order.filter(x => x !== sel)]; }   // revient sur le dessus de la pile
+  sel = null; marks = {}; msg.textContent = ''; msg.className = ''; render();
+}
+function mkCard(i, big){
+  const b = el('button','card'); b.type = 'button'; b.draggable = true;
+  b.style.setProperty('--c', RODS[i % RODS.length]);
+  if(big) b.innerHTML = `<b>${i+1}. ${CARDS[i].t}</b><span>${CARDS[i].d}</span>`;
+  else {
+    const mk = marks[i] ? (marks[i]==='ok' ? '✓ ' : '✗ ') : '';
+    b.innerHTML = `<span class="mk">${mk}</span>${i+1}. ${CARDS[i].s}`;
+    b.title = CARDS[i].d;
+    b.setAttribute('aria-label', `${i+1}. ${CARDS[i].t}${marks[i] ? (marks[i]==='ok' ? ', juste' : ', à revoir') : ''}`);
+  }
+  if(marks[i]) b.classList.add(marks[i]);
+  if(sel === i) b.classList.add('sel');
+  b.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', i));
+  b.addEventListener('click', e => { e.stopPropagation(); sel = (sel === i ? null : i); render(); });
+  return b;
+}
+function render(){
+  document.querySelectorAll('.cell').forEach(c => c.replaceChildren());
+  const left = order.filter(i => place[i] === null);
+  CARDS.forEach((_,i) => { if(place[i] !== null) document.querySelector(`.cell[data-pos="${place[i]}"]`).append(mkCard(i,false)); });
+  pile.replaceChildren();
+  pile.append(el('h2','', left.length ? `Pile : ${left.length} carte${left.length>1?'s':''}` : 'Pile'));
+  if(left.length){
+    const st = el('div','stack' + (left.length > 1 ? ' more' : '')); st.append(mkCard(left[0], true)); pile.append(st);
+  } else pile.append(el('div','empty','Toutes les cartes sont placées. Cliquez sur « Vérifier ».'));
+  $('#skip').disabled = left.length < 2;
+  grid.classList.toggle('ready', sel !== null);
+}
+function check(){
+  marks = {}; let ok = 0, todo = 0;
+  CARDS.forEach((c,i) => {
+    if(place[i] === null){ todo++; return; }
+    const [r,l] = place[i].split(',').map(Number);
+    const good = c.rows.includes(r) && c.lv.includes(l);
+    marks[i] = good ? 'ok' : 'ko'; if(good) ok++;
+  });
+  sel = null; render();
+  const wrong = CARDS.length - todo - ok;
+  if(ok === CARDS.length){
+    msg.textContent = '12 cartes sur 12 bien placées.'; msg.className = 'good'; $('#fin').showModal();
+  } else {
+    let t = `${ok} bien placée${ok>1?'s':''} sur ${CARDS.length}.`;
+    if(wrong) t += ` ${wrong} à revoir (niveau ou approche).`;
+    if(todo) t += ` ${todo} à placer.`;
+    msg.textContent = t; msg.className = 'bad';
+  }
+}
+$('#skip').addEventListener('click', () => {
+  const left = order.filter(i => place[i] === null);
+  if(left.length > 1){ order = [...order.filter(x => x !== left[0]), left[0]]; sel = null; render(); }
+});
+$('#check').addEventListener('click', check);
+$('#reset').addEventListener('click', init);
+$('#close').addEventListener('click', () => $('#fin').close());
+build(); init();
+</script>
+</body>
+</html>
